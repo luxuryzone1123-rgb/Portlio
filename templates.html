@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Select a Starting Theme — Portlio</title>
+<meta name="description" content="Preview and choose your portfolio theme before entering the Portlio builder." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://portlio.app/templates.html" />
+<link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta name="theme-color" content="#0D9488" />
+
+<!-- Fonts: loaded async (preload + swap to stylesheet on load) so the
+     Google Fonts request never blocks first paint. Falls back to a plain
+     stylesheet if JS is disabled. Replaces a render-blocking @import that
+     used to live inside the <style> block below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+
+<!-- ================= OPEN GRAPH ================= -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://portlio.app/templates.html" />
+<meta property="og:site_name" content="Portlio" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Select a Starting Theme — Portlio" />
+<meta property="og:description" content="Preview and choose your portfolio theme before entering the Portlio builder." />
+<meta property="og:image" content="https://portlio.app/assets/images/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Portlio — Build Your Professional Portfolio in Minutes" />
+
+<!-- ================= TWITTER CARD ================= -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Select a Starting Theme — Portlio" />
+<meta name="twitter:description" content="Preview and choose your portfolio theme before entering the Portlio builder." />
+<meta name="twitter:image" content="https://portlio.app/assets/images/og-image.png" />
+<meta name="twitter:image:alt" content="Portlio — Build Your Professional Portfolio in Minutes" />
+
+<style>
+/* ==========================================================================
+   Portlio — Global Design System
+   Phase 1: Design Tokens & Reusable UI Foundation
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FONTS
+   -------------------------------------------------------------------------- */
+/* Fonts loaded via <link rel="preload">...swap-to-stylesheet in <head>
+   (async, non-render-blocking) instead of @import. */
+
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --color-bg: #F8FAFC;
+  --color-primary: #0D9488;
+  --color-primary-dark: #0B7A70;
+  --color-primary-light: #14B8A6;
+  --color-primary-50: rgba(13, 148, 136, 0.06);
+  --color-primary-100: rgba(13, 148, 136, 0.12);
+  --color-primary-200: rgba(13, 148, 136, 0.24);
+  --color-secondary: #0F172A;
+  --color-surface: #FFFFFF;
+  --color-muted: #64748B;
+  --color-border: rgba(100, 116, 139, 0.22);
+  --color-border-strong: rgba(100, 116, 139, 0.4);
+
+  --color-success: #0D9488;
+  --color-success-bg: #ECFDF5;
+  --color-success-text: #0F6B5C;
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-text: #92400E;
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
+  --color-error-text: #B91C1C;
+  --color-info: #0369A1;
+  --color-info-bg: #EFF6FF;
+  --color-info-text: #1D4ED8;
+
+  /* Typography */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 1.875rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 2.75rem;
+  --fs-5xl: 3.5rem;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.6;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.06);
+  --shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.16), 0 8px 16px rgba(15, 23, 42, 0.08);
+  --shadow-primary: 0 8px 20px rgba(13, 148, 136, 0.28);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms;
+  --t-base: 220ms;
+  --t-slow: 400ms;
+
+  /* Z-index scale */
+  --z-navbar: 100;
+  --z-dropdown: 200;
+  --z-modal-overlay: 300;
+  --z-modal: 310;
+  --z-toast: 400;
+  --z-loader: 500;
+
+  /* Layout */
+  --container-width: 1200px;
+  --container-padding: var(--space-6);
+  --navbar-height: 76px;
+
+  /* Breakpoints (referenced in comments — CSS vars aren't usable in media queries) */
+}
+
+/* --------------------------------------------------------------------------
+   3. RESET
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--color-secondary);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, picture, svg { display: block; max-width: 100%; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-secondary);
+  line-height: var(--lh-tight);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--fs-5xl); }
+h2 { font-size: var(--fs-4xl); }
+h3 { font-size: var(--fs-3xl); }
+h4 { font-size: var(--fs-2xl); }
+h5 { font-size: var(--fs-xl); }
+h6 { font-size: var(--fs-md); }
+
+p { color: var(--color-muted); line-height: var(--lh-normal); }
+
+a { color: var(--color-primary); text-decoration: none; }
+
+button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+
+button { cursor: pointer; border: none; background: none; }
+
+ul, ol { list-style: none; }
+
+/* Visible keyboard focus, everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-primary-200);
+  color: var(--color-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT PRIMITIVES
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section { padding-block: var(--space-24); }
+.section-sm { padding-block: var(--space-12); }
+
+/* --------------------------------------------------------------------------
+   5. UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none !important; }
+.block { display: block; }
+
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.overflow-hidden { overflow: hidden; }
+
+.mt-1{margin-top:var(--space-1)} .mt-2{margin-top:var(--space-2)} .mt-3{margin-top:var(--space-3)}
+.mt-4{margin-top:var(--space-4)} .mt-6{margin-top:var(--space-6)} .mt-8{margin-top:var(--space-8)}
+.mb-1{margin-bottom:var(--space-1)} .mb-2{margin-bottom:var(--space-2)} .mb-3{margin-bottom:var(--space-3)}
+.mb-4{margin-bottom:var(--space-4)} .mb-6{margin-bottom:var(--space-6)} .mb-8{margin-bottom:var(--space-8)}
+.p-2{padding:var(--space-2)} .p-4{padding:var(--space-4)} .p-6{padding:var(--space-6)} .p-8{padding:var(--space-8)}
+
+.text-muted { color: var(--color-muted); }
+.text-primary { color: var(--color-primary); }
+.text-dark { color: var(--color-secondary); }
+.font-mono { font-family: var(--font-mono); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Responsive utilities */
+@media (max-width: 1024px) {
+  .lg\:hidden { display: none !important; }
+}
+@media (max-width: 768px) {
+  .md\:hidden { display: none !important; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .sm\:hidden { display: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   6. BUTTONS
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  line-height: 1;
+  padding: 14px 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-base) var(--ease),
+              background-color var(--t-base) var(--ease), color var(--t-base) var(--ease),
+              border-color var(--t-base) var(--ease);
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-primary);
+}
+.btn-primary:hover { background: var(--color-primary-dark); box-shadow: 0 12px 28px rgba(13,148,136,0.36); transform: translateY(-2px); }
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: #fff;
+}
+.btn-secondary:hover { background: #1E293B; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-secondary);
+  border-color: var(--color-border-strong);
+}
+.btn-outline:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-50); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-secondary);
+}
+.btn-ghost:hover { background: rgba(15, 23, 42, 0.06); }
+
+.btn-icon {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-secondary);
+}
+.btn-icon:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.btn-icon svg { width: 18px; height: 18px; }
+
+.btn-sm { padding: 9px 18px; font-size: var(--fs-xs); }
+.btn-lg { padding: 17px 32px; font-size: var(--fs-md); }
+.btn-pill { border-radius: var(--radius-pill); }
+
+.btn:disabled, .btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-loading { color: transparent !important; pointer-events: none; }
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+.btn-outline.btn-loading::after,
+.btn-ghost.btn-loading::after {
+  border: 2px solid rgba(15,23,42,0.2);
+  border-top-color: var(--color-secondary);
+}
+
+/* Ripple */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  transform: scale(0);
+  animation: ripple-anim 600ms var(--ease-out);
+  pointer-events: none;
+}
+.btn-outline .ripple, .btn-ghost .ripple, .btn-icon .ripple {
+  background: rgba(13, 148, 136, 0.25);
+}
+@keyframes ripple-anim {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   7. CARDS
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease);
+}
+.card.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary-200);
+}
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-100);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+}
+.card-title { font-size: var(--fs-lg); margin-bottom: var(--space-2); }
+.card-text { font-size: var(--fs-sm); color: var(--color-muted); }
+
+/* --------------------------------------------------------------------------
+   8. FORMS
+   -------------------------------------------------------------------------- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-6); }
+
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+.label .optional { color: var(--color-muted); font-weight: 400; }
+
+.input, .textarea, .select {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-size: var(--fs-sm);
+  color: var(--color-secondary);
+  transition: border-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+.input::placeholder, .textarea::placeholder { color: #94A3B8; }
+
+.input:hover, .textarea:hover, .select:hover { border-color: var(--color-border-strong); }
+
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-100);
+}
+
+.textarea { resize: vertical; min-height: 120px; }
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.help-text { font-size: var(--fs-xs); color: var(--color-muted); }
+
+/* Validation states */
+.field.is-success .input,
+.field.is-success .textarea { border-color: var(--color-success); box-shadow: 0 0 0 4px var(--color-success-bg); }
+.field.is-error .input,
+.field.is-error .textarea { border-color: var(--color-error); box-shadow: 0 0 0 4px var(--color-error-bg); }
+.field.is-success .help-text { color: var(--color-success-text); }
+.field.is-error .help-text { color: var(--color-error-text); }
+
+/* Checkbox */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  user-select: none;
+}
+.checkbox input { position: absolute; opacity: 0; width: 20px; height: 20px; cursor: pointer; }
+.checkbox .box {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-surface);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t-fast) var(--ease);
+  flex-shrink: 0;
+}
+.checkbox .box svg { width: 12px; height: 12px; opacity: 0; transform: scale(0.5); transition: all var(--t-fast) var(--ease); stroke: #fff; }
+.checkbox input:checked ~ .box { background: var(--color-primary); border-color: var(--color-primary); }
+.checkbox input:checked ~ .box svg { opacity: 1; transform: scale(1); }
+.checkbox input:focus-visible ~ .box { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Radio */
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  user-select: none;
+}
+.radio input { position: absolute; opacity: 0; width: 20px; height: 20px; cursor: pointer; }
+.radio .dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border-strong);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t-fast) var(--ease);
+  flex-shrink: 0;
+}
+.radio .dot::after {
+  content: '';
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform: scale(0);
+  transition: transform var(--t-fast) var(--ease);
+}
+.radio input:checked ~ .dot { border-color: var(--color-primary); }
+.radio input:checked ~ .dot::after { transform: scale(1); }
+.radio input:focus-visible ~ .dot { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Toggle switch */
+.toggle { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; user-select: none; }
+.toggle input { position: absolute; opacity: 0; width: 44px; height: 24px; cursor: pointer; }
+.toggle .track {
+  width: 44px; height: 24px;
+  background: #CBD5E1;
+  border-radius: var(--radius-pill);
+  position: relative;
+  transition: background var(--t-base) var(--ease);
+  flex-shrink: 0;
+}
+.toggle .track::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.toggle input:checked ~ .track { background: var(--color-primary); }
+.toggle input:checked ~ .track::after { transform: translateX(20px); }
+.toggle input:focus-visible ~ .track { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.toggle .toggle-label { font-size: var(--fs-sm); }
+
+/* File upload */
+.file-upload {
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--t-base) var(--ease);
+  background: var(--color-surface);
+}
+.file-upload:hover, .file-upload.is-dragover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-50);
+}
+.file-upload input { display: none; }
+.file-upload .icon { color: var(--color-primary); margin-bottom: var(--space-3); }
+.file-upload .title { font-weight: 600; font-size: var(--fs-sm); margin-bottom: var(--space-1); }
+.file-upload .hint { font-size: var(--fs-xs); color: var(--color-muted); }
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 11px 20px;
+  transition: border-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+.search-bar:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 4px var(--color-primary-100); }
+.search-bar svg { color: var(--color-muted); flex-shrink: 0; width: 18px; height: 18px; }
+.search-bar input { border: none; outline: none; background: transparent; width: 100%; font-size: var(--fs-sm); }
+
+/* --------------------------------------------------------------------------
+   9. NAVBAR
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
+}
+.navbar.is-scrolled { box-shadow: var(--shadow-sm); background: rgba(248, 250, 252, 0.95); }
+
+.navbar-inner {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  color: var(--color-secondary);
+}
+.navbar-logo .logo-img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.navbar-links { display: flex; align-items: center; gap: var(--space-8); }
+.navbar-link {
+  position: relative;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 8px 0;
+}
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--color-primary);
+  transition: width var(--t-base) var(--ease);
+}
+.navbar-link:hover { color: var(--color-secondary); }
+.navbar-link.is-active { color: var(--color-secondary); }
+.navbar-link.is-active::after, .navbar-link:hover::after { width: 100%; }
+
+.navbar-actions { display: flex; align-items: center; gap: var(--space-4); }
+
+.navbar-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
+  padding: 4px;
+}
+.navbar-burger span { display: block; height: 2px; width: 100%; background: var(--color-secondary); border-radius: 2px; transition: all var(--t-base) var(--ease); }
+.navbar-burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar-burger.is-open span:nth-child(2) { opacity: 0; }
+.navbar-burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.navbar-mobile {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0; right: 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transform: translateY(-12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all var(--t-base) var(--ease-out);
+  z-index: var(--z-navbar);
+  box-shadow: var(--shadow-lg);
+}
+.navbar-mobile.is-open { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
+
+@media (max-width: 900px) {
+  .navbar-links, .navbar-actions .btn-outline { display: none; }
+  .navbar-burger { display: flex; }
+  .navbar-logo .logo-img { height: 28px; }
+}
+
+/* --------------------------------------------------------------------------
+   10. FOOTER
+   -------------------------------------------------------------------------- */
+.footer {
+  background: var(--color-secondary);
+  color: #CBD5E1;
+  padding-block: var(--space-16) var(--space-8);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-12);
+}
+.footer-brand { color: #fff; font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-lg); margin-bottom: var(--space-3); }
+.footer-desc { font-size: var(--fs-sm); color: #94A3B8; max-width: 280px; }
+.footer-heading { color: #fff; font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--space-4); }
+.footer-links { display: flex; flex-direction: column; gap: var(--space-3); }
+.footer-links a { font-size: var(--fs-sm); color: #94A3B8; transition: color var(--t-fast) var(--ease); }
+.footer-links a:hover { color: var(--color-primary-light); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: var(--fs-xs);
+  color: #94A3B8;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.footer-social { display: flex; gap: var(--space-3); }
+.footer-social a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  color: #CBD5E1;
+  transition: all var(--t-fast) var(--ease);
+}
+.footer-social a:hover { background: var(--color-primary); color: #fff; transform: translateY(-2px); }
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* --------------------------------------------------------------------------
+   11. BADGES
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  line-height: 1.4;
+}
+.badge-primary { background: var(--color-primary-100); color: var(--color-primary-dark); }
+.badge-outline { background: transparent; border: 1px solid var(--color-border-strong); color: var(--color-secondary); }
+.badge-success { background: var(--color-success-bg); color: var(--color-success-text); }
+.badge-dark { background: var(--color-secondary); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   12. ALERTS
+   -------------------------------------------------------------------------- */
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--fs-sm);
+}
+.alert svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; }
+.alert-title { font-weight: 600; margin-bottom: 2px; display: block; }
+.alert-success { background: var(--color-success-bg); color: var(--color-success-text); border-color: rgba(13,148,136,0.2); }
+.alert-warning { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: rgba(180,83,9,0.2); }
+.alert-error { background: var(--color-error-bg); color: var(--color-error-text); border-color: rgba(220,38,38,0.2); }
+.alert-info { background: var(--color-info-bg); color: var(--color-info-text); border-color: rgba(3,105,161,0.2); }
+
+/* --------------------------------------------------------------------------
+   13. MODAL
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  z-index: var(--z-modal-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-base) var(--ease);
+}
+.modal-overlay.is-open { opacity: 1; visibility: visible; }
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-8);
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition: all var(--t-base) var(--ease-out);
+}
+.modal-overlay.is-open .modal { transform: translateY(0) scale(1); opacity: 1; }
+
+.modal-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-4); }
+.modal-title { font-size: var(--fs-xl); }
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-muted);
+  transition: all var(--t-fast) var(--ease);
+  flex-shrink: 0;
+}
+.modal-close:hover { background: rgba(15,23,42,0.06); color: var(--color-secondary); }
+.modal-body { color: var(--color-muted); font-size: var(--fs-sm); margin-bottom: var(--space-6); }
+.modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); }
+
+/* --------------------------------------------------------------------------
+   14. TOAST NOTIFICATIONS
+   -------------------------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 360px;
+  width: 100%;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4) var(--space-4);
+  border-left: 4px solid var(--color-info);
+  animation: toast-in var(--t-slow) var(--ease-out);
+}
+.toast.is-leaving { animation: toast-out var(--t-base) var(--ease) forwards; }
+.toast-success { border-color: var(--color-success); }
+.toast-error { border-color: var(--color-error); }
+.toast-warning { border-color: var(--color-warning); }
+.toast-info { border-color: var(--color-info); }
+.toast svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; }
+.toast-success svg { color: var(--color-success); }
+.toast-error svg { color: var(--color-error); }
+.toast-warning svg { color: var(--color-warning); }
+.toast-info svg { color: var(--color-info); }
+.toast-content { flex: 1; }
+.toast-title { font-size: var(--fs-sm); font-weight: 600; }
+.toast-message { font-size: var(--fs-xs); color: var(--color-muted); margin-top: 2px; }
+.toast-close { color: var(--color-muted); flex-shrink: 0; width: 16px; height: 16px; }
+
+@keyframes toast-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toast-out {
+  to { transform: translateX(24px); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   15. LOADING COMPONENTS
+   -------------------------------------------------------------------------- */
+.spinner {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--color-primary-100);
+  border-top-color: var(--color-primary);
+  animation: spin 0.7s linear infinite;
+}
+.spinner-sm { width: 18px; height: 18px; border-width: 2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.skeleton {
+  background: linear-gradient(100deg, #EDF1F5 30%, #F6F8FA 50%, #EDF1F5 70%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes skeleton-shine { to { background-position: -200% 0; } }
+
+.skeleton-card { border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); }
+.skeleton-line { height: 12px; margin-bottom: var(--space-3); }
+.skeleton-line.w-60 { width: 60%; }
+.skeleton-line.w-80 { width: 80%; }
+.skeleton-thumb { height: 140px; margin-bottom: var(--space-4); }
+
+.progress-bar { width: 100%; height: 8px; border-radius: var(--radius-pill); background: var(--color-primary-100); overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--color-primary); border-radius: var(--radius-pill); transition: width var(--t-slow) var(--ease-out); }
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg);
+  z-index: var(--z-loader);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--t-slow) var(--ease), visibility var(--t-slow) var(--ease);
+}
+.page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   16. BACK TO TOP
+   -------------------------------------------------------------------------- */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all var(--t-base) var(--ease-out);
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--color-primary); transform: translateY(-3px); }
+
+/* --------------------------------------------------------------------------
+   17. ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeLeft { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeRight { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.anim-fade-up { animation: fadeUp 0.7s var(--ease-out) both; }
+.anim-fade-down { animation: fadeDown 0.7s var(--ease-out) both; }
+.anim-fade-left { animation: fadeLeft 0.7s var(--ease-out) both; }
+.anim-fade-right { animation: fadeRight 0.7s var(--ease-out) both; }
+.anim-scale { animation: scaleIn 0.6s var(--ease-out) both; }
+.anim-float { animation: floating 4s ease-in-out infinite; }
+.anim-pulse { animation: pulse 2.2s ease-in-out infinite; }
+
+/* Scroll reveal (JS toggles .is-visible) */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal="left"] { transform: translateX(-28px); }
+[data-reveal="left"].is-visible { transform: translateX(0); }
+[data-reveal="right"] { transform: translateX(28px); }
+[data-reveal="right"].is-visible { transform: translateX(0); }
+[data-reveal="scale"] { transform: scale(0.94); }
+[data-reveal="scale"].is-visible { transform: scale(1); }
+
+.hover-lift { transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.img-hover { overflow: hidden; border-radius: var(--radius-md); }
+.img-hover img { transition: transform var(--t-slow) var(--ease-out); }
+.img-hover:hover img { transform: scale(1.06); }
+
+/* --------------------------------------------------------------------------
+   18. SHADOW / STYLE-GUIDE HELPERS (Phase-1 showcase only)
+   -------------------------------------------------------------------------- */
+.swatch { border-radius: var(--radius-md); height: 84px; box-shadow: var(--shadow-sm); border: 1px solid var(--color-border); }
+.showcase-block { margin-bottom: var(--space-16); }
+.showcase-label { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--color-muted); margin-top: var(--space-2); }
+
+/* --------------------------------------------------------------------------
+   19. RESPONSIVE BREAKPOINTS (reference)
+   Mobile:      <= 480px
+   Tablet:      <= 768px
+   Laptop:      <= 1024px
+   Desktop:     <= 1440px
+   Ultra Wide:  > 1440px
+   -------------------------------------------------------------------------- */
+@media (max-width: 1440px) {
+  :root { --container-width: 1140px; }
+}
+@media (max-width: 1024px) {
+  :root { --container-padding: var(--space-6); }
+  h1 { font-size: var(--fs-4xl); }
+  h2 { font-size: var(--fs-3xl); }
+  .section { padding-block: var(--space-16); }
+}
+@media (max-width: 768px) {
+  h1 { font-size: var(--fs-3xl); }
+  h2 { font-size: var(--fs-2xl); }
+  .section { padding-block: var(--space-12); }
+  .navbar-inner { padding-inline: var(--space-4); }
+}
+@media (max-width: 480px) {
+  :root { --container-padding: var(--space-4); }
+  h1 { font-size: var(--fs-2xl); }
+  .btn-lg { padding: 14px 24px; font-size: var(--fs-base); }
+}
+
+
+/* ==========================================================================
+   Portlio — Templates Showcase (Phase 3)
+   Page-specific styles only. Everything else (tokens, navbar, buttons,
+   cards, badges, modal) is reused from style.css as-is.
+   ========================================================================== */
+
+/* ---------------- Page header ---------------- */
+.page-header { padding-block: var(--space-16) var(--space-4); text-align: center; }
+.page-header .eyebrow { justify-content: center; }
+.page-header h1 { margin-top: var(--space-3); }
+.page-header p { max-width: 520px; margin: var(--space-3) auto 0; font-size: var(--fs-md); }
+
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-home svg { width: 16px; height: 16px; transition: transform var(--t-fast) var(--ease); }
+.back-home:hover svg { transform: translateX(-3px); }
+
+/* ---------------- Theme grid ---------------- */
+.template-category-heading {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin: var(--space-16) 0 var(--space-6);
+}
+.template-category-heading-first { margin-top: 0; }
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-8);
+  align-items: stretch;
+}
+
+/* Working entrance stagger — uses transition-delay (not animation-delay,
+   which has no effect on the transition-based [data-reveal] system). */
+.theme-card:nth-child(1) { transition-delay: 0s; }
+.theme-card:nth-child(2) { transition-delay: 0.08s; }
+.theme-card:nth-child(3) { transition-delay: 0.16s; }
+.theme-card:nth-child(4) { transition-delay: 0.24s; }
+.theme-card:nth-child(5) { transition-delay: 0.32s; }
+.theme-card:nth-child(6) { transition-delay: 0.4s; }
+.theme-card:nth-child(7) { transition-delay: 0.48s; }
+.theme-card:nth-child(8) { transition-delay: 0.56s; }
+.theme-card:nth-child(9) { transition-delay: 0.64s; }
+.theme-card:nth-child(10) { transition-delay: 0.72s; }
+
+/* ---------------- Theme card ---------------- */
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: var(--space-6);
+}
+
+.theme-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.theme-card-title { font-size: var(--fs-lg); margin-top: var(--space-3); }
+.theme-card-desc { font-size: var(--fs-sm); margin-bottom: var(--space-5); }
+
+/* "Currently selected" badge — pinned to the card, animated in */
+.selected-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-primary);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.9);
+  transition: all var(--t-base) var(--ease-out);
+  pointer-events: none;
+}
+.theme-card.is-selected .selected-badge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.theme-card.is-selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-100), var(--shadow-lg);
+}
+
+/* ---------------- Mini preview: shared browser-window shell ---------------- */
+.theme-preview {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  margin-bottom: var(--space-5);
+  transition: transform var(--t-slow) var(--ease-out);
+}
+.theme-card:hover .theme-preview { transform: translateY(-2px); }
+
+.theme-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+}
+.theme-preview-bar .dot { width: 7px; height: 7px; border-radius: 50%; }
+.theme-preview-body { padding: var(--space-4); min-height: 148px; }
+
+/* --- Theme 1: The Dev Look — dark, purple/teal neon --- */
+.preview-dev { background: #0A0A17; }
+.preview-dev .theme-preview-bar { background: #12121F; border-bottom: 1px solid rgba(139,92,246,0.18); }
+.preview-dev .theme-preview-bar .dot { background: #3A3A52; }
+.preview-dev .theme-preview-body { font-family: var(--font-mono); font-size: 11px; line-height: 1.9; }
+.preview-dev .code-line { display: flex; gap: 8px; }
+.preview-dev .ln { color: #4B4B66; width: 14px; flex-shrink: 0; text-align: right; }
+.preview-dev .kw { color: #2DD4BF; }
+.preview-dev .str { color: #C4B5FD; }
+.preview-dev .fn { color: #8B5CF6; }
+.preview-dev .cm { color: #6B6B85; }
+
+/* --- Theme 2: The Minimalist — clean white, large type, generous space --- */
+.preview-minimal { background: #FFFFFF; }
+.preview-minimal .theme-preview-bar { background: #F8FAFC; border-bottom: 1px solid var(--color-border); }
+.preview-minimal .theme-preview-bar .dot { background: #E2E8F0; }
+.preview-minimal .theme-preview-body { display: flex; flex-direction: column; gap: 8px; justify-content: center; min-height: 148px; }
+.preview-minimal .m-name { font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: var(--color-secondary); letter-spacing: -0.02em; }
+.preview-minimal .m-role { font-size: 11px; color: var(--color-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.preview-minimal .m-tag {
+  align-self: flex-start; margin-top: 6px; font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: var(--radius-pill); background: #0F172A; color: #fff;
+}
+
+/* --- Theme 3: The Pastel Aesthetic — soft, rounded, friendly --- */
+.preview-pastel { background: linear-gradient(160deg, #FDF2F8 0%, #F0FDFA 100%); }
+.preview-pastel .theme-preview-bar { background: rgba(255,255,255,0.6); border-bottom: 1px solid rgba(15,23,42,0.06); }
+.preview-pastel .theme-preview-bar .dot { background: #FBCFE8; }
+.preview-pastel .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-pastel .p-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #F9A8D4, #99F6E4);
+}
+.preview-pastel .p-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-pastel .p-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #3F2A3A; }
+.preview-pastel .p-role { font-size: 10px; color: #9D7B8C; }
+.preview-pastel .p-chips { display: flex; gap: 6px; margin-top: 4px; }
+.preview-pastel .p-chip { width: 20px; height: 20px; border-radius: 8px; }
+.preview-pastel .p-chip:nth-child(1) { background: #FBCFE8; }
+.preview-pastel .p-chip:nth-child(2) { background: #BAE6FD; }
+.preview-pastel .p-chip:nth-child(3) { background: #99F6E4; }
+
+/* --- Theme 4: Ocean Blue — crisp, professional, coastal --- */
+.preview-ocean { background: #F0F7FF; }
+.preview-ocean .theme-preview-bar { background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(3,105,161,0.12); }
+.preview-ocean .theme-preview-bar .dot { background: #BAE6FD; }
+.preview-ocean .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-ocean .o-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#0369A1,#06B6D4); }
+.preview-ocean .o-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-ocean .o-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #0B2545; }
+.preview-ocean .o-role { font-size: 10px; color: #4A6C8C; }
+.preview-ocean .o-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: #0369A1; color: #fff; }
+
+/* --- Theme 5: Sunset Warm — light, warm gradient --- */
+.preview-sunset { background: #FFF7ED; }
+.preview-sunset .theme-preview-bar { background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(234,88,12,0.12); }
+.preview-sunset .theme-preview-bar .dot { background: #FED7AA; }
+.preview-sunset .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-sunset .su-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#EA580C,#F59E0B); }
+.preview-sunset .su-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-sunset .su-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #431407; }
+.preview-sunset .su-role { font-size: 10px; color: #9A5B3D; }
+.preview-sunset .su-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: #EA580C; color: #fff; }
+
+/* --- Theme 6: Forest Green — dark, earthy, nature-inspired --- */
+.preview-forest { background: #0E1912; }
+.preview-forest .theme-preview-bar { background: #16241B; border-bottom: 1px solid rgba(52,211,153,0.16); }
+.preview-forest .theme-preview-bar .dot { background: #2E4536; }
+.preview-forest .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-forest .f-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#34D399,#A3E635); }
+.preview-forest .f-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-forest .f-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #E7F2EA; }
+.preview-forest .f-role { font-size: 10px; color: #93A99B; }
+.preview-forest .f-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: #34D399; color: #06281B; }
+
+/* --- Theme 7: Rose Gold — light, elegant, luxury --- */
+.preview-rose { background: #FFF5F7; }
+.preview-rose .theme-preview-bar { background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(225,29,116,0.12); }
+.preview-rose .theme-preview-bar .dot { background: #FBCFE8; }
+.preview-rose .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-rose .r-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#E11D74,#D4A24C); }
+.preview-rose .r-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-rose .r-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #3F1D26; }
+.preview-rose .r-role { font-size: 10px; color: #9C6B78; }
+.preview-rose .r-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: #E11D74; color: #fff; }
+
+/* --- Theme 8: Noir Gold — dark, luxury, editorial --- */
+.preview-noir { background: #0B0B0C; }
+.preview-noir .theme-preview-bar { background: #161616; border-bottom: 1px solid rgba(201,162,39,0.2); }
+.preview-noir .theme-preview-bar .dot { background: #2A2A28; }
+.preview-noir .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-noir .n-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#C9A227,#8B6E14); }
+.preview-noir .n-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-noir .n-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #F5F1E8; }
+.preview-noir .n-role { font-size: 10px; color: #A8A29E; }
+.preview-noir .n-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: #C9A227; color: #0B0B0C; }
+
+/* --- Theme 9: Violet Dream — light, creative, modern purple --- */
+.preview-violet { background: #F5F3FF; }
+.preview-violet .theme-preview-bar { background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(124,58,237,0.14); }
+.preview-violet .theme-preview-bar .dot { background: #DDD6FE; }
+.preview-violet .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-violet .v-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#7C3AED,#A78BFA); }
+.preview-violet .v-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-violet .v-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #2E1065; }
+.preview-violet .v-role { font-size: 10px; color: #7C6A9C; }
+.preview-violet .v-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: #7C3AED; color: #fff; }
+
+/* --- Theme 10: Slate Professional — cool, corporate, executive --- */
+.preview-slate { background: #F1F5F9; }
+.preview-slate .theme-preview-bar { background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(37,99,235,0.14); }
+.preview-slate .theme-preview-bar .dot { background: #CBD5E1; }
+.preview-slate .theme-preview-body { display: flex; gap: 10px; align-items: center; }
+.preview-slate .sl-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(135deg,#2563EB,#1D4ED8); }
+.preview-slate .sl-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.preview-slate .sl-name { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: #1E293B; }
+.preview-slate .sl-role { font-size: 10px; color: #64748B; }
+.preview-slate .sl-tag { align-self: flex-start; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-pill); background: #2563EB; color: #fff; }
+
+/* ---------------- Feature list ---------------- */
+.theme-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  flex: 1;
+}
+.theme-features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+.theme-features svg { color: var(--color-primary); flex-shrink: 0; width: 16px; height: 16px; }
+
+/* ---------------- Card actions ---------------- */
+.theme-actions { display: flex; gap: var(--space-3); margin-top: auto; }
+.theme-actions .btn { flex: 1; }
+
+/* ---------------- Live preview modal content ---------------- */
+#preview-modal .modal { max-width: 560px; }
+#preview-modal .theme-preview { margin-bottom: var(--space-4); }
+#preview-modal .theme-preview-body { min-height: 220px; }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1024px) {
+  .theme-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .theme-grid { grid-template-columns: 1fr; }
+  .page-header { padding-block: var(--space-12) var(--space-2); }
+}
+@media (max-width: 480px) {
+  .theme-actions { flex-direction: column; }
+}
+
+</style>
+  <!-- Google Analytics 4 — set the Measurement ID in assets/js/analytics-config.js -->
+  <script src="assets/js/analytics-config.js" defer></script>
+  <script src="assets/js/analytics.js" defer></script>
+
+  <!-- Auth state is preloaded here (not page-guarded — this page stays
+       browsable for guests) purely so it's already known by the time
+       "Use this template" is clicked, letting that click redirect to
+       Login/Signup immediately for guests instead of opening the
+       Builder first and redirecting from there. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <script src="firebase-config.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js" defer></script>
+  <script src="assets/js/firebase-auth.js" defer></script>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="page-loader" aria-hidden="true">
+  <div class="spinner"></div>
+</div>
+<script>
+(function () {
+  // Only show the loader on a genuine fresh load (new tab, refresh, or an
+  // external link) — not when arriving via a link clicked inside the site.
+  var navEntry = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType('navigation')[0] : null;
+  var isReload = navEntry ? navEntry.type === 'reload' : !!(window.performance && performance.navigation && performance.navigation.type === 1);
+  var visitedKey = 'portlioSiteVisited';
+  var alreadyVisited = false;
+  try { alreadyVisited = sessionStorage.getItem(visitedKey) === '1'; } catch (e) {}
+
+  if (alreadyVisited && !isReload) {
+    document.documentElement.setAttribute('data-skip-loader', '1');
+    var loaderEl = document.querySelector('.page-loader');
+    if (loaderEl) loaderEl.classList.add('is-hidden');
+  } else {
+    try { sessionStorage.setItem(visitedKey, '1'); } catch (e) {}
+  }
+})();
+</script>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <picture>
+        <source srcset="assets/images/portlio-logo-nav.webp" type="image/webp" />
+        <img src="assets/images/portlio-logo-nav.png" alt="Portlio" class="logo-img" width="300" height="244" />
+      </picture>
+    </a>
+
+    <a href="index.html" class="btn btn-ghost btn-sm back-home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= PAGE HEADER ================= -->
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Step 1 of 3</span>
+      <h1 data-reveal>Select a Starting Theme</h1>
+      <p data-reveal>Preview each design and pick the one that fits your work — you can always switch themes later from the builder.</p>
+    </div>
+  </section>
+
+  <!-- ================= THEME GRID ================= -->
+  <section class="section-sm">
+    <div class="container">
+      <h2 class="template-category-heading template-category-heading-first" data-reveal>Dark & Bold</h2>
+      <div class="theme-grid">
+        <article class="card card-hover theme-card" data-reveal data-theme="dev">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-dark">Developer</span>
+          </div>
+
+          <div class="theme-preview preview-dev" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="code-line"><span class="ln">1</span><span class="kw">const</span>&nbsp;dev&nbsp;=&nbsp;<span class="str">"Alex Rivera"</span>;</div>
+              <div class="code-line"><span class="ln">2</span><span class="kw">function</span>&nbsp;<span class="fn">renderPortfolio</span>() {</div>
+              <div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="cm">// full-stack engineer</span></div>
+              <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="kw">return</span> projects.map(<span class="fn">show</span>);</div>
+              <div class="code-line"><span class="ln">5</span>}</div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">The Dev Look</h2>
+          <p class="theme-card-desc">Dark, modern developer portfolio with a code-editor inspired layout.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>JetBrains Mono typography</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Code-editor inspired layout</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Dark, high-contrast preview</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="dev">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="dev">Use This Theme</button>
+          </div>
+        </article>
+        <article class="card card-hover theme-card" data-reveal data-theme="forest">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-dark">Nature</span>
+          </div>
+
+          <div class="theme-preview preview-forest" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="f-avatar"></div>
+              <div class="f-lines">
+                <div class="f-name">Ibrahim Khan</div>
+                <div class="f-role">Backend Engineer</div>
+                <span class="f-tag">Available now</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">Forest Green</h2>
+          <p class="theme-card-desc">Dark, earthy theme with green and lime accents for a grounded, focused feel.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Dark, low-glare background</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Natural green &amp; lime accents</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Calm, focused presentation</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="forest">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="forest">Use This Theme</button>
+          </div>
+        </article>
+        <article class="card card-hover theme-card" data-reveal data-theme="noir">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-dark">Luxury</span>
+          </div>
+
+          <div class="theme-preview preview-noir" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="n-avatar"></div>
+              <div class="n-lines">
+                <div class="n-name">Farhan Aziz</div>
+                <div class="n-role">Creative Director</div>
+                <span class="n-tag">View Portfolio</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">Noir Gold</h2>
+          <p class="theme-card-desc">Deep black canvas with warm gold accents for a premium, editorial feel.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Rich black background</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Warm gold highlights</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Great for creatives &amp; executives</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="noir">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="noir">Use This Theme</button>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="template-category-heading" data-reveal>Professional & Minimal</h2>
+      <div class="theme-grid">
+        <article class="card card-hover theme-card" data-reveal data-theme="ocean">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-primary">Professional</span>
+          </div>
+
+          <div class="theme-preview preview-ocean" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="o-avatar"></div>
+              <div class="o-lines">
+                <div class="o-name">Sana Malik</div>
+                <div class="o-role">Product Manager</div>
+                <span class="o-tag">Open to work</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">Ocean Blue</h2>
+          <p class="theme-card-desc">Crisp, professional light theme with cool blue and cyan accents.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Clean, corporate-friendly look</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Cool blue &amp; cyan accents</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Great for product &amp; PM roles</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="ocean">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="ocean">Use This Theme</button>
+          </div>
+        </article>
+        <article class="card card-hover theme-card" data-reveal data-theme="slate">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-outline">Corporate</span>
+          </div>
+
+          <div class="theme-preview preview-slate" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="sl-avatar"></div>
+              <div class="sl-lines">
+                <div class="sl-name">Bilal Ahsan</div>
+                <div class="sl-role">Project Manager</div>
+                <span class="sl-tag">Available now</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">Slate Professional</h2>
+          <p class="theme-card-desc">Cool gray-blue theme with crisp blue accents for a polished, corporate look.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Clean gray-blue palette</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Crisp corporate blue accents</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Great for consultants &amp; managers</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="slate">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="slate">Use This Theme</button>
+          </div>
+        </article>
+        <article class="card card-hover theme-card" data-reveal data-theme="minimalist">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-primary">Freelancer</span>
+          </div>
+
+          <div class="theme-preview preview-minimal" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="m-name">Jordan Blake</div>
+              <div class="m-role">Freelance Designer</div>
+              <span class="m-tag">Available for work</span>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">The Minimalist</h2>
+          <p class="theme-card-desc">Elegant white layout with large typography for a professional freelancer style.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Large, confident typography</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Clean, generous spacing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Minimal, distraction-free preview</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="minimalist">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="minimalist">Use This Theme</button>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="template-category-heading" data-reveal>Creative & Colorful</h2>
+      <div class="theme-grid">
+        <article class="card card-hover theme-card" data-reveal data-theme="pastel">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-outline">Creative</span>
+          </div>
+
+          <div class="theme-preview preview-pastel" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="p-avatar"></div>
+              <div class="p-lines">
+                <div class="p-name">Maya Lin</div>
+                <div class="p-role">Creative Designer</div>
+                <div class="p-chips"><span class="p-chip"></span><span class="p-chip"></span><span class="p-chip"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">The Pastel Aesthetic</h2>
+          <p class="theme-card-desc">Soft, rounded design with friendly color accents for a creative portfolio.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Soft, rounded cards</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Friendly color accents</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Playful, creative preview</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="pastel">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="pastel">Use This Theme</button>
+          </div>
+        </article>
+        <article class="card card-hover theme-card" data-reveal data-theme="sunset">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-outline">Warm</span>
+          </div>
+
+          <div class="theme-preview preview-sunset" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="su-avatar"></div>
+              <div class="su-lines">
+                <div class="su-name">Omar Farooq</div>
+                <div class="su-role">Marketing Lead</div>
+                <span class="su-tag">Let's connect</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">Sunset Warm</h2>
+          <p class="theme-card-desc">Light, inviting theme with warm orange and amber gradients.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Warm, energetic color palette</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Friendly, approachable feel</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Great for marketing &amp; sales roles</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="sunset">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="sunset">Use This Theme</button>
+          </div>
+        </article>
+        <article class="card card-hover theme-card" data-reveal data-theme="violet">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-primary">Creative</span>
+          </div>
+
+          <div class="theme-preview preview-violet" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="v-avatar"></div>
+              <div class="v-lines">
+                <div class="v-name">Layla Ahmed</div>
+                <div class="v-role">UI/UX Designer</div>
+                <span class="v-tag">Open to work</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">Violet Dream</h2>
+          <p class="theme-card-desc">Soft lavender background with bold violet accents for a modern, creative feel.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Light lavender palette</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Bold violet accents</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Ideal for designers &amp; artists</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="violet">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="violet">Use This Theme</button>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="template-category-heading" data-reveal>Featured Template</h2>
+      <div class="theme-grid">
+        <article class="card card-hover theme-card" data-reveal data-theme="rose">
+          <span class="selected-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            Currently Selected
+          </span>
+
+          <div class="theme-card-head">
+            <span class="badge badge-outline">Elegant</span>
+          </div>
+
+          <div class="theme-preview preview-rose" aria-hidden="true">
+            <div class="theme-preview-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <div class="theme-preview-body">
+              <div class="r-avatar"></div>
+              <div class="r-lines">
+                <div class="r-name">Anaya Sheikh</div>
+                <div class="r-role">Brand Designer</div>
+                <span class="r-tag">Hire me</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="theme-card-title">Rose Gold</h2>
+          <p class="theme-card-desc">Light, elegant theme with blush pink and gold accents for a luxury feel.</p>
+
+          <ul class="theme-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Elegant pink &amp; gold palette</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Soft, luxury-brand feel</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Great for design &amp; brand roles</li>
+          </ul>
+
+          <div class="theme-actions">
+            <button class="btn btn-outline" type="button" data-preview-theme="rose">Live Preview</button>
+            <button class="btn btn-primary" type="button" data-use-theme="rose">Use This Theme</button>
+          </div>
+        </article>
+      </div>
+
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= LIVE PREVIEW MODAL (shared, content swapped by JS) ================= -->
+<div class="modal-overlay" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" aria-describedby="preview-modal-desc" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="preview-modal-title">Theme preview</h3>
+      <button class="modal-close" data-modal-close aria-label="Close dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="preview-modal-desc" class="mb-4">A closer look at this theme's layout and typography.</p>
+      <div id="preview-modal-content"><!-- Filled dynamically by templates.js --></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-modal-close type="button">Close</button>
+      <button class="btn btn-primary" data-preview-use type="button">Use This Theme</button>
+    </div>
+  </div>
+</div>
+
+<button class="back-to-top" data-back-to-top aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ==========================================================================
+   Portlio — Global JS Foundation
+   Phase 1: reusable interaction layer. No business logic.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Utility functions
+     ------------------------------------------------------------------ */
+  const Util = {
+    qs: (sel, ctx) => (ctx || document).querySelector(sel),
+    qsa: (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel)),
+
+    on(el, event, handler, opts) {
+      if (!el) return;
+      el.addEventListener(event, handler, opts);
+    },
+
+    debounce(fn, wait = 150) {
+      let t;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn(...args), wait);
+      };
+    },
+
+    throttle(fn, limit = 150) {
+      let inThrottle = false;
+      return (...args) => {
+        if (inThrottle) return;
+        fn(...args);
+        inThrottle = true;
+        setTimeout(() => (inThrottle = false), limit);
+      };
+    },
+
+    createEl(tag, className, html) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (html != null) el.innerHTML = html;
+      return el;
+    },
+
+    trapFocus(container) {
+      const focusable = Util.qsa(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+        container
+      );
+      if (!focusable.length) return () => {};
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      function handleKey(e) {
+        if (e.key !== 'Tab') return;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      container.addEventListener('keydown', handleKey);
+      first.focus();
+      return () => container.removeEventListener('keydown', handleKey);
+    }
+  };
+
+  /* ------------------------------------------------------------------
+     Ripple effect — applies to any element with .btn or [data-ripple]
+     ------------------------------------------------------------------ */
+  function initRipple() {
+    Util.on(document, 'click', (e) => {
+      const target = e.target.closest('.btn, [data-ripple]');
+      if (!target || target.disabled) return;
+
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = Util.createEl('span', 'ripple');
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+      const prevPosition = getComputedStyle(target).position;
+      if (prevPosition === 'static') target.style.position = 'relative';
+      target.appendChild(ripple);
+
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Navbar: sticky shadow + mobile menu toggle
+     ------------------------------------------------------------------ */
+  function initNavbar() {
+    const navbar = Util.qs('.navbar');
+    const burger = Util.qs('[data-navbar-toggle]');
+    const mobileMenu = Util.qs('[data-navbar-mobile]');
+
+    if (navbar) {
+      const onScroll = Util.throttle(() => {
+        navbar.classList.toggle('is-scrolled', window.scrollY > 8);
+      }, 100);
+      Util.on(window, 'scroll', onScroll);
+      onScroll();
+    }
+
+    if (burger && mobileMenu) {
+      Util.on(burger, 'click', () => {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        burger.classList.toggle('is-open', isOpen);
+        burger.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      Util.qsa('a', mobileMenu).forEach((link) => {
+        Util.on(link, 'click', () => {
+          mobileMenu.classList.remove('is-open');
+          burger.classList.remove('is-open');
+          burger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Toast notification system
+     window.PortlioToast.show({ type, title, message, duration })
+     ------------------------------------------------------------------ */
+  const ToastIcons = {
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',
+    warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+  };
+
+  function initToastSystem() {
+    let container = Util.qs('.toast-container');
+    if (!container) {
+      container = Util.createEl('div', 'toast-container');
+      container.setAttribute('aria-live', 'polite');
+      container.setAttribute('role', 'status');
+      document.body.appendChild(container);
+    }
+
+    function show({ type = 'info', title = '', message = '', duration = 4000 } = {}) {
+      const toast = Util.createEl('div', `toast toast-${type}`);
+      toast.innerHTML = `
+        ${ToastIcons[type] || ToastIcons.info}
+        <div class="toast-content">
+          ${title ? `<div class="toast-title">${title}</div>` : ''}
+          ${message ? `<div class="toast-message">${message}</div>` : ''}
+        </div>
+        <button class="toast-close" aria-label="Dismiss notification" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>`;
+
+      container.appendChild(toast);
+
+      function dismiss() {
+        toast.classList.add('is-leaving');
+        toast.addEventListener('animationend', () => toast.remove(), { once: true });
+      }
+
+      Util.on(Util.qs('.toast-close', toast), 'click', dismiss);
+      if (duration > 0) setTimeout(dismiss, duration);
+
+      return { dismiss };
+    }
+
+    window.PortlioToast = { show };
+  }
+
+  /* ------------------------------------------------------------------
+     Modal system
+     Trigger: [data-modal-open="modal-id"]
+     Close:   [data-modal-close] inside the modal, overlay click, Escape
+     ------------------------------------------------------------------ */
+  function initModalSystem() {
+    let releaseFocusTrap = null;
+    let lastFocused = null;
+
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      lastFocused = document.activeElement;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const modal = Util.qs('.modal', overlay) || overlay;
+      releaseFocusTrap = Util.trapFocus(modal);
+    }
+
+    function closeModal(overlay) {
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (releaseFocusTrap) releaseFocusTrap();
+      if (lastFocused) lastFocused.focus();
+    }
+
+    Util.on(document, 'click', (e) => {
+      const opener = e.target.closest('[data-modal-open]');
+      if (opener) {
+        e.preventDefault();
+        openModal(opener.getAttribute('data-modal-open'));
+        return;
+      }
+      const closer = e.target.closest('[data-modal-close]');
+      if (closer) {
+        closeModal(closer.closest('.modal-overlay'));
+        return;
+      }
+      if (e.target.classList.contains('modal-overlay')) {
+        closeModal(e.target);
+      }
+    });
+
+    Util.on(document, 'keydown', (e) => {
+      if (e.key === 'Escape') {
+        const open = Util.qs('.modal-overlay.is-open');
+        if (open) closeModal(open);
+      }
+    });
+
+    window.PortlioModal = { open: openModal, close: closeModal };
+  }
+
+  /* ------------------------------------------------------------------
+     Scroll reveal — elements with [data-reveal]
+     ------------------------------------------------------------------ */
+  function initScrollReveal() {
+    const targets = Util.qsa('[data-reveal]');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  /* ------------------------------------------------------------------
+     Back to top button
+     ------------------------------------------------------------------ */
+  function initBackToTop() {
+    const btn = Util.qs('[data-back-to-top]');
+    if (!btn) return;
+
+    const onScroll = Util.throttle(() => {
+      btn.classList.toggle('is-visible', window.scrollY > 480);
+    }, 150);
+    Util.on(window, 'scroll', onScroll);
+
+    Util.on(btn, 'click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Page loader — hides once window has loaded
+     ------------------------------------------------------------------ */
+  function initPageLoader() {
+    const loader = Util.qs('.page-loader');
+    if (!loader) return;
+    // Internal navigation already hid the loader instantly (see the
+    // inline script right after the loader markup) — nothing to do.
+    if (document.documentElement.hasAttribute('data-skip-loader')) return;
+    window.addEventListener('load', () => {
+      setTimeout(() => loader.classList.add('is-hidden'), 350);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Init
+     ------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.classList.remove('no-js');
+    initRipple();
+    initNavbar();
+    initToastSystem();
+    initModalSystem();
+    initScrollReveal();
+    initBackToTop();
+    initPageLoader();
+  });
+
+  window.PortlioUtil = Util;
+})();
+
+
+/* ==========================================================================
+   Portlio — Templates Showcase (Phase 3) — page-specific JS
+   Reuses the global init from script.js (ripple, navbar, toasts, modal,
+   scroll reveal, back-to-top, page loader) untouched. This file only adds
+   the theme-selection behavior needed on this page.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'selectedTheme';
+
+  // Populated as soon as auth state resolves (see firebase-auth.js, loaded
+  // in <head>) so useTheme() below never has to wait on it — the check has
+  // already happened by the time someone picks a template.
+  var currentAuthUser = undefined; // undefined = not resolved yet, null = signed out
+  (function trackAuthState() {
+    function onReady() {
+      if (!window.PortlioAuth) return;
+      window.PortlioAuth.onChange(function (user) { currentAuthUser = user; });
+    }
+    if (window.PortlioAuth) onReady();
+    else window.addEventListener('portlio-auth-ready', onReady, { once: true });
+  })();
+
+  // Content shown inside the shared "Live Preview" modal per theme.
+  // Kept in one place so the modal and the on-card preview never drift apart.
+  var PREVIEW_CONTENT = {
+    dev: {
+      title: 'The Dev Look',
+      markup:
+        '<div class="theme-preview preview-dev" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="code-line"><span class="ln">1</span><span class="kw">const</span>&nbsp;dev&nbsp;=&nbsp;<span class="str">"Alex Rivera"</span>;</div>' +
+        '<div class="code-line"><span class="ln">2</span><span class="kw">function</span>&nbsp;<span class="fn">renderPortfolio</span>() {</div>' +
+        '<div class="code-line"><span class="ln">3</span>&nbsp;&nbsp;<span class="cm">// full-stack engineer</span></div>' +
+        '<div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;<span class="kw">return</span> projects.map(<span class="fn">show</span>);</div>' +
+        '<div class="code-line"><span class="ln">5</span>}</div>' +
+        '</div></div>'
+    },
+    minimalist: {
+      title: 'The Minimalist',
+      markup:
+        '<div class="theme-preview preview-minimal" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="m-name">Jordan Blake</div>' +
+        '<div class="m-role">Freelance Designer</div>' +
+        '<span class="m-tag">Available for work</span>' +
+        '</div></div>'
+    },
+    pastel: {
+      title: 'The Pastel Aesthetic',
+      markup:
+        '<div class="theme-preview preview-pastel" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="p-avatar"></div>' +
+        '<div class="p-lines">' +
+        '<div class="p-name">Maya Lin</div>' +
+        '<div class="p-role">Creative Designer</div>' +
+        '<div class="p-chips"><span class="p-chip"></span><span class="p-chip"></span><span class="p-chip"></span></div>' +
+        '</div></div></div>'
+    },
+    ocean: {
+      title: 'Ocean Blue',
+      markup:
+        '<div class="theme-preview preview-ocean" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="o-avatar"></div>' +
+        '<div class="o-lines">' +
+        '<div class="o-name">Sana Malik</div>' +
+        '<div class="o-role">Product Manager</div>' +
+        '<span class="o-tag">Open to work</span>' +
+        '</div></div></div>'
+    },
+    sunset: {
+      title: 'Sunset Warm',
+      markup:
+        '<div class="theme-preview preview-sunset" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="su-avatar"></div>' +
+        '<div class="su-lines">' +
+        '<div class="su-name">Omar Farooq</div>' +
+        '<div class="su-role">Marketing Lead</div>' +
+        '<span class="su-tag">Let\u2019s connect</span>' +
+        '</div></div></div>'
+    },
+    forest: {
+      title: 'Forest Green',
+      markup:
+        '<div class="theme-preview preview-forest" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="f-avatar"></div>' +
+        '<div class="f-lines">' +
+        '<div class="f-name">Ibrahim Khan</div>' +
+        '<div class="f-role">Backend Engineer</div>' +
+        '<span class="f-tag">Available now</span>' +
+        '</div></div></div>'
+    },
+    rose: {
+      title: 'Rose Gold',
+      markup:
+        '<div class="theme-preview preview-rose" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="r-avatar"></div>' +
+        '<div class="r-lines">' +
+        '<div class="r-name">Anaya Sheikh</div>' +
+        '<div class="r-role">Brand Designer</div>' +
+        '<span class="r-tag">Hire me</span>' +
+        '</div></div></div>'
+    },
+    noir: {
+      title: 'Noir Gold',
+      markup:
+        '<div class="theme-preview preview-noir" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="n-avatar"></div>' +
+        '<div class="n-lines">' +
+        '<div class="n-name">Farhan Aziz</div>' +
+        '<div class="n-role">Creative Director</div>' +
+        '<span class="n-tag">View Portfolio</span>' +
+        '</div></div></div>'
+    },
+    violet: {
+      title: 'Violet Dream',
+      markup:
+        '<div class="theme-preview preview-violet" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="v-avatar"></div>' +
+        '<div class="v-lines">' +
+        '<div class="v-name">Layla Ahmed</div>' +
+        '<div class="v-role">UI/UX Designer</div>' +
+        '<span class="v-tag">Open to work</span>' +
+        '</div></div></div>'
+    },
+    slate: {
+      title: 'Slate Professional',
+      markup:
+        '<div class="theme-preview preview-slate" aria-hidden="true">' +
+        '<div class="theme-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+        '<div class="theme-preview-body">' +
+        '<div class="sl-avatar"></div>' +
+        '<div class="sl-lines">' +
+        '<div class="sl-name">Bilal Ahsan</div>' +
+        '<div class="sl-role">Project Manager</div>' +
+        '<span class="sl-tag">Available now</span>' +
+        '</div></div></div>'
+    }
+  };
+
+  function highlightSelectedTheme() {
+    var selected = localStorage.getItem(STORAGE_KEY);
+    if (!selected) return;
+    var card = document.querySelector('.theme-card[data-theme="' + selected + '"]');
+    if (card) card.classList.add('is-selected');
+  }
+
+  function useTheme(themeId) {
+    localStorage.setItem(STORAGE_KEY, themeId);
+
+    // Auth state has been resolving in the background since the page
+    // loaded (see trackAuthState() above), so in the common case we
+    // already know here whether to send the visitor to the Builder or
+    // straight to Login/Signup — no need to open the Builder page first
+    // just to have it redirect from there.
+    if (currentAuthUser === null) {
+      window.location.href = 'login.html?redirect=' + encodeURIComponent('builder.html?from=templates&new=1');
+      return;
+    }
+
+    if (window.PortlioToast) {
+      window.PortlioToast.show({
+        type: 'success',
+        title: 'Theme selected',
+        message: 'Taking you to the builder...',
+        duration: 1200
+      });
+    }
+    // Small delay so the toast/selection state is visible before navigating.
+    // (currentAuthUser here is either a signed-in user, or — rarely, if
+    // auth hasn't resolved yet — still unknown; either way the Builder's
+    // own auth guard covers that edge case, same as before this change.)
+    setTimeout(function () {
+      window.location.href = 'builder.html?from=templates&new=1';
+    }, 500);
+  }
+
+  function openLivePreview(themeId) {
+    var data = PREVIEW_CONTENT[themeId];
+    var modal = document.getElementById('preview-modal');
+    if (!data || !modal) return;
+
+    modal.querySelector('.modal-title').textContent = data.title;
+    modal.querySelector('#preview-modal-content').innerHTML = data.markup;
+
+    var useBtn = modal.querySelector('[data-preview-use]');
+    useBtn.setAttribute('data-theme', themeId);
+
+    if (window.PortlioModal) window.PortlioModal.open('preview-modal');
+  }
+
+  function initThemeSelection() {
+    document.addEventListener('click', function (e) {
+      var useBtn = e.target.closest('[data-use-theme]');
+      if (useBtn) {
+        useTheme(useBtn.getAttribute('data-use-theme'));
+        return;
+      }
+
+      var previewBtn = e.target.closest('[data-preview-theme]');
+      if (previewBtn) {
+        openLivePreview(previewBtn.getAttribute('data-preview-theme'));
+        return;
+      }
+
+      // "Use This Theme" button inside the live-preview modal itself.
+      var modalUseBtn = e.target.closest('[data-preview-use]');
+      if (modalUseBtn) {
+        useTheme(modalUseBtn.getAttribute('data-theme'));
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    highlightSelectedTheme();
+    initThemeSelection();
+  });
+})();
+
+</script>
+</body>
+</html>

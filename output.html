@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="meta-title">Portfolio — Portlio</title>
+<meta id="meta-description" name="description" content="A live portfolio generated with Portlio." />
+<meta id="meta-robots" name="robots" content="noindex" />
+<link id="meta-canonical" rel="canonical" href="https://portlio.app/output.html" />
+
+<!-- ================= OPEN GRAPH (fallback values — overwritten dynamically
+     once the portfolio's own data loads, see the script near the end of
+     this file) ================= -->
+<meta id="meta-og-type" property="og:type" content="profile" />
+<meta id="meta-og-url" property="og:url" content="https://portlio.app/output.html" />
+<meta property="og:site_name" content="Portlio" />
+<meta property="og:locale" content="en_US" />
+<meta id="meta-og-title" property="og:title" content="Portfolio — Portlio" />
+<meta id="meta-og-description" property="og:description" content="A live portfolio generated with Portlio." />
+<meta id="meta-og-image" property="og:image" content="https://portlio.app/assets/images/og-image.png" />
+<meta id="meta-og-image-type" property="og:image:type" content="image/png" />
+<meta id="meta-og-image-width" property="og:image:width" content="1200" />
+<meta id="meta-og-image-height" property="og:image:height" content="630" />
+<meta id="meta-og-image-alt" property="og:image:alt" content="Portlio — Build Your Professional Portfolio in Minutes" />
+
+<!-- ================= TWITTER CARD (fallback values, same note as above) ================= -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta id="meta-twitter-title" name="twitter:title" content="Portfolio — Portlio" />
+<meta id="meta-twitter-description" name="twitter:description" content="A live portfolio generated with Portlio." />
+<meta id="meta-twitter-image" name="twitter:image" content="https://portlio.app/assets/images/og-image.png" />
+<meta id="meta-twitter-image-alt" name="twitter:image:alt" content="Portlio — Build Your Professional Portfolio in Minutes" />
+
+<link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta name="theme-color" content="#0D9488" />
+<!-- Fonts: loaded async (preload + swap to stylesheet on load) so the
+     Google Fonts request never blocks first paint. Falls back to a plain
+     stylesheet if JS is disabled. Replaces a render-blocking @import that
+     used to live inside the <style> block below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
+<script type="application/ld+json" id="meta-jsonld"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+<script src="firebase-config.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js" defer></script>
+<script src="firebase-db.js" defer></script>
+<!-- Needed only to tell an owner's own browser apart from a public visitor,
+     so the Edit/Copy/Print actions can be limited to the owner (see
+     applyFabMode() below). Never used to gate portfolio content itself —
+     the portfolio data loads the same way for everyone via firebase-db.js. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js" defer></script>
+<script src="assets/js/firebase-auth.js" defer></script>
+<!-- Powers the Contact section's "Send Message" form below — see
+     assets/js/emailjs-config.js for the one-time setup this needs. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<script src="assets/js/emailjs-config.js" defer></script>
+<!-- Optional Contact form spam protection (Critical Bug #3 audit fix) —
+     no-op and no network request unless a Turnstile site key is set, see
+     assets/js/turnstile-config.js. -->
+<script src="assets/js/turnstile-config.js" defer></script>
+<style>
+/* ==========================================================================
+   Portlio — output.html
+   Public-facing portfolio renderer. Reads the same localStorage data the
+   builder writes (portifyBuilderData / selectedTheme) and renders it as a
+   real website — no forms, no dashboard chrome, no builder UI.
+   ========================================================================== */
+
+/* Fonts loaded via <link rel="preload">...swap-to-stylesheet in <head>
+   (async, non-render-blocking) instead of @import. */
+
+:root {
+  --color-primary: #0D9488;
+  --color-primary-dark: #0B7A70;
+  --color-primary-light: #14B8A6;
+  --color-secondary: #0F172A;
+  --color-muted: #64748B;
+  --color-border: rgba(100, 116, 139, 0.22);
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 24px; --radius-xl: 32px; --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.06), 0 1px 1px rgba(15,23,42,.04);
+  --shadow-md: 0 6px 16px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.05);
+  --shadow-lg: 0 20px 45px rgba(15,23,42,.14), 0 6px 14px rgba(15,23,42,.06);
+  --shadow-xl: 0 30px 70px rgba(15,23,42,.22);
+  --glass-bg: rgba(255,255,255,0.6);
+  --glass-border: rgba(255,255,255,0.4);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-base: 240ms;
+  --t-slow: 520ms;
+
+  --container-width: 1080px;
+
+  /* Theme surface tokens — overridden per data-theme below */
+  --bg: #0A0A17;
+  --bg-alt: #12121F;
+  --text: #EDEDF7;
+  --text-muted: #9498B0;
+  --accent: #8B5CF6;
+  --accent-2: #2DD4BF;
+  --accent-text: #FFFFFF;
+  --card-bg: rgba(255,255,255,0.035);
+  --card-border: rgba(139,92,246,0.18);
+  --heading-font: var(--font-heading);
+  --divider: rgba(148,152,176,0.14);
+  --nav-bg: rgba(10,10,23,0.72);
+  --avatar-bg: linear-gradient(135deg,#8B5CF6,#2DD4BF); --avatar-text: #0A0A17;
+  --chip-bg: rgba(139,92,246,0.14); --chip-text: #C4B5FD; --chip-border: rgba(139,92,246,0.28);
+  --fab-bg: rgba(18,18,31,0.88); --fab-border: rgba(139,92,246,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  background-image:
+    radial-gradient(38% 32% at 82% 4%, rgba(139,92,246,0.20), transparent 70%),
+    radial-gradient(30% 26% at 8% 18%, rgba(45,212,191,0.10), transparent 70%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background var(--t-slow) var(--ease-out), color var(--t-slow) var(--ease-out);
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: var(--accent); text-decoration: none; }
+h1, h2, h3, h4 { font-family: var(--heading-font); color: var(--text); letter-spacing: -0.02em; line-height: 1.15; }
+p { color: var(--text-muted); }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection { background: rgba(139,92,246,0.35); color: #fff; }
+
+.skip-link {
+  position: fixed; top: -100px; left: var(--space-4);
+  background: var(--accent); color: #fff; padding: 10px 18px;
+  border-radius: var(--radius-sm); z-index: 1000; font-weight: 600;
+  transition: top var(--t-base) var(--ease-out);
+}
+.skip-link:focus { top: var(--space-4); }
+
+.container { width: 100%; max-width: var(--container-width); margin-inline: auto; padding-inline: var(--space-6); }
+
+/* ---------------- Reveal-on-scroll ---------------- */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+/* ---------------- Top nav ---------------- */
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-3) var(--space-6);
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  background: var(--nav-bg, rgba(10,10,23,0.72));
+  border-bottom: 1px solid var(--divider);
+}
+.site-nav .nav-inner {
+  width: 100%; max-width: var(--container-width);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+}
+.nav-brand { font-family: var(--heading-font); font-weight: 800; font-size: 1.05rem; color: var(--text); }
+.nav-brand .accent { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: var(--space-1); flex-wrap: wrap; }
+.nav-links a {
+  color: var(--text-muted); font-size: 0.85rem; font-weight: 600;
+  padding: 8px 12px; border-radius: var(--radius-pill);
+  transition: background var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+}
+.nav-links a:hover, .nav-links a:focus-visible { background: var(--chip-bg); color: var(--accent); }
+.nav-cta {
+  margin-left: var(--space-2); background: var(--accent); color: var(--accent-text) !important;
+  font-weight: 700; padding: 9px 18px !important;
+  box-shadow: 0 8px 18px -6px rgba(139,92,246,0.55);
+}
+.nav-cta:hover, .nav-cta:focus-visible { filter: brightness(1.08); }
+.nav-toggle {
+  display: none; width: 38px; height: 38px; border-radius: var(--radius-sm);
+  align-items: center; justify-content: center; background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text);
+}
+.nav-toggle svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: var(--bg-alt); border-bottom: 1px solid var(--divider); padding: var(--space-3) var(--space-5); gap: 2px; }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { padding: 12px 14px; }
+  .nav-cta { margin-left: 0; text-align: center; }
+  .nav-toggle { display: flex; }
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+  padding: var(--space-10) 0 var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: calc(var(--space-16) + 24px);
+  max-width: 980px; margin-inline: auto;
+}
+.hero-copy { min-width: 0; }
+.hero-avatar-wrap {
+  width: 260px; height: 260px; margin: 0 auto;
+  border-radius: 50%; padding: 5px; position: relative;
+  background: conic-gradient(from 180deg, var(--accent), var(--accent-2, var(--accent)), var(--accent));
+  box-shadow: 0 0 0 1px rgba(139,92,246,0.15), var(--shadow-xl), 0 0 60px -8px rgba(139,92,246,0.45);
+  animation: heroPop 700ms var(--ease-out) both;
+  flex-shrink: 0;
+}
+.hero-avatar {
+  width: 100%; height: 100%; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--heading-font); font-weight: 800; font-size: 3.6rem;
+  background: var(--avatar-bg, var(--accent)); color: var(--avatar-text, #fff);
+  object-fit: cover;
+  border: 5px solid var(--bg);
+}
+@keyframes heroPop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 16px; border-radius: var(--radius-pill);
+  background: var(--chip-bg); color: var(--chip-text);
+  border: 1px solid var(--chip-border); font-size: 0.82rem; font-weight: 700;
+  margin-bottom: calc(var(--space-4) + 8px);
+}
+.hero-name { font-size: clamp(2.1rem, 4.6vw, 3.2rem); font-weight: 800; }
+.hero-name .accent { color: var(--accent); }
+.hero-title { font-size: clamp(1rem, 1.8vw, 1.2rem); color: var(--accent-2, var(--accent)); font-weight: 700; margin-top: calc(var(--space-2) + 8px); font-family: var(--heading-font); }
+.hero-tagline { max-width: 480px; margin-top: calc(var(--space-4) + 8px); font-size: 1rem; color: var(--text-muted); }
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5);
+  margin-top: calc(var(--space-5) + 8px); font-size: 0.9rem; color: var(--text-muted);
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-meta svg { width: 16px; height: 16px; stroke: var(--accent); flex-shrink: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: calc(var(--space-6) + 8px); }
+.hero-actions a {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92rem;
+  padding: 13px 26px; border-radius: var(--radius-pill);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.hero-actions a.primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 10px 24px -6px rgba(139,92,246,0.55); }
+.hero-actions a.secondary { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text); }
+.hero-actions a:hover, .hero-actions a:focus-visible { transform: translateY(-3px); }
+.hero-actions svg { width: 15px; height: 15px; }
+.hero-social { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.hero-social a {
+  width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--card-bg); color: var(--text); border: 1px solid var(--card-border);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+.hero-social a:hover, .hero-social a:focus-visible { transform: translateY(-3px) scale(1.05); box-shadow: var(--shadow-md); color: var(--accent); border-color: var(--accent); }
+.hero-social svg { width: 17px; height: 17px; }
+.hero-scroll-cue {
+  display: flex; justify-content: center; margin-top: var(--space-4);
+  animation: bounce 2.2s ease-in-out infinite;
+}
+.hero-scroll-cue svg { width: 22px; height: 22px; color: var(--text-muted); opacity: 0.6; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+@media (max-width: 760px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .hero-avatar-wrap { width: 190px; height: 190px; }
+  .hero-avatar { font-size: 2.4rem; }
+  .hero-meta, .hero-actions, .hero-social { justify-content: center; }
+  .hero-tagline { margin-inline: auto; }
+}
+
+/* ---------------- Sections ---------------- */
+.section { padding-block: var(--space-8); border-top: 1px solid var(--divider); }
+.section:first-of-type { border-top: none; }
+.section-head { text-align: center; margin-bottom: var(--space-6); }
+.section-eyebrow {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: var(--space-2); display: block;
+}
+.section-title { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; }
+
+/* ---------------- About: premium divider + generous breathing room ---------------- */
+#about {
+  border-top: none;
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-16);
+  position: relative;
+}
+#about::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 70%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+}
+#about .section-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.about-body {
+  max-width: 620px;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  letter-spacing: 0.012em;
+  color: var(--text);
+  position: relative;
+}
+.about-info-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-5);
+  max-width: 660px; margin: var(--space-8) auto 0;
+}
+.about-info-item {
+  display: flex; align-items: flex-start; gap: var(--space-3); text-align: left;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: 0 2px 6px rgba(15,23,42,0.05), 0 1px 2px rgba(15,23,42,0.04);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: transform 380ms var(--ease-out), box-shadow 380ms var(--ease-out), border-color 380ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+#about.is-visible .about-info-item {
+  animation: aboutCardIn 640ms var(--ease-out) both;
+}
+#about.is-visible .about-info-item:nth-child(1) { animation-delay: 90ms; }
+#about.is-visible .about-info-item:nth-child(2) { animation-delay: 180ms; }
+#about.is-visible .about-info-item:nth-child(3) { animation-delay: 270ms; }
+#about.is-visible .about-info-item:nth-child(4) { animation-delay: 360ms; }
+@keyframes aboutCardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.about-info-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(15,23,42,0.10), 0 4px 10px rgba(15,23,42,0.05);
+  border-color: var(--accent);
+}
+.about-info-item:active { transform: translateY(-1px) scale(0.98); }
+.about-info-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-md); flex-shrink: 0;
+  background: var(--chip-bg); color: var(--chip-text); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 1px rgba(139,92,246,0.06), 0 0 16px -4px var(--accent);
+  transition: box-shadow 380ms var(--ease-out), transform 380ms var(--ease-out);
+}
+.about-info-item:hover .about-info-icon { transform: scale(1.06); box-shadow: 0 0 0 1px rgba(139,92,246,0.1), 0 0 22px -3px var(--accent); }
+.about-info-icon svg { width: 20px; height: 20px; }
+.about-info-body { min-width: 0; flex: 1 1 auto; }
+.about-info-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.01em; }
+.about-info-value {
+  font-size: 0.92rem; color: var(--text); font-weight: 700; margin-top: 2px;
+  overflow-wrap: anywhere; word-wrap: break-word; word-break: break-word; hyphens: auto;
+}
+.about-objective {
+  max-width: 620px; margin: var(--space-6) auto 0; text-align: center;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8); box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; justify-content: center;
+}
+.about-objective svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+.about-objective p { color: var(--text); font-weight: 500; text-align: left; flex: 1; min-width: 200px; }
+
+/* Stats row */
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3);
+  max-width: 920px; margin: var(--space-5) auto 0;
+}
+.stat-card {
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4); text-align: center;
+  transition: transform var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+.stat-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.stat-value { font-family: var(--heading-font); font-weight: 800; font-size: 1.9rem; color: var(--accent); }
+.stat-value.is-status { font-size: 1.1rem; color: var(--accent-2, var(--accent)); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.stat-value.is-status svg { width: 18px; height: 18px; }
+.stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+
+/* Timeline (Experience) */
+.timeline { max-width: 760px; margin-inline: auto; display: flex; flex-direction: column; gap: 0; position: relative; }
+.timeline::before {
+  content: ''; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--divider) 85%);
+}
+.timeline-item { position: relative; padding: 0 0 var(--space-10) var(--space-10); }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: ''; position: absolute; left: 0; top: 6px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--card-bg); border: 3px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.timeline-item:hover::before { transform: scale(1.15); }
+.timeline-card {
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6); box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+.timeline-item:hover .timeline-card { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+.timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.timeline-role { font-family: var(--heading-font); font-weight: 700; font-size: 1.15rem; }
+.timeline-org { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-top: 2px; }
+.timeline-date {
+  font-size: 0.76rem; color: var(--text-muted); font-family: var(--font-mono); white-space: nowrap;
+  background: var(--chip-bg, rgba(13,148,136,0.1)); padding: 4px 10px; border-radius: var(--radius-pill);
+}
+.timeline-desc { margin-top: var(--space-3); font-size: 0.96rem; }
+
+/* Education — distinct card grid (separate from the Experience timeline) */
+.education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); max-width: 960px; margin-inline: auto; }
+.edu-card {
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  padding: var(--space-6); box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+.edu-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.edu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.edu-card-icon {
+  width: 46px; height: 46px; border-radius: var(--radius-md); margin-bottom: var(--space-4);
+  background: var(--chip-bg, rgba(13,148,136,0.1)); color: var(--chip-text, var(--accent));
+  display: flex; align-items: center; justify-content: center;
+}
+.edu-card-icon svg { width: 22px; height: 22px; }
+.edu-degree { font-family: var(--heading-font); font-weight: 700; font-size: 1.1rem; }
+.edu-institute { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-top: 2px; }
+.edu-year { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); margin-top: var(--space-3); }
+.edu-desc { margin-top: var(--space-3); font-size: 0.92rem; }
+
+/* Skills — animated badges */
+.skills-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); max-width: 880px; margin-inline: auto; }
+.skill-pill {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: var(--radius-md);
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  font-weight: 600; font-size: 0.88rem; color: var(--text);
+  box-shadow: var(--shadow-sm);
+  opacity: 0; transform: translateY(14px) scale(0.92);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), background var(--t-base) var(--ease-out);
+}
+.skill-pill-icon {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--skill-color, var(--accent)); color: #fff;
+}
+.skill-pill-icon svg { width: 14px; height: 14px; }
+.is-visible .skill-pill {
+  animation: skillIn 520ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes skillIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+.skill-pill:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+/* Project cards */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8); }
+.project-card.is-hidden { display: none; }
+.projects-more-wrap { display: flex; justify-content: center; margin-top: var(--space-10); }
+.btn-view-all {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem;
+  padding: 13px 26px; border-radius: var(--radius-pill);
+  background: var(--accent); color: var(--accent-text);
+  box-shadow: 0 10px 24px -6px rgba(139,92,246,0.5);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.btn-view-all:hover, .btn-view-all:focus-visible { transform: translateY(-3px); }
+.btn-view-all svg { width: 15px; height: 15px; transition: transform var(--t-base) var(--ease-out); }
+.btn-view-all[aria-expanded="true"] svg { transform: rotate(180deg); }
+.project-card {
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl);
+  padding: 0; display: flex; flex-direction: column; gap: 0;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.05), 0 1px 2px rgba(15,23,42,0.04);
+  overflow: hidden;
+  opacity: 0; transform: translateY(24px);
+  transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out), border-color 420ms var(--ease-out);
+}
+.is-visible .project-card {
+  animation: projectCardIn 640ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes projectCardIn { to { opacity: 1; transform: translateY(0); } }
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 46px rgba(15,23,42,0.12), 0 6px 16px rgba(15,23,42,0.06);
+  border-color: var(--accent);
+}
+.project-card-banner {
+  height: 128px; position: relative; flex-shrink: 0; overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), var(--bg-alt) 130%);
+  display: flex; align-items: center; padding: 0 var(--space-6);
+}
+.project-card-banner.has-image {
+  height: auto;
+  padding: 0;
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+.project-card-banner::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 140% at 15% 0%, rgba(255,255,255,0.22), transparent 60%);
+  transition: opacity 420ms var(--ease-out);
+}
+.project-card-banner.has-image::after { display: none; }
+.project-card-banner-icon {
+  position: relative; z-index: 1;
+  width: 46px; height: 46px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: transform 420ms var(--ease-out);
+}
+.project-card-banner svg { width: 24px; height: 24px; color: var(--accent-text); opacity: 0.95; }
+.project-card-banner img {
+  position: static; display: block;
+  width: 100% !important; height: auto !important;
+  min-width: 0; min-height: 0;
+  max-width: 100% !important; max-height: none !important;
+  object-fit: contain !important; object-position: center;
+  transition: transform 500ms var(--ease-out);
+}
+.project-card:hover .project-card-banner-icon { transform: scale(1.08) rotate(-4deg); }
+.project-card:hover .project-card-banner img { transform: scale(1.06); }
+.project-card-body { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
+.project-name { font-family: var(--heading-font); font-weight: 800; font-size: 1.32rem; letter-spacing: -0.01em; line-height: 1.3; }
+.project-tech-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.project-tech-tag {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--chip-text, var(--accent));
+  background: var(--chip-bg, rgba(13,148,136,0.1)); padding: 5px 12px; border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.project-tech-tag:hover { transform: translateY(-2px) scale(1.05); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.project-desc {
+  font-size: 0.94rem; line-height: 1.7; color: var(--text-muted); flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.project-links { display: flex; gap: var(--space-3); margin-top: var(--space-2); flex-wrap: wrap; }
+.project-links a {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.85rem;
+  padding: 9px 16px; border-radius: var(--radius-pill);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms var(--ease-out), color 260ms var(--ease-out);
+}
+.project-links a:active { transform: translateY(-1px) scale(0.97); }
+.project-links a.link-code {
+  background: transparent; border: 1.5px solid var(--card-border); color: var(--text);
+}
+.project-links a.link-code:hover, .project-links a.link-code:focus-visible { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.project-links a.link-demo {
+  background: var(--accent); color: var(--accent-text); box-shadow: 0 6px 16px -4px rgba(139,92,246,0.45);
+}
+.project-links a.link-demo:hover, .project-links a.link-demo:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px -4px rgba(139,92,246,0.55); }
+.project-links svg { width: 14px; height: 14px; }
+
+/* Contact — split premium panel */
+.contact-card {
+  max-width: 960px; margin-inline: auto; position: relative; overflow: hidden;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-xl);
+  padding: var(--space-12) var(--space-10); box-shadow: var(--shadow-lg);
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: center;
+}
+.contact-card::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; opacity: 0.08;
+  background: radial-gradient(60% 80% at 20% 0%, var(--accent), transparent 70%);
+}
+.contact-card > * { position: relative; z-index: 1; }
+.contact-left { text-align: left; }
+.contact-left h3 { font-family: var(--heading-font); font-size: 1.4rem; font-weight: 800; margin-bottom: var(--space-3); }
+.contact-lead { font-size: 1.02rem; margin-bottom: var(--space-7); }
+.contact-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.contact-actions a {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92rem;
+  padding: 13px 24px; border-radius: var(--radius-pill);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.contact-actions a.primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 10px 24px -6px rgba(139,92,246,0.5); }
+.contact-actions a.secondary { background: var(--chip-bg); color: var(--chip-text); }
+.contact-actions a:hover, .contact-actions a:focus-visible { transform: translateY(-3px) scale(1.02); }
+.contact-actions svg { width: 16px; height: 16px; }
+.contact-info-list { display: flex; flex-direction: column; gap: var(--space-4); }
+.contact-info-row { display: flex; align-items: center; gap: var(--space-3); }
+.contact-info-icon {
+  width: 42px; height: 42px; border-radius: var(--radius-sm); flex-shrink: 0;
+  background: var(--chip-bg); color: var(--chip-text); display: flex; align-items: center; justify-content: center;
+}
+.contact-info-icon svg { width: 19px; height: 19px; }
+.contact-info-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+.contact-info-value { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.contact-social-row { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-2); }
+.contact-social-row a {
+  width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text);
+  transition: transform var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+.contact-social-row a:hover, .contact-social-row a:focus-visible { transform: translateY(-3px); color: var(--accent); border-color: var(--accent); }
+.contact-social-row svg { width: 16px; height: 16px; }
+@media (max-width: 760px) {
+  .contact-card { grid-template-columns: 1fr; text-align: center; padding: var(--space-8) var(--space-6); }
+  .contact-left { text-align: center; }
+  .contact-actions { justify-content: center; }
+  .contact-info-row { text-align: left; }
+}
+
+/* Contact form — same card/token language as the rest of the Contact
+   section above (var(--card-bg)/var(--card-border)/var(--accent)/etc.),
+   so it reads as native to every theme rather than a bolted-on widget. */
+.contact-form { display: flex; flex-direction: column; gap: var(--space-4); text-align: left; }
+.contact-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.contact-form-field { display: flex; flex-direction: column; gap: 6px; }
+.contact-form-field label { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+.contact-form-optional { font-weight: 500; color: var(--text-muted); }
+.contact-form-field input, .contact-form-field textarea {
+  width: 100%; font: inherit; font-size: 0.92rem; color: var(--text); background: var(--bg);
+  border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 11px 14px;
+  transition: border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.contact-form-field textarea { resize: vertical; min-height: 110px; font-family: inherit; }
+.contact-form-field input:focus, .contact-form-field textarea:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--chip-bg);
+}
+.contact-form-field.has-error input, .contact-form-field.has-error textarea { border-color: #E11D48; }
+.contact-form-error { font-size: 0.76rem; color: #E11D48; min-height: 1em; }
+.contact-form-submit {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: flex-start;
+  font: inherit; font-weight: 700; font-size: 0.92rem; padding: 13px 24px; border: none; cursor: pointer;
+  border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-text);
+  box-shadow: 0 10px 24px -6px rgba(139,92,246,0.5);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), opacity var(--t-base) var(--ease-out);
+}
+.contact-form-submit:hover, .contact-form-submit:focus-visible { transform: translateY(-3px) scale(1.02); }
+.contact-form-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+.contact-form-submit svg { width: 16px; height: 16px; }
+.contact-form-spinner {
+  display: none; width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff;
+  animation: contactFormSpin 700ms linear infinite;
+}
+.contact-form-submit.is-loading .contact-form-spinner { display: inline-block; }
+.contact-form-submit.is-loading svg { display: none; }
+@keyframes contactFormSpin { to { transform: rotate(360deg); } }
+.contact-form-status { font-size: 0.85rem; font-weight: 600; min-height: 1.2em; }
+.contact-form-status.is-success { color: #16A34A; }
+.contact-form-status.is-error { color: #E11D48; }
+@media (max-width: 760px) {
+  .contact-form { text-align: left; }
+  .contact-form-row { grid-template-columns: 1fr; }
+  .contact-form-submit { align-self: stretch; }
+}
+
+/* Footer */
+.site-footer {
+  padding: var(--space-12) 0 var(--space-16); text-align: center;
+  font-size: 0.82rem; color: var(--text-muted);
+  border-top: 1px solid var(--divider);
+}
+.site-footer a { color: var(--accent); font-weight: 600; }
+.footer-social { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-bottom: var(--space-6); }
+.footer-social a {
+  width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--chip-bg, rgba(13,148,136,0.1)); color: var(--chip-text, var(--accent));
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.footer-social a:hover, .footer-social a:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.footer-social svg { width: 16px; height: 16px; }
+.footer-top {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-4);
+  font-weight: 600; color: var(--text-muted); transition: color var(--t-base) var(--ease-out);
+}
+.footer-top:hover, .footer-top:focus-visible { color: var(--accent); }
+.footer-top svg { width: 14px; height: 14px; }
+
+/* ---------------- Floating action widget ---------------- */
+.fab-widget {
+  position: fixed; top: var(--space-5); right: var(--space-5); z-index: 200;
+  display: flex; flex-direction: column; gap: var(--space-2);
+  background: var(--fab-bg, rgba(255,255,255,0.72));
+  border: 1px solid var(--fab-border, rgba(100,116,139,0.18));
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  padding: var(--space-2); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.fab-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: var(--radius-md);
+  font-size: 0.82rem; font-weight: 600; color: var(--text);
+  white-space: nowrap; transition: background var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+}
+.fab-btn svg { width: 17px; height: 17px; stroke: currentColor; flex-shrink: 0; }
+.fab-btn:hover, .fab-btn:focus-visible { background: rgba(13,148,136,0.14); color: var(--accent); }
+.fab-btn .fab-label { display: none; }
+@media (min-width: 720px) {
+  .fab-widget { flex-direction: row; top: calc(var(--space-5) + 24px); }
+  .fab-btn .fab-label { display: inline; }
+}
+@media (max-width: 759px) {
+  /* On mobile the top-right corner belongs to the nav hamburger button —
+     move the FAB widget to the bottom-right so the two never overlap. */
+  .fab-widget { top: auto; bottom: var(--space-5); flex-direction: row; }
+  .fab-btn { padding: 12px; }
+  .fab-btn .fab-label { display: none; }
+}
+
+.fab-toast {
+  position: fixed; bottom: var(--space-6); left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--color-secondary); color: #fff; padding: 12px 22px; border-radius: var(--radius-pill);
+  font-size: 0.85rem; font-weight: 600; box-shadow: var(--shadow-lg); z-index: 300;
+  opacity: 0; pointer-events: none; transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out);
+}
+.fab-toast.is-shown { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------------- Empty state ---------------- */
+.empty-state {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: var(--space-8);
+}
+.empty-state .empty-icon {
+  width: 84px; height: 84px; border-radius: 50%; background: rgba(13,148,136,0.12);
+  display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-6);
+}
+.empty-state .empty-icon svg { width: 40px; height: 40px; stroke: var(--accent); }
+.empty-state h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: var(--space-3); }
+.empty-state p { max-width: 420px; margin-bottom: var(--space-8); }
+.empty-cta {
+  display: inline-flex; align-items: center; gap: 10px; background: var(--color-primary); color: #fff;
+  padding: 14px 28px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.95rem;
+  box-shadow: 0 8px 20px rgba(13,148,136,0.3); transition: transform var(--t-base) var(--ease-out);
+}
+.empty-cta:hover, .empty-cta:focus-visible { transform: translateY(-3px); }
+.empty-cta svg { width: 18px; height: 18px; }
+.empty-icon.is-spinning svg { animation: portlio-spin 0.9s linear infinite; }
+@keyframes portlio-spin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   THEME: Minimalist (default)
+   ========================================================================== */
+[data-theme="minimalist"] {
+  --bg: #FFFFFF; --bg-alt: #F8FAFC; --text: #0F172A; --text-muted: #64748B;
+  --accent: #0F172A; --accent-text: #FFFFFF;
+  --card-bg: #FFFFFF; --card-border: rgba(15,23,42,0.12);
+  --divider: rgba(15,23,42,0.1);
+  --nav-bg: rgba(255,255,255,0.8);
+  --avatar-bg: #0F172A; --avatar-text: #fff;
+  --chip-bg: #F1F5F9; --chip-text: #0F172A; --chip-border: rgba(15,23,42,0.12);
+  --fab-bg: rgba(255,255,255,0.85); --fab-border: rgba(15,23,42,0.12);
+}
+[data-theme="minimalist"] .section-eyebrow { color: #0F172A; }
+[data-theme="minimalist"] .hero-title { color: #0F172A; opacity: 0.72; }
+[data-theme="minimalist"] .timeline-item::before { border-color: #0F172A; }
+[data-theme="minimalist"] .project-card:hover { border-color: #0F172A; }
+[data-theme="minimalist"] .skill-pill:hover { border-color: #0F172A; }
+[data-theme="minimalist"] .hero-avatar-wrap, [data-theme="minimalist"] .hero-avatar { border-radius: var(--radius-lg); }
+[data-theme="minimalist"] .contact-actions a.primary { background: #0F172A; }
+[data-theme="minimalist"] body { background-image: none; }
+[data-theme="minimalist"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+
+/* ==========================================================================
+   THEME: The Dev Look
+   ========================================================================== */
+[data-theme="dev"] {
+  --bg: #0A0A17; --bg-alt: #12121F; --text: #EDEDF7; --text-muted: #9498B0;
+  --accent: #8B5CF6; --accent-text: #FFFFFF;
+  --card-bg: rgba(255,255,255,0.035); --card-border: rgba(139,92,246,0.18);
+  --divider: rgba(148,152,176,0.14);
+  --nav-bg: rgba(10,10,23,0.72);
+  --avatar-bg: linear-gradient(135deg,#8B5CF6,#2DD4BF); --avatar-text: #0A0A17;
+  --chip-bg: rgba(139,92,246,0.14); --chip-text: #C4B5FD; --chip-border: rgba(139,92,246,0.28);
+  --fab-bg: rgba(18,18,31,0.88); --fab-border: rgba(139,92,246,0.22);
+  --heading-font: var(--font-mono);
+}
+[data-theme="dev"] body {
+  background-image:
+    radial-gradient(38% 32% at 82% 4%, rgba(139,92,246,0.20), transparent 70%),
+    radial-gradient(30% 26% at 8% 18%, rgba(45,212,191,0.10), transparent 70%);
+}
+[data-theme="dev"] .fab-btn { color: #EDEDF7; }
+[data-theme="dev"] .fab-btn:hover, [data-theme="dev"] .fab-btn:focus-visible { background: rgba(139,92,246,0.18); color: #C4B5FD; }
+[data-theme="dev"] .timeline-date, [data-theme="dev"] .project-tech-tag { color: #2DD4BF; }
+[data-theme="dev"] .skill-pill { font-family: var(--font-mono); }
+[data-theme="dev"] ::selection { background: rgba(139,92,246,0.35); color: #fff; }
+[data-theme="dev"] .empty-state { background: #0A0A17; color: #EDEDF7; }
+
+/* ==========================================================================
+   THEME: The Pastel Aesthetic
+   ========================================================================== */
+[data-theme="pastel"] {
+  --bg: #FDF7FB; --bg-alt: #FFFFFF; --text: #3F2A3A; --text-muted: #8A7488;
+  --accent: #DB2777; --accent-text: #FFFFFF;
+  --card-bg: rgba(255,255,255,0.72); --card-border: rgba(219,39,119,0.14);
+  --divider: rgba(219,39,119,0.14);
+  --nav-bg: rgba(253,247,251,0.75);
+  --avatar-bg: linear-gradient(135deg,#F9A8D4,#99F6E4); --avatar-text: #3F2A3A;
+  --chip-bg: #FCE7F3; --chip-text: #9D174D; --chip-border: rgba(219,39,119,0.16);
+  --fab-bg: rgba(255,255,255,0.75); --fab-border: rgba(219,39,119,0.18);
+}
+[data-theme="pastel"] body {
+  background: linear-gradient(170deg, #FDF2F8 0%, #F0FDFA 100%);
+  background-attachment: fixed;
+}
+[data-theme="pastel"] .timeline-item::before { border-color: #DB2777; background: #fff; }
+[data-theme="pastel"] .project-card, [data-theme="pastel"] .contact-card, [data-theme="pastel"] .skill-pill {
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+[data-theme="pastel"] .hero-avatar-wrap { box-shadow: 0 20px 45px rgba(219,39,119,0.22); }
+
+/* ==========================================================================
+   THEME: Ocean Blue
+   ========================================================================== */
+[data-theme="ocean"] {
+  --bg: #F0F7FF; --bg-alt: #FFFFFF; --text: #0B2545; --text-muted: #4A6C8C;
+  --accent: #0369A1; --accent-2: #06B6D4; --accent-text: #FFFFFF;
+  --card-bg: #FFFFFF; --card-border: rgba(3,105,161,0.14);
+  --divider: rgba(3,105,161,0.12);
+  --nav-bg: rgba(240,247,255,0.82);
+  --avatar-bg: linear-gradient(135deg,#0369A1,#06B6D4); --avatar-text: #FFFFFF;
+  --chip-bg: rgba(3,105,161,0.1); --chip-text: #0369A1; --chip-border: rgba(3,105,161,0.2);
+  --fab-bg: rgba(255,255,255,0.85); --fab-border: rgba(3,105,161,0.15);
+}
+[data-theme="ocean"] body {
+  background-image:
+    radial-gradient(35% 30% at 85% 0%, rgba(6,182,212,0.14), transparent 70%),
+    radial-gradient(28% 24% at 5% 20%, rgba(3,105,161,0.10), transparent 70%);
+}
+[data-theme="ocean"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+
+/* ==========================================================================
+   THEME: Sunset Warm
+   ========================================================================== */
+[data-theme="sunset"] {
+  --bg: #FFF7ED; --bg-alt: #FFFFFF; --text: #431407; --text-muted: #9A5B3D;
+  --accent: #EA580C; --accent-2: #F59E0B; --accent-text: #FFFFFF;
+  --card-bg: #FFFFFF; --card-border: rgba(234,88,12,0.14);
+  --divider: rgba(234,88,12,0.12);
+  --nav-bg: rgba(255,247,237,0.82);
+  --avatar-bg: linear-gradient(135deg,#EA580C,#F59E0B); --avatar-text: #FFFFFF;
+  --chip-bg: rgba(234,88,12,0.1); --chip-text: #C2410C; --chip-border: rgba(234,88,12,0.2);
+  --fab-bg: rgba(255,255,255,0.85); --fab-border: rgba(234,88,12,0.15);
+}
+[data-theme="sunset"] body {
+  background-image:
+    radial-gradient(35% 30% at 85% 0%, rgba(245,158,11,0.14), transparent 70%),
+    radial-gradient(28% 24% at 5% 20%, rgba(234,88,12,0.10), transparent 70%);
+}
+[data-theme="sunset"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+
+/* ==========================================================================
+   THEME: Forest Green
+   ========================================================================== */
+[data-theme="forest"] {
+  --bg: #0E1912; --bg-alt: #16241B; --text: #E7F2EA; --text-muted: #93A99B;
+  --accent: #34D399; --accent-2: #A3E635; --accent-text: #06281B;
+  --card-bg: rgba(255,255,255,0.035); --card-border: rgba(52,211,153,0.18);
+  --divider: rgba(147,169,155,0.16);
+  --nav-bg: rgba(14,25,18,0.75);
+  --avatar-bg: linear-gradient(135deg,#34D399,#A3E635); --avatar-text: #06281B;
+  --chip-bg: rgba(52,211,153,0.14); --chip-text: #6EE7B7; --chip-border: rgba(52,211,153,0.28);
+  --fab-bg: rgba(22,36,27,0.88); --fab-border: rgba(52,211,153,0.22);
+}
+[data-theme="forest"] body {
+  background-image:
+    radial-gradient(38% 32% at 82% 4%, rgba(52,211,153,0.16), transparent 70%),
+    radial-gradient(30% 26% at 8% 18%, rgba(163,230,53,0.08), transparent 70%);
+}
+[data-theme="forest"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+[data-theme="forest"] ::selection { background: rgba(52,211,153,0.35); color: #fff; }
+
+/* ==========================================================================
+   THEME: Rose Gold
+   ========================================================================== */
+[data-theme="rose"] {
+  --bg: #FFF5F7; --bg-alt: #FFFFFF; --text: #3F1D26; --text-muted: #9C6B78;
+  --accent: #E11D74; --accent-2: #D4A24C; --accent-text: #FFFFFF;
+  --card-bg: #FFFFFF; --card-border: rgba(225,29,116,0.14);
+  --divider: rgba(225,29,116,0.12);
+  --nav-bg: rgba(255,245,247,0.82);
+  --avatar-bg: linear-gradient(135deg,#E11D74,#D4A24C); --avatar-text: #FFFFFF;
+  --chip-bg: rgba(225,29,116,0.1); --chip-text: #BE1567; --chip-border: rgba(225,29,116,0.2);
+  --fab-bg: rgba(255,255,255,0.85); --fab-border: rgba(225,29,116,0.15);
+}
+[data-theme="rose"] body {
+  background-image:
+    radial-gradient(35% 30% at 85% 0%, rgba(212,162,76,0.14), transparent 70%),
+    radial-gradient(28% 24% at 5% 20%, rgba(225,29,116,0.08), transparent 70%);
+}
+[data-theme="rose"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+
+/* ==========================================================================
+   THEME: Noir Gold
+   ========================================================================== */
+[data-theme="noir"] {
+  --bg: #0B0B0C; --bg-alt: #161616; --text: #F5F1E8; --text-muted: #A8A29E;
+  --accent: #C9A227; --accent-2: #E8C766; --accent-text: #0B0B0C;
+  --card-bg: rgba(255,255,255,0.035); --card-border: rgba(201,162,39,0.22);
+  --divider: rgba(245,241,232,0.12);
+  --nav-bg: rgba(11,11,12,0.78);
+  --avatar-bg: linear-gradient(135deg,#C9A227,#8B6E14); --avatar-text: #0B0B0C;
+  --chip-bg: rgba(201,162,39,0.14); --chip-text: #E8C766; --chip-border: rgba(201,162,39,0.3);
+  --fab-bg: rgba(22,22,22,0.88); --fab-border: rgba(201,162,39,0.22);
+}
+[data-theme="noir"] body {
+  background-image:
+    radial-gradient(38% 32% at 82% 4%, rgba(201,162,39,0.14), transparent 70%),
+    radial-gradient(30% 26% at 8% 18%, rgba(232,199,102,0.08), transparent 70%);
+}
+[data-theme="noir"] .fab-btn { color: #F5F1E8; }
+[data-theme="noir"] .fab-btn:hover, [data-theme="noir"] .fab-btn:focus-visible { background: rgba(201,162,39,0.16); color: #E8C766; }
+[data-theme="noir"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+[data-theme="noir"] ::selection { background: rgba(201,162,39,0.35); color: #0B0B0C; }
+[data-theme="noir"] .empty-state { background: #0B0B0C; color: #F5F1E8; }
+
+/* ==========================================================================
+   THEME: Violet Dream
+   ========================================================================== */
+[data-theme="violet"] {
+  --bg: #F5F3FF; --bg-alt: #FFFFFF; --text: #2E1065; --text-muted: #7C6A9C;
+  --accent: #7C3AED; --accent-2: #A78BFA; --accent-text: #FFFFFF;
+  --card-bg: #FFFFFF; --card-border: rgba(124,58,237,0.14);
+  --divider: rgba(124,58,237,0.12);
+  --nav-bg: rgba(245,243,255,0.82);
+  --avatar-bg: linear-gradient(135deg,#7C3AED,#A78BFA); --avatar-text: #FFFFFF;
+  --chip-bg: rgba(124,58,237,0.1); --chip-text: #6D28D9; --chip-border: rgba(124,58,237,0.2);
+  --fab-bg: rgba(255,255,255,0.85); --fab-border: rgba(124,58,237,0.15);
+}
+[data-theme="violet"] body {
+  background-image:
+    radial-gradient(35% 30% at 85% 0%, rgba(167,139,250,0.16), transparent 70%),
+    radial-gradient(28% 24% at 5% 20%, rgba(124,58,237,0.10), transparent 70%);
+}
+[data-theme="violet"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+
+/* ==========================================================================
+   THEME: Slate Professional
+   ========================================================================== */
+[data-theme="slate"] {
+  --bg: #F1F5F9; --bg-alt: #FFFFFF; --text: #1E293B; --text-muted: #64748B;
+  --accent: #2563EB; --accent-2: #1D4ED8; --accent-text: #FFFFFF;
+  --card-bg: #FFFFFF; --card-border: rgba(37,99,235,0.14);
+  --divider: rgba(30,41,59,0.1);
+  --nav-bg: rgba(241,245,249,0.85);
+  --avatar-bg: linear-gradient(135deg,#2563EB,#1D4ED8); --avatar-text: #FFFFFF;
+  --chip-bg: rgba(37,99,235,0.1); --chip-text: #1D4ED8; --chip-border: rgba(37,99,235,0.2);
+  --fab-bg: rgba(255,255,255,0.85); --fab-border: rgba(37,99,235,0.15);
+}
+[data-theme="slate"] body {
+  background-image:
+    radial-gradient(35% 30% at 85% 0%, rgba(37,99,235,0.10), transparent 70%),
+    radial-gradient(28% 24% at 5% 20%, rgba(29,78,216,0.08), transparent 70%);
+}
+[data-theme="slate"] .hero-badge { background: var(--chip-bg); color: var(--chip-text); }
+
+/* ---------------- Print ---------------- */
+@media print {
+  .fab-widget, .site-nav, .fab-toast, .skip-link, .btn-view-all, .hero-scroll-cue { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .section { border-top: 1px solid #ddd; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .about-info-item { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .project-card { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .project-card.is-hidden { display: flex !important; }
+  a { color: #000 !important; text-decoration: underline; }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 640px) {
+  .section { padding-block: var(--space-6); }
+  .hero { padding: var(--space-8) 0 var(--space-6); }
+  .hero-avatar-wrap { width: 128px; height: 128px; }
+  .hero-avatar { font-size: 2.2rem; }
+  .nav-links { display: none; }
+  .timeline::before { left: 7px; }
+  .timeline-card { padding: var(--space-4) var(--space-5); }
+  .education-grid { grid-template-columns: 1fr; }
+  .project-card-banner { height: 100px; }
+  .project-card-banner-icon { width: 40px; height: 40px; }
+  .project-card-body { padding: var(--space-5); gap: var(--space-2); }
+  .projects-grid { gap: var(--space-6); }
+  .project-links a { flex: 1; justify-content: center; }
+  .contact-card { padding: var(--space-8) var(--space-5); }
+  .about-objective { flex-direction: column; text-align: center; padding: var(--space-5) var(--space-6); }
+  .about-objective p { text-align: center; }
+  #about { padding-top: var(--space-2); padding-bottom: var(--space-10); }
+  .about-body { padding-inline: var(--space-2); }
+  .about-info-grid { grid-template-columns: 1fr; gap: var(--space-4); margin-top: var(--space-6); }
+  .about-info-item { padding: var(--space-4); }
+}
+</style>
+  <!-- Google Analytics 4 — set the Measurement ID in assets/js/analytics-config.js -->
+  <script src="assets/js/analytics-config.js" defer></script>
+  <script src="assets/js/analytics.js" defer></script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Floating action widget -->
+<nav class="fab-widget" aria-label="Portfolio actions">
+  <button type="button" class="fab-btn" id="fab-home" aria-label="Back to home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+    <span class="fab-label">Back to Home</span>
+  </button>
+  <button type="button" class="fab-btn" id="fab-back" aria-label="Go back" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <span class="fab-label">Back</span>
+  </button>
+  <button type="button" class="fab-btn" id="fab-print" aria-label="Print or download as PDF" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+    <span class="fab-label">Print / PDF</span>
+  </button>
+  <button type="button" class="fab-btn" id="fab-edit" aria-label="Edit portfolio information" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+    <span class="fab-label">Edit Information</span>
+  </button>
+  <button type="button" class="fab-btn" id="fab-copy" aria-label="Copy portfolio link" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    <span class="fab-label">Copy Link</span>
+  </button>
+</nav>
+
+<div class="fab-toast" id="fab-toast" role="status" aria-live="polite"></div>
+
+<div id="app"></div>
+
+<script src="assets/js/shared-utils.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var VALID_THEMES = ['dev', 'minimalist', 'pastel', 'ocean', 'sunset', 'forest', 'rose', 'noir', 'violet', 'slate'];
+
+  // NOTE: published portfolios are loaded from Firestore by the ?id= in the
+  // URL (see firebase-db.js) — this page has no dependency on localStorage,
+  // so a link works on any device, browser, or user, not just the one that
+  // generated it.
+  function getPortfolioIdFromUrl() {
+    try {
+      return new URLSearchParams(window.location.search).get('id');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Demo Mode: true only when this exact page was reached via one of the
+  // site's "View Live Demo" / "Live Demo" links, which append &demo=1 to
+  // the demo portfolio's URL (see index.html). Regular published
+  // portfolios never have this parameter, so they're completely
+  // unaffected — this must never be inferred from the portfolio ID alone,
+  // since that would silently change behavior if the demo document is
+  // ever republished under a new ID.
+  function isDemoMode() {
+    try {
+      return new URLSearchParams(window.location.search).get('demo') === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // escapeHtml/safeUrl/isHttpUrl/isImageSrc now live in
+  // assets/js/shared-utils.js (loaded just above, before this block) so
+  // this logic isn't duplicated per page — see that file for
+  // behavior/comments. Local names are kept identical so every call site
+  // below (including isHttpUrl(p.photoUrl) further down) is unchanged.
+  var escapeHtml = window.PortlioSharedUtils.escapeHtml;
+  var safeUrl = window.PortlioSharedUtils.safeUrl;
+  var isHttpUrl = window.PortlioSharedUtils.isHttpUrl;
+  var isImageSrc = window.PortlioSharedUtils.isImageSrc;
+
+  var defaultState = {
+    personal: { fullName: '', title: '', email: '', phone: '', location: '', photoUrl: '' },
+    about: { aboutMe: '', shortBio: '', objective: '' },
+    experience: [],
+    education: [],
+    skills: [],
+    projects: [],
+    social: { linkedin: '', github: '', portfolio: '', twitter: '', instagram: '', facebook: '' }
+  };
+
+  var ENTRY_TEMPLATES = {
+    experience: { company: '', role: '', duration: '', description: '' },
+    education: { institute: '', degree: '', year: '', description: '' },
+    projects: { name: '', description: '', tech: '', github: '', demo: '', image: '' }
+  };
+
+  // Merges one saved project record onto the current schema, then — only
+  // for whichever canonical field is still empty after that merge — falls
+  // back to older key names the builder may have used for the same data
+  // before field names were standardized (github/demo/image). This never
+  // overrides a value that's already present under the current key; it
+  // only recovers data that would otherwise silently disappear from a
+  // project saved under the old schema (e.g. the "View Project" link
+  // vanishing because its value now lives at e.liveUrl instead of e.demo).
+  function normalizeProjectEntry(e) {
+    e = e || {};
+    var merged = Object.assign({}, ENTRY_TEMPLATES.projects, e);
+    if (!merged.demo) merged.demo = e.liveUrl || e.demoUrl || e.projectUrl || e.liveDemo || e.viewProjectUrl || e.link || e.url || '';
+    if (!merged.github) merged.github = e.githubUrl || e.repoUrl || e.repo || e.codeUrl || e.sourceUrl || '';
+    if (!merged.image) merged.image = e.imageUrl || e.photoUrl || e.screenshot || e.thumbnail || e.imageURL || '';
+    return merged;
+  }
+
+  // Same shape-merge builder.js applies on load, so any partial or legacy
+  // record still renders safely without throwing on missing keys.
+  function mergeWithDefaults(parsed) {
+    parsed = parsed && typeof parsed === 'object' ? parsed : {};
+    return {
+      personal: Object.assign({}, defaultState.personal, parsed.personal || {}),
+      about: Object.assign({}, defaultState.about, parsed.about || {}),
+      experience: Array.isArray(parsed.experience)
+        ? parsed.experience.map(function (e) { return Object.assign({}, ENTRY_TEMPLATES.experience, e); })
+        : [],
+      education: Array.isArray(parsed.education)
+        ? parsed.education.map(function (e) { return Object.assign({}, ENTRY_TEMPLATES.education, e); })
+        : [],
+      skills: Array.isArray(parsed.skills) ? parsed.skills.filter(function (s) { return typeof s === 'string' && s.trim(); }) : [],
+      projects: Array.isArray(parsed.projects)
+        ? parsed.projects.map(function (e) { return normalizeProjectEntry(e); })
+        : [],
+      social: Object.assign({}, defaultState.social, parsed.social || {})
+    };
+  }
+
+  function normalizeTheme(t) {
+    return VALID_THEMES.indexOf(t) !== -1 ? t : 'dev';
+  }
+
+  /* ------------------------------------------------------------------
+     Demo Mode data cache — the demo portfolio is static content, so once
+     it's been fetched once (here, or prefetched from index.html while the
+     visitor was still on the homepage — see index.html) we can skip the
+     Firestore round trip on every subsequent open. Read/write only ever
+     happen when isDemoMode() is true, so real user-generated portfolios
+     never touch this cache and always fetch fresh from Firestore as before.
+     ------------------------------------------------------------------ */
+  var DEMO_CACHE_PREFIX = 'portlioDemoCache:';
+  var DEMO_CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24h — bounds staleness if the demo doc is ever edited
+
+  function readDemoCache(id) {
+    try {
+      var raw = localStorage.getItem(DEMO_CACHE_PREFIX + id);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.ts || (Date.now() - parsed.ts) > DEMO_CACHE_MAX_AGE_MS) return null;
+      return { state: mergeWithDefaults(parsed.state), theme: normalizeTheme(parsed.theme) };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeDemoCache(id, rawState, rawTheme) {
+    try {
+      localStorage.setItem(DEMO_CACHE_PREFIX + id, JSON.stringify({ state: rawState, theme: rawTheme, ts: Date.now() }));
+    } catch (e) {
+      // Storage unavailable/full — caching is a pure optimization, safe to skip.
+    }
+  }
+
+  // Fetches the published portfolio from Firestore by ID.
+  //   { status: 'ok', state, theme }
+  //   { status: 'no-id' }               — no ?id= in the URL
+  //   { status: 'not-found' }           — no document with that ID
+  //   { status: 'error', message }      — Firebase unavailable / network error
+  function fetchPublishedPortfolio() {
+    var id = getPortfolioIdFromUrl();
+    if (!id) return Promise.resolve({ status: 'no-id' });
+
+    // Demo Mode only: serve from cache instantly when available, skipping
+    // the network entirely. Never applies to a real published portfolio.
+    if (isDemoMode()) {
+      var cached = readDemoCache(id);
+      if (cached) return Promise.resolve({ status: 'ok', state: cached.state, theme: cached.theme, ownerEmail: '', ownerId: '' });
+    }
+
+    if (!window.PortlioDB) {
+      console.error('[Portlio] window.PortlioDB is undefined — firebase-db.js did not run. ' +
+        'Check the Network tab for a failed request to firebase-config.js, ' +
+        'firebase-app-compat.js, firebase-firestore-compat.js, or firebase-db.js.');
+      return Promise.resolve({ status: 'error', message: 'The publishing service failed to load. Please refresh the page.' });
+    }
+
+    return window.PortlioDB.load(id).then(function (result) {
+      if (!result.ok) {
+        if (result.notFound) return { status: 'not-found' };
+        console.error('[Portlio] Load failed:', result.error);
+        return { status: 'error', message: result.error || 'Could not load this portfolio.' };
+      }
+      var doc = result.data || {};
+      if (isDemoMode()) writeDemoCache(id, doc.state, doc.theme);
+      return {
+        status: 'ok',
+        state: mergeWithDefaults(doc.state),
+        theme: normalizeTheme(doc.theme),
+        // The publishing user's Firebase Auth account email, stamped on
+        // the doc at publish time (see firebase-db.js / builder.html).
+        // This is what the Contact Form uses as the EmailJS "to_email" —
+        // see buildContact()/initContactForm() below.
+        ownerEmail: typeof doc.ownerEmail === 'string' ? doc.ownerEmail : '',
+        // The publishing user's Firebase Auth uid, stored as `userId` on
+        // the doc (see firebase-db.js publish()). Used only to tell an
+        // owner's own browser apart from a public visitor — see
+        // applyFabMode() below.
+        ownerId: typeof doc.userId === 'string' ? doc.userId : ''
+      };
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Icons (inline, stroke-based — matches the builder's icon style)
+     ------------------------------------------------------------------ */
+  var ICONS = {
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>',
+    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.74-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.29 9.29 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.55 1.42.2 2.47.1 2.73.64.71 1.03 1.62 1.03 2.74 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.02 2 2 0 0 1 4 .02zM7 8.48H3V21h4zm6.32 0H9.35V21h3.94v-6.57c0-1.74.33-3.42 2.48-3.42 2.12 0 2.15 1.98 2.15 3.53V21H22v-7.15c0-3.6-.78-6.37-4.98-6.37-2.02 0-3.37 1.11-3.92 2.16h-.06z"/></svg>',
+    twitter: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.19 8.2L23.3 22h-6.62l-5.18-6.78L5.5 22H2.4l7.7-8.79L1.1 2h6.79l4.68 6.2zm-1.15 18h1.73L7.36 3.9H5.5z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.4h2.8l.4-3.3h-3.2V7.1c0-.96.27-1.6 1.65-1.6H17V2.5C16.63 2.45 15.5 2.3 14.2 2.3c-2.7 0-4.5 1.63-4.5 4.63v2.4H6.9v3.3h2.8V21z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    arrowDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+    school: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>',
+    build: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+    briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    chevronDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.59 13.41L11 3.83A2 2 0 0 0 9.59 3.17L4 3v5.59a2 2 0 0 0 .66 1.41l9.59 9.59a2 2 0 0 0 2.83 0l3.51-3.51a2 2 0 0 0 0-2.83z"/><circle cx="8" cy="8" r="1.2"/></svg>',
+    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>',
+    database: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>',
+    terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>',
+    cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>',
+    palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2a10 10 0 1 0 0 20c1 0 1.5-.5 1.5-1.5 0-.4-.15-.75-.4-1a1.5 1.5 0 0 1 1.15-2.5H16a4 4 0 0 0 4-4c0-6-4-11-8-11z"/></svg>'
+  };
+
+  /* Keyword → icon + accent color, used to give each skill badge a distinct mark */
+  var SKILL_ICON_MAP = [
+    { test: /html/i, icon: 'code', color: '#E34F26' },
+    { test: /css|tailwind|sass|scss/i, icon: 'palette', color: '#2965F1' },
+    { test: /javascript|^js$/i, icon: 'code', color: '#F0DB4F' },
+    { test: /typescript|^ts$/i, icon: 'code', color: '#3178C6' },
+    { test: /react|vue|angular|svelte/i, icon: 'layers', color: '#61DAFB' },
+    { test: /node/i, icon: 'terminal', color: '#3C873A' },
+    { test: /python/i, icon: 'terminal', color: '#4B8BBE' },
+    { test: /java\b|c\+\+|c#|go\b|rust|php/i, icon: 'terminal', color: '#8B5CF6' },
+    { test: /git\b|github/i, icon: 'tag', color: '#F05033' },
+    { test: /sql|mongo|database|firebase|postgres|mysql/i, icon: 'database', color: '#2DD4BF' },
+    { test: /ai|ml|machine learning|tensorflow|pytorch/i, icon: 'cpu', color: '#EC4899' },
+    { test: /figma|design|ui\/ux|ux|photoshop/i, icon: 'palette', color: '#F97316' }
+  ];
+  function skillMeta(name) {
+    for (var i = 0; i < SKILL_ICON_MAP.length; i++) {
+      if (SKILL_ICON_MAP[i].test.test(name)) return SKILL_ICON_MAP[i];
+    }
+    return { icon: 'sparkle', color: '#8B5CF6' };
+  }
+
+  var SOCIAL_META = {
+    linkedin: { label: 'LinkedIn', icon: ICONS.linkedin },
+    github: { label: 'GitHub', icon: ICONS.github },
+    portfolio: { label: 'Website', icon: ICONS.globe },
+    twitter: { label: 'Twitter', icon: ICONS.twitter },
+    instagram: { label: 'Instagram', icon: ICONS.instagram },
+    facebook: { label: 'Facebook', icon: ICONS.facebook }
+  };
+
+  /* ------------------------------------------------------------------
+     Status states — loading / no ID / not found / error. Reuses the
+     original "no portfolio yet" empty-state markup and styling for all
+     four, since they're all just "there's nothing to render yet" screens.
+     ------------------------------------------------------------------ */
+  function renderStatus(root, opts) {
+    document.body.classList.add('is-empty');
+    hideFab();
+    var iconClass = 'empty-icon' + (opts.spinning ? ' is-spinning' : '');
+    root.innerHTML =
+      '<div class="empty-state">' +
+        '<div class="' + iconClass + '">' + opts.icon + '</div>' +
+        '<h1>' + escapeHtml(opts.title) + '</h1>' +
+        '<p>' + escapeHtml(opts.message) + '</p>' +
+        (opts.showCta ? '<a class="empty-cta" href="builder.html">' + ICONS.build + '<span>Go to Builder</span></a>' : '') +
+      '</div>';
+  }
+
+  function renderLoadingState(root) {
+    renderStatus(root, {
+      icon: ICONS.sparkle,
+      spinning: true,
+      title: 'Loading portfolio\u2026',
+      message: 'Fetching this portfolio from the server.',
+      showCta: false
+    });
+  }
+
+  function renderNoIdState(root) {
+    renderStatus(root, {
+      icon: ICONS.sparkle,
+      title: 'No portfolio yet',
+      message: 'You haven\u2019t generated a portfolio yet. Head back to the builder to add your details and bring this page to life.',
+      showCta: true
+    });
+  }
+
+  function renderNotFoundState(root) {
+    renderStatus(root, {
+      icon: ICONS.sparkle,
+      title: 'Portfolio not found',
+      message: 'This link doesn\u2019t match a published portfolio. It may have been mistyped, or the link may no longer be valid.',
+      showCta: true
+    });
+  }
+
+  function renderErrorState(root, message) {
+    renderStatus(root, {
+      icon: ICONS.sparkle,
+      title: 'Couldn\u2019t load this portfolio',
+      message: message || 'Something went wrong while loading this portfolio. Please check your connection and try again.',
+      showCta: true
+    });
+  }
+
+  function hideFab() {
+    var fab = document.querySelector('.fab-widget');
+    if (fab) fab.style.display = 'none';
+  }
+
+  function showFab() {
+    var fab = document.querySelector('.fab-widget');
+    if (fab) fab.style.display = '';
+  }
+
+  // Shows the right floating action widget for who's actually looking at
+  // this page:
+  //   - Public visitors / shared links / Demo Mode: only "Back to Home".
+  //     Edit Information, Copy Link, and Print/PDF are owner tools and
+  //     have no business being offered to someone else's visitors.
+  //   - The signed-in owner viewing their own published portfolio: the
+  //     full action set (Back, Print/PDF, Edit Information, Copy Link),
+  //     exactly as before.
+  // The markup defaults to "public" (only #fab-home visible — see the
+  // <nav class="fab-widget"> block above) so a visitor never sees the
+  // owner buttons even for an instant while Firebase Auth is still
+  // initializing; this function only ever adds owner buttons in, never
+  // removes the safe default until ownership is confirmed.
+  function setFabOwnerMode(isOwner) {
+    var homeBtn = document.getElementById('fab-home');
+    var ownerIds = ['fab-back', 'fab-print', 'fab-edit', 'fab-copy'];
+    if (homeBtn) homeBtn.style.display = isOwner ? 'none' : '';
+    ownerIds.forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.style.display = isOwner ? '' : 'none';
+    });
+  }
+
+  function applyFabMode(ownerId) {
+    // Demo Mode is always a public, unauthenticated preview — never
+    // treat it as anyone's "own" portfolio, regardless of who's signed
+    // in on this browser.
+    if (isDemoMode() || !ownerId) {
+      setFabOwnerMode(false);
+      return;
+    }
+    // Ownership requires a signed-in user whose uid matches the uid the
+    // portfolio was published under (see fetchPublishedPortfolio()).
+    // PortlioAuth may still be initializing, so subscribe rather than
+    // reading currentUser() once — onChange() fires immediately with the
+    // current state once ready, and again on any later sign-in/out.
+    if (!window.PortlioAuth) {
+      setFabOwnerMode(false);
+      return;
+    }
+    window.PortlioAuth.onChange(function (user) {
+      setFabOwnerMode(!!user && user.uid === ownerId);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Section builders — each returns '' when it has nothing to show,
+     so empty sections never render.
+     ------------------------------------------------------------------ */
+  function buildNav(sectionsPresent, personal) {
+    var map = [
+      ['hero', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['experience', 'Experience'],
+      ['projects', 'Projects'], ['contact', 'Contact']
+    ];
+    var links = map.filter(function (m) { return m[0] === 'hero' || sectionsPresent[m[0]]; })
+      .map(function (m) { return '<a href="#' + m[0] + '">' + m[1] + '</a>'; }).join('');
+    if (!links) return '';
+    var firstName = (personal.fullName || 'Portfolio').trim().split(/\s+/)[0];
+    var cta = sectionsPresent.contact ? '<a class="nav-cta" href="#contact">Hire Me</a>' : '';
+    return '<nav class="site-nav" aria-label="Section navigation"><div class="nav-inner">' +
+      '<span class="nav-brand">' + escapeHtml(firstName) + '<span class="accent">.</span></span>' +
+      '<div class="nav-links" id="nav-links">' + links + cta + '</div>' +
+      '<button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">' + ICONS.menu + '</button>' +
+      '</div></nav>';
+  }
+
+  function buildHero(personal, social, about) {
+    var initials = (personal.fullName || '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+      .map(function (w) { return w[0]; }).join('').toUpperCase();
+
+    var avatarInner = isImageSrc(personal.photoUrl)
+      ? '<img class="hero-avatar" src="' + escapeHtml(personal.photoUrl) + '" alt="Photo of ' + escapeHtml(personal.fullName || 'the portfolio owner') + '" width="260" height="260" loading="eager" fetchpriority="high" decoding="async" />'
+      : '<div class="hero-avatar" role="img" aria-label="Initials ' + escapeHtml(initials || '') + '">' + escapeHtml(initials || '?') + '</div>';
+    var avatar = '<div class="hero-avatar-wrap">' + avatarInner + '</div>';
+
+    var metaItems = [];
+    if (personal.email) metaItems.push('<span>' + ICONS.mail + escapeHtml(personal.email) + '</span>');
+    if (personal.phone) metaItems.push('<span>' + ICONS.phone + escapeHtml(personal.phone) + '</span>');
+    if (personal.location) metaItems.push('<span>' + ICONS.pin + escapeHtml(personal.location) + '</span>');
+    var meta = metaItems.length ? '<div class="hero-meta">' + metaItems.join('') + '</div>' : '';
+
+    var socialKeys = Object.keys(social).filter(function (k) { return social[k] && SOCIAL_META[k]; });
+    var socialHtml = '';
+    if (socialKeys.length) {
+      socialHtml = '<div class="hero-social">' + socialKeys.map(function (k) {
+        return '<a href="' + safeUrl(social[k]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + SOCIAL_META[k].label + '">' +
+          SOCIAL_META[k].icon + '</a>';
+      }).join('') + '</div>';
+    }
+
+    var tagline = about && about.shortBio ? '<p class="hero-tagline">' + escapeHtml(about.shortBio) + '</p>' : '';
+    var scrollCue = '<div class="hero-scroll-cue" aria-hidden="true">' + ICONS.arrowDown + '</div>';
+    var badge = '<span class="hero-badge">\uD83D\uDC4B Hello, I\u2019m</span>';
+    var actions = '<div class="hero-actions">' +
+      '<a class="primary" href="#contact">' + ICONS.mail + '<span>Hire Me</span></a>' +
+      (socialKeys.length ? '<a class="secondary" href="#projects">' + ICONS.briefcase + '<span>View Work</span></a>' : '') +
+      '</div>';
+
+    return '<header class="hero" id="hero" data-reveal>' +
+      '<div class="container"><div class="hero-inner">' + avatar +
+      '<div class="hero-copy">' + badge +
+      '<h1 class="hero-name"><span class="accent">' + escapeHtml(personal.fullName || 'Your Name') + '</span></h1>' +
+      (personal.title ? '<p class="hero-title">' + escapeHtml(personal.title) + '</p>' : '') +
+      tagline + meta + actions + socialHtml +
+      '</div></div>' + scrollCue +
+      '</div></header>';
+  }
+
+  function buildAbout(about, personal, education, experience, projectsCount, skillsCount) {
+    if (!about.aboutMe) return '';
+    var objective = about.objective
+      ? '<div class="about-objective">' + ICONS.target + '<p>' + escapeHtml(about.objective) + '</p></div>'
+      : '';
+
+    var infoItems = [];
+    if (personal.location) {
+      infoItems.push({ icon: ICONS.pin, label: 'Location', value: personal.location });
+    }
+    if (education.length) {
+      infoItems.push({ icon: ICONS.school, label: 'Education', value: education[0].degree || education[0].institute || '' });
+    }
+    if (experience.length) {
+      infoItems.push({ icon: ICONS.briefcase, label: 'Experience', value: experience.length + (experience.length === 1 ? ' Role' : ' Roles') });
+    }
+    if (personal.email) {
+      infoItems.push({ icon: ICONS.mail, label: 'Email', value: personal.email });
+    }
+    var infoGrid = infoItems.length ? '<div class="about-info-grid">' + infoItems.map(function (it) {
+      return '<div class="about-info-item"><div class="about-info-icon">' + it.icon + '</div><div class="about-info-body">' +
+        '<div class="about-info-label">' + it.label + '</div>' +
+        '<div class="about-info-value">' + escapeHtml(it.value) + '</div></div></div>';
+    }).join('') + '</div>' : '';
+
+    var stats = [];
+    if (projectsCount) stats.push({ value: projectsCount + '+', label: 'Projects Completed' });
+    if (skillsCount) stats.push({ value: skillsCount + '+', label: 'Technologies' });
+    if (experience.length) stats.push({ value: experience.length + '+', label: 'Experience Entries' });
+    var statsRow = stats.length ? '<div class="stats-row">' + stats.map(function (s) {
+      return '<div class="stat-card"><div class="stat-value">' + s.value + '</div><div class="stat-label">' + s.label + '</div></div>';
+    }).join('') + '<div class="stat-card"><div class="stat-value is-status">' + ICONS.sparkle + ' Available</div><div class="stat-label">For Freelance</div></div></div>' : '';
+
+    return '<section class="section" id="about" aria-labelledby="about-heading" data-reveal>' +
+      '<div class="container"><div class="section-head">' +
+      '<h2 class="section-title" id="about-heading">About</h2></div>' +
+      '<p class="about-body">' + escapeHtml(about.aboutMe) + '</p>' +
+      infoGrid + objective + statsRow + '</div></section>';
+  }
+
+  // Experience — vertical timeline
+  function buildExperience(items) {
+    if (!items.length) return '';
+    var rows = items.map(function (item) {
+      var role = escapeHtml(item.role || '');
+      var org = escapeHtml(item.company || '');
+      var date = escapeHtml(item.duration || '');
+      var desc = item.description ? '<p class="timeline-desc">' + escapeHtml(item.description) + '</p>' : '';
+      return '<div class="timeline-item">' +
+        '<div class="timeline-card"><div class="timeline-head"><div><div class="timeline-role">' + (role || 'Untitled') + '</div>' +
+        (org ? '<div class="timeline-org">' + org + '</div>' : '') + '</div>' +
+        (date ? '<span class="timeline-date">' + date + '</span>' : '') + '</div>' +
+        desc + '</div></div>';
+    }).join('');
+    return '<section class="section" id="experience" aria-labelledby="experience-heading" data-reveal>' +
+      '<div class="container"><div class="section-head">' +
+      '<h2 class="section-title" id="experience-heading">Experience</h2></div>' +
+      '<div class="timeline">' + rows + '</div></div></section>';
+  }
+
+  // Education — its own card grid, distinct from the Experience timeline
+  function buildEducation(items) {
+    if (!items.length) return '';
+    var cards = items.map(function (item) {
+      var degree = escapeHtml(item.degree || 'Untitled');
+      var institute = escapeHtml(item.institute || '');
+      var year = escapeHtml(item.year || '');
+      var desc = item.description ? '<p class="edu-desc">' + escapeHtml(item.description) + '</p>' : '';
+      return '<article class="edu-card">' +
+        '<div class="edu-card-icon">' + ICONS.school + '</div>' +
+        '<h3 class="edu-degree">' + degree + '</h3>' +
+        (institute ? '<div class="edu-institute">' + institute + '</div>' : '') +
+        (year ? '<div class="edu-year">' + year + '</div>' : '') +
+        desc + '</article>';
+    }).join('');
+    return '<section class="section" id="education" aria-labelledby="education-heading" data-reveal>' +
+      '<div class="container"><div class="section-head">' +
+      '<h2 class="section-title" id="education-heading">Education</h2></div>' +
+      '<div class="education-grid">' + cards + '</div></div></section>';
+  }
+
+  function buildSkills(skills) {
+    if (!skills.length) return '';
+    var chips = skills.map(function (s, i) {
+      var meta = skillMeta(s);
+      return '<li class="skill-pill" style="--d:' + (i * 45) + 'ms">' +
+        '<span class="skill-pill-icon" style="--skill-color:' + meta.color + '">' + ICONS[meta.icon] + '</span>' +
+        '<span>' + escapeHtml(s) + '</span></li>';
+    }).join('');
+    return '<section class="section" id="skills" aria-labelledby="skills-heading" data-reveal>' +
+      '<div class="container"><div class="section-head">' +
+      '<h2 class="section-title" id="skills-heading">Skills</h2></div>' +
+      '<ul class="skills-wrap">' + chips + '</ul></div></section>';
+  }
+
+  var PROJECTS_VISIBLE = 4;
+  function buildProjects(projects) {
+    if (!projects.length) return '';
+    var cards = projects.map(function (p, i) {
+      var techTags = (p.tech || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+      var tech = techTags.length
+        ? '<div class="project-tech-wrap">' + techTags.map(function (t) { return '<span class="project-tech-tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>'
+        : '';
+      var desc = p.description ? '<p class="project-desc">' + escapeHtml(p.description) + '</p>' : '';
+      var links = '';
+      var viewUrl = p.demo || p.github;
+      if (viewUrl) links += '<a class="link-demo" href="' + safeUrl(viewUrl) + '" target="_blank" rel="noopener noreferrer">' + ICONS.external + '<span>View Project</span></a>';
+      var hiddenClass = i >= PROJECTS_VISIBLE ? ' is-hidden' : '';
+      var banner = isImageSrc(p.image)
+        ? '<div class="project-card-banner has-image"><img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name || 'Project') + ' preview" loading="lazy" decoding="async" /></div>'
+        : '<div class="project-card-banner"><div class="project-card-banner-icon">' + ICONS.code + '</div></div>';
+      return '<article class="project-card' + hiddenClass + '" style="--d:' + (i * 90) + 'ms">' +
+        banner +
+        '<div class="project-card-body">' +
+        '<h3 class="project-name">' + escapeHtml(p.name || 'Untitled Project') + '</h3>' +
+        tech + desc + (links ? '<div class="project-links">' + links + '</div>' : '') +
+        '</div></article>';
+    }).join('');
+    var moreBtn = projects.length > PROJECTS_VISIBLE
+      ? '<div class="projects-more-wrap"><button class="btn-view-all" type="button" id="projects-toggle" aria-expanded="false">' +
+        '<span>View All Projects</span>' + ICONS.chevronDown + '</button></div>'
+      : '';
+    return '<section class="section" id="projects" aria-labelledby="projects-heading" data-reveal>' +
+      '<div class="container"><div class="section-head">' +
+      '<h2 class="section-title" id="projects-heading">Projects</h2></div>' +
+      '<div class="projects-grid">' + cards + '</div>' + moreBtn + '</div></section>';
+  }
+
+  function buildContact(personal, social, accountOwnerEmail) {
+    var hasEmail = !!personal.email;
+    // The address the Contact Form actually delivers to: the portfolio
+    // owner's real Firebase Auth account email (stamped on the doc at
+    // publish time) when available, falling back to the on-page
+    // "Personal Info > Email" the owner chose to display publicly. This
+    // is separate from `hasEmail`/`personal.email` below, which only
+    // control the publicly-visible "Email" row and lead text and are
+    // unchanged from before.
+    var deliveryEmail = accountOwnerEmail || personal.email || '';
+    var socialKeys = Object.keys(social).filter(function (k) { return social[k] && SOCIAL_META[k]; });
+    if (!deliveryEmail && !hasEmail && !personal.phone && !personal.location && !socialKeys.length) return '';
+
+    // The actual sending (EmailJS) is wired up in initContactForm() once
+    // this markup is in the DOM. Rendered only when there's a real
+    // destination address to deliver to; otherwise contact-left just
+    // keeps its lead paragraph, same as before this feature existed.
+    //
+    // SPAM PROTECTION (Critical Bug #3 audit fix) — see initContactForm()
+    // for how each of these is actually checked on submit:
+    //   - data-rendered-at: timestamp used for the submit-timing check
+    //     (real visitors need several seconds to fill this in; a script
+    //     that fills + submits instantly gets caught).
+    //   - #cf-hp / "cf_website": a honeypot field. Real visitors never
+    //     see or fill it (hidden off-screen, aria-hidden, tabindex -1,
+    //     never labeled) — most bots fill every field they find, so any
+    //     value here means the submission is spam.
+    //   - #cf-turnstile: only rendered at all when a Turnstile site key
+    //     is configured (assets/js/turnstile-config.js) — omitted
+    //     entirely otherwise, so a default/unconfigured deployment has
+    //     zero extra markup and looks exactly as it did before this fix.
+    var formHtml = '';
+    if (deliveryEmail) {
+      var ownerEmailAttr = escapeHtml(deliveryEmail);
+      var turnstileCfg = window.PORTLIO_TURNSTILE_CONFIG;
+      var turnstileHtml = (turnstileCfg && turnstileCfg.isConfigured)
+        ? '<div class="contact-form-field" id="cf-turnstile-field"><div id="cf-turnstile" class="cf-turnstile" data-sitekey="' + escapeHtml(turnstileCfg.siteKey) + '"></div></div>'
+        : '';
+      formHtml =
+        '<form class="contact-form" id="contact-form" data-owner-email="' + ownerEmailAttr + '" data-rendered-at="' + Date.now() + '" novalidate>' +
+          '<div class="contact-form-row">' +
+            '<div class="contact-form-field" id="cf-name-field">' +
+              '<label for="cf-name">Name</label>' +
+              '<input type="text" id="cf-name" name="from_name" autocomplete="name" />' +
+              '<span class="contact-form-error" id="cf-name-error" role="alert"></span>' +
+            '</div>' +
+            '<div class="contact-form-field" id="cf-email-field">' +
+              '<label for="cf-email">Email</label>' +
+              '<input type="email" id="cf-email" name="from_email" autocomplete="email" />' +
+              '<span class="contact-form-error" id="cf-email-error" role="alert"></span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="contact-form-field" id="cf-subject-field">' +
+            '<label for="cf-subject">Subject <span class="contact-form-optional">(optional)</span></label>' +
+            '<input type="text" id="cf-subject" name="subject" autocomplete="off" />' +
+          '</div>' +
+          '<div class="contact-form-field" id="cf-message-field">' +
+            '<label for="cf-message">Message</label>' +
+            '<textarea id="cf-message" name="message" rows="5"></textarea>' +
+            '<span class="contact-form-error" id="cf-message-error" role="alert"></span>' +
+          '</div>' +
+          '<div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;" aria-hidden="true">' +
+            '<input type="text" id="cf-hp" name="cf_website" tabindex="-1" autocomplete="off" />' +
+          '</div>' +
+          turnstileHtml +
+          '<button type="submit" class="contact-form-submit" id="contact-form-submit">' +
+            '<span class="contact-form-spinner" aria-hidden="true"></span>' +
+            ICONS.mail +
+            '<span class="contact-form-submit-label">Send Message</span>' +
+          '</button>' +
+          '<div class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></div>' +
+        '</form>';
+    }
+
+    var infoRows = '';
+    if (hasEmail) infoRows += '<div class="contact-info-row"><div class="contact-info-icon">' + ICONS.mail + '</div><div><div class="contact-info-label">Email</div><div class="contact-info-value">' + escapeHtml(personal.email) + '</div></div></div>';
+    if (personal.phone) infoRows += '<div class="contact-info-row"><div class="contact-info-icon">' + ICONS.phone + '</div><div><div class="contact-info-label">Phone</div><div class="contact-info-value">' + escapeHtml(personal.phone) + '</div></div></div>';
+    if (personal.location) infoRows += '<div class="contact-info-row"><div class="contact-info-icon">' + ICONS.pin + '</div><div><div class="contact-info-label">Location</div><div class="contact-info-value">' + escapeHtml(personal.location) + '</div></div></div>';
+    var socialRow = socialKeys.length
+      ? '<div class="contact-social-row">' + socialKeys.map(function (k) {
+          return '<a href="' + safeUrl(social[k]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + SOCIAL_META[k].label + '">' + SOCIAL_META[k].icon + '</a>';
+        }).join('') + '</div>'
+      : '';
+
+    return '<section class="section" id="contact" aria-labelledby="contact-heading" data-reveal>' +
+      '<div class="container"><div class="section-head">' +
+      '<h2 class="section-title" id="contact-heading">Contact</h2></div>' +
+      '<div class="contact-card">' +
+      '<div class="contact-left"><h3>Let\u2019s work together!</h3>' +
+      '<p class="contact-lead">' + (deliveryEmail ? 'I\u2019m currently available for freelance work. If you have a project in mind, feel free to reach out.' : 'Find me online through the links below.') + '</p>' +
+      formHtml + '</div>' +
+      '<div class="contact-info-list">' + infoRows + socialRow + '</div>' +
+      '</div></div></section>';
+  }
+
+  function buildFooter(personal, social) {
+    var socialKeys = Object.keys(social).filter(function (k) { return social[k] && SOCIAL_META[k]; });
+    var socialHtml = socialKeys.length
+      ? '<div class="footer-social">' + socialKeys.map(function (k) {
+          return '<a href="' + safeUrl(social[k]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + SOCIAL_META[k].label + '">' + SOCIAL_META[k].icon + '</a>';
+        }).join('') + '</div>'
+      : '';
+    return '<footer class="site-footer">' +
+      socialHtml +
+      '<p>&copy; ' + new Date().getFullYear() + ' ' + escapeHtml(personal.fullName || 'Portfolio') +
+      ' &middot; Built with <a href="index.html">Portlio</a></p>' +
+      '<a class="footer-top" href="#hero">' + ICONS.up + '<span>Back to top</span></a>' +
+      '</footer>';
+  }
+
+  /* ------------------------------------------------------------------
+     Dynamic per-portfolio SEO & social sharing metadata
+     -----------------------------------------------------------------
+     Runs once real portfolio data has loaded. Updates the <title>,
+     description, canonical link, robots directive, Open Graph tags,
+     Twitter Card tags, and a JSON-LD Person schema so every published
+     portfolio has its own metadata instead of the generic fallback
+     baked into the HTML.
+
+     Note: this only affects browsers that execute JavaScript. Most
+     social previews (Facebook, LinkedIn, Slack, WhatsApp, Twitter/X,
+     Discord) fetch the raw HTML without running scripts, so they will
+     still see the static fallback tags already in <head> unless a
+     server-side/prerendered response is configured for those crawlers'
+     user agents — see api/portfolio-meta.js and the matching rewrite
+     in vercel.json for that piece. Google, Bing, and browser tabs all
+     do run this script, so this still meaningfully helps indexing and
+     the tab title.
+     ------------------------------------------------------------------ */
+  function setMeta(id, attr, value) {
+    var el = document.getElementById(id);
+    if (el && value) el.setAttribute(attr, value);
+  }
+
+  function absoluteUrl(path) {
+    try {
+      return new URL(path, window.location.href).href;
+    } catch (e) {
+      return path;
+    }
+  }
+
+  // Joins ["React", "JavaScript", "Node.js"] into "React, JavaScript and
+  // Node.js" (Oxford-comma-free, matches natural English SEO copy).
+  function joinWithAnd(list) {
+    if (list.length === 1) return list[0];
+    if (list.length === 2) return list[0] + ' and ' + list[1];
+    return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  }
+
+  // Builds the "Professional portfolio of X, a Y skilled in A, B and C"
+  // meta description straight from the owner's own saved fields (name,
+  // title, skills), falling back gracefully as data is missing. This is
+  // deliberately generated from structured fields rather than reused
+  // verbatim from the free-text bio, so every portfolio's description
+  // stays predictable, unique, and within a safe length for search
+  // snippets even if the owner never wrote a bio.
+  function buildSeoDescription(name, role, skills, bio) {
+    var topSkills = (skills || []).map(function (s) { return (s || '').trim(); })
+      .filter(Boolean).slice(0, 3);
+
+    if (name && role && topSkills.length) {
+      return 'Professional portfolio of ' + name + ', a ' + role + ' skilled in ' + joinWithAnd(topSkills) + ' and modern web technologies.';
+    }
+    if (name && role) {
+      return 'Professional portfolio of ' + name + ', a ' + role + ' with expertise in building modern web solutions.';
+    }
+    if (name && topSkills.length) {
+      return 'Professional portfolio of ' + name + ', skilled in ' + joinWithAnd(topSkills) + '.';
+    }
+    if (bio) return bio;
+    if (role) return role + ' portfolio, built with Portlio.';
+    return 'A live portfolio built with Portlio.';
+  }
+
+  function updateSEO(p, a, social, skills) {
+    var name = (p.fullName || '').trim();
+    var role = (p.title || '').trim();
+    var siteTitle = name ? (role ? name + ' | ' + role + ' Portfolio' : name + ' | Portfolio') : 'Portfolio | Portlio';
+    var description = buildSeoDescription(name, role, skills, (a.shortBio || a.aboutMe || '').trim()).slice(0, 160);
+
+    // Point social previews at the dynamic, composed OG image endpoint
+    // (name + title + photo + Portlio branding baked into one image —
+    // see api/og-image.js) rather than the owner's raw photo. This also
+    // sidesteps the old data:-URI limitation below, since og-image.js
+    // renders the photo (data: URI or hosted URL, either works there)
+    // into a real PNG served from a stable https URL.
+    var portfolioId = getPortfolioIdFromUrl();
+    var image = portfolioId ? absoluteUrl('api/og-image?id=' + encodeURIComponent(portfolioId)) : absoluteUrl('assets/images/og-image.png');
+    var canonicalUrl = absoluteUrl(window.location.pathname + window.location.search);
+    var imageAlt = name ? 'Photo of ' + name : 'Portlio portfolio preview';
+
+    document.title = siteTitle;
+    document.getElementById('meta-title').textContent = siteTitle;
+    setMeta('meta-description', 'content', description);
+    setMeta('meta-canonical', 'href', canonicalUrl);
+    setMeta('meta-robots', 'content', 'index, follow');
+
+    setMeta('meta-og-url', 'content', canonicalUrl);
+    setMeta('meta-og-title', 'content', siteTitle);
+    setMeta('meta-og-description', 'content', description);
+    setMeta('meta-og-image', 'content', image);
+    setMeta('meta-og-image-alt', 'content', imageAlt);
+
+    setMeta('meta-twitter-title', 'content', siteTitle);
+    setMeta('meta-twitter-description', 'content', description);
+    setMeta('meta-twitter-image', 'content', image);
+    setMeta('meta-twitter-image-alt', 'content', imageAlt);
+
+    var ldScript = document.getElementById('meta-jsonld');
+    if (ldScript && name) {
+      var sameAs = Object.keys(social || {})
+        .map(function (k) { return social[k]; })
+        .filter(isHttpUrl);
+      // A real, hosted profile photo is preferred; if the owner never
+      // uploaded one (or it's only a local data: URI), fall back to the
+      // composed OG image (see api/og-image.js) so the schema still has
+      // a valid, publicly fetchable image instead of omitting it.
+      var schemaImage = isHttpUrl(p.photoUrl) ? p.photoUrl : image;
+      var knowsAbout = (skills || []).map(function (s) { return (s || '').trim(); })
+        .filter(Boolean).slice(0, 20);
+      var jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: name,
+        jobTitle: role || undefined,
+        description: description || undefined,
+        image: schemaImage || undefined,
+        email: p.email ? 'mailto:' + p.email : undefined,
+        address: p.location || undefined,
+        url: canonicalUrl,
+        sameAs: sameAs.length ? sameAs : undefined,
+        knowsAbout: knowsAbout.length ? knowsAbout : undefined
+      };
+      // Strip undefined keys so the emitted JSON stays clean.
+      Object.keys(jsonLd).forEach(function (k) { if (jsonLd[k] === undefined) delete jsonLd[k]; });
+      ldScript.textContent = JSON.stringify(jsonLd);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Render
+     ------------------------------------------------------------------ */
+  function renderPortfolio(root, state, theme, ownerEmail, ownerId) {
+    document.body.classList.remove('is-empty');
+    document.documentElement.setAttribute('data-theme', theme);
+
+    var p = state.personal, a = state.about;
+    var hasContent = p.fullName || p.title || a.aboutMe || state.experience.length ||
+      state.education.length || state.skills.length || state.projects.length;
+
+    if (!hasContent) {
+      renderNotFoundState(root);
+      return;
+    }
+
+    updateSEO(p, a, state.social, state.skills);
+
+    var sectionsPresent = {
+      about: !!a.aboutMe,
+      experience: state.experience.length > 0,
+      education: state.education.length > 0,
+      skills: state.skills.length > 0,
+      projects: state.projects.length > 0,
+      contact: !!ownerEmail || !!p.email || !!p.phone || !!p.location || Object.keys(state.social).some(function (k) { return state.social[k]; })
+    };
+
+    var html = '';
+    html += buildNav(sectionsPresent, p);
+    html += '<main id="main-content">';
+    html += buildHero(p, state.social, a);
+    html += buildAbout(a, p, state.education, state.experience, state.projects.length, state.skills.length);
+    html += buildExperience(state.experience);
+    html += buildEducation(state.education);
+    html += buildSkills(state.skills);
+    html += buildProjects(state.projects);
+    html += buildContact(p, state.social, ownerEmail);
+    html += '</main>';
+    html += buildFooter(p, state.social);
+
+    root.innerHTML = html;
+    showFab();
+    applyFabMode(ownerId);
+    initReveal();
+    initNavToggle();
+    initProjectsToggle();
+    initContactForm();
+  }
+
+  /* ------------------------------------------------------------------
+     View tracking
+     - Counts one "view" per portfolio per visitor roughly every 30
+       minutes, so refreshing/reopening the same tab repeatedly doesn't
+       inflate the count — see incrementStat('views') in firebase-db.js,
+       which does the actual atomic +1 write.
+     - Best-effort only: a plain browser localStorage timestamp, not a
+       real session/IP-based dedupe (this app has no backend to do that
+       kind of tracking with). A different browser, device, or incognito
+       window is counted as a new view, which is the right tradeoff for
+       a lightweight, backend-free analytics feature — see the note
+       above incrementStat() in firebase-db.js for the same reasoning.
+     - Never runs in Demo Mode: that page is the canned public example,
+       not a real owner's portfolio, so it must never write real
+       analytics (see isDemoMode()).
+     ------------------------------------------------------------------ */
+  var VIEW_DEDUPE_MS = 30 * 60 * 1000; // 30 minutes
+
+  function trackUniqueView(id) {
+    if (!id || !window.PortlioDB || !window.PortlioDB.ready) return;
+    var key = 'portlioViewedAt_' + id;
+    try {
+      var last = Number(localStorage.getItem(key) || 0);
+      if (last && Date.now() - last < VIEW_DEDUPE_MS) return; // seen recently — don't recount
+      localStorage.setItem(key, String(Date.now()));
+    } catch (e) {
+      // localStorage unavailable (private mode, quota, etc.) — fall
+      // through and count the view rather than silently dropping it.
+    }
+    window.PortlioDB.incrementStat(id, 'views').catch(function (err) {
+      console.error('[Portlio] Failed to record portfolio view:', err);
+    });
+  }
+
+  // Set once the portfolio has loaded successfully, so the "Edit
+  // Information" fab can hand this exact data to the builder without a
+  // second Firestore round trip (see bindFab()'s editBtn handler below).
+  var loadedPortfolioState = null;
+  var loadedPortfolioTheme = null;
+
+  function render() {
+    var root = document.getElementById('app');
+    document.documentElement.setAttribute('data-theme', 'dev');
+    renderLoadingState(root);
+
+    fetchPublishedPortfolio().then(function (result) {
+      if (result.status === 'ok') {
+        loadedPortfolioState = result.state;
+        loadedPortfolioTheme = result.theme;
+        renderPortfolio(root, result.state, result.theme, result.ownerEmail, result.ownerId);
+        if (!isDemoMode()) trackUniqueView(getPortfolioIdFromUrl());
+        return;
+      }
+      if (result.status === 'no-id') { renderNoIdState(root); return; }
+      if (result.status === 'not-found') { renderNotFoundState(root); return; }
+      renderErrorState(root, result.message);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Mobile nav toggle
+     ------------------------------------------------------------------ */
+  function initNavToggle() {
+    var btn = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        links.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     "View All Projects" toggle
+     ------------------------------------------------------------------ */
+  function initProjectsToggle() {
+    var btn = document.getElementById('projects-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var hidden = document.querySelectorAll('.project-card.is-hidden');
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        hidden.forEach(function (c) { /* no-op, stays visible until re-render */ });
+      }
+      document.querySelectorAll('.project-card').forEach(function (c, i) {
+        if (i >= PROJECTS_VISIBLE) c.classList.toggle('is-hidden', expanded);
+      });
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      btn.querySelector('span').textContent = expanded ? 'View All Projects' : 'Show Less';
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Contact form
+     - Client-side only (no custom backend): sends via EmailJS, using
+       one shared Portlio EmailJS account (see assets/js/emailjs-config.js)
+       whose template's "To Email" is {{to_email}} — set here, per
+       portfolio, to *this* portfolio owner's own email address, so each
+       visitor's message reaches the right person.
+     - Re-bound on every renderPortfolio() call (same pattern as
+       initNavToggle/initProjectsToggle above) since the form's markup is
+       recreated from scratch each time.
+
+     SPAM PROTECTION (Critical Bug #3 audit fix) — four independent
+     layers, checked in this order on submit, all before EmailJS is ever
+     called:
+       1. Honeypot ("cf_website") — must be empty. See buildContact().
+       2. Submit timing — must be at least MIN_FILL_MS after the form
+          was rendered. A 10+ character message (already required by
+          validate()) genuinely takes a human a few seconds; a script
+          that fills every field and submits in one tick does not.
+       3. Throttling — a rolling per-portfolio, per-browser cap using
+          localStorage, so the same visitor can't fire off a burst of
+          messages to the same portfolio.
+       4. Turnstile (optional, see assets/js/turnstile-config.js) — only
+          enforced when a site key is configured; otherwise skipped
+          entirely and nothing about the form's behavior changes.
+     Layers 1 and 2 are indistinguishable from a bot to begin with, so —
+     to avoid teaching an adaptive script which check it tripped — they
+     fail the exact same way a real send does: the normal success
+     message, the form resets, but EmailJS is never actually called and
+     no message/analytics count is recorded. Layer 3 (throttling) and
+     layer 4 (Turnstile) instead show a real, honest status message,
+     since a genuine repeat visitor could plausibly trigger either one.
+     ------------------------------------------------------------------ */
+  var MIN_FILL_MS = 1500;         // fastest a real human could plausibly submit
+  var THROTTLE_COOLDOWN_MS = 30 * 1000; // min gap between two sends to the same portfolio
+  var THROTTLE_MAX_PER_HOUR = 5;  // hard cap on sends to the same portfolio per browser/hour
+  var THROTTLE_WINDOW_MS = 60 * 60 * 1000;
+
+  function throttleStorageKey(portfolioId) {
+    return 'portlioContactSubmits_' + portfolioId;
+  }
+
+  function readSubmitTimestamps(portfolioId) {
+    try {
+      var raw = localStorage.getItem(throttleStorageKey(portfolioId));
+      var list = raw ? JSON.parse(raw) : [];
+      var cutoff = Date.now() - THROTTLE_WINDOW_MS;
+      return Array.isArray(list) ? list.filter(function (t) { return typeof t === 'number' && t > cutoff; }) : [];
+    } catch (e) {
+      return []; // localStorage unavailable — fail open on throttling only, never on delivery
+    }
+  }
+
+  function recordSubmitTimestamp(portfolioId, timestamps) {
+    try {
+      localStorage.setItem(throttleStorageKey(portfolioId), JSON.stringify(timestamps.concat([Date.now()])));
+    } catch (e) {
+      // Non-fatal — see readSubmitTimestamps().
+    }
+  }
+
+  // Returns null if sending is allowed right now, or a human-readable
+  // reason string if it should be blocked.
+  function checkThrottle(portfolioId) {
+    var timestamps = readSubmitTimestamps(portfolioId);
+    if (!timestamps.length) return null;
+
+    var last = timestamps[timestamps.length - 1];
+    if (Date.now() - last < THROTTLE_COOLDOWN_MS) {
+      return 'Please wait a few seconds before sending another message.';
+    }
+    if (timestamps.length >= THROTTLE_MAX_PER_HOUR) {
+      return 'You\u2019ve sent several messages recently. Please try again in a little while.';
+    }
+    return null;
+  }
+
+  function initContactForm() {
+    var form = document.getElementById('contact-form');
+    if (!form) return; // no email configured for this portfolio — nothing to wire up
+
+    var submitBtn = document.getElementById('contact-form-submit');
+    var statusEl = document.getElementById('contact-form-status');
+    var subjectInput = document.getElementById('cf-subject');
+    var honeypotInput = document.getElementById('cf-hp');
+    var isSubmitting = false;
+
+    // Turnstile widget — only present in the DOM at all when
+    // assets/js/turnstile-config.js has a real site key configured (see
+    // buildContact()). Rendered here, once, rather than via Turnstile's
+    // own auto-render (which is disabled anyway — see the render=explicit
+    // param in turnstile-config.js), because this markup is injected
+    // dynamically (innerHTML) after Turnstile's script may have already
+    // scanned the page once.
+    //
+    // ROOT-CAUSE FIX: this used to be a single synchronous
+    // `if (window.turnstile) { render() }` check. Cloudflare's api.js
+    // loads asynchronously and has no guaranteed relationship to when
+    // initContactForm() runs, so that check very often ran before
+    // api.js had finished loading — window.turnstile was still
+    // undefined, the widget silently never rendered, and every submit
+    // permanently failed the "Please complete the verification above"
+    // check with no widget ever visible to complete. Using
+    // PORTLIO_TURNSTILE_CONFIG.whenReady() instead guarantees render()
+    // runs the instant the API is actually usable, whether that's
+    // before or after this point.
+    var turnstileWidgetId = null;
+    var turnstileLoadError = null; // set from render()'s error-callback (e.g. Cloudflare error code 110200)
+    var turnstileEl = document.getElementById('cf-turnstile');
+    var turnstileCfgForRender = window.PORTLIO_TURNSTILE_CONFIG;
+
+    function renderTurnstileWidget() {
+      if (!turnstileEl || !window.turnstile || typeof window.turnstile.render !== 'function') return;
+      if (turnstileWidgetId != null) return; // already rendered — never render twice
+      try {
+        turnstileWidgetId = window.turnstile.render(turnstileEl, {
+          sitekey: turnstileEl.getAttribute('data-sitekey'),
+          'error-callback': function (code) {
+            // Cloudflare's own error codes (e.g. 110200 = domain not
+            // authorized for this sitekey in the Cloudflare dashboard;
+            // 110100 = invalid sitekey) surface here. Logged for the
+            // site owner to diagnose, and reflected in the form status
+            // so a visitor sees something more useful than a silent
+            // dead widget.
+            turnstileLoadError = code || 'unknown';
+            console.error('[Portlio] Turnstile error-callback, code:', turnstileLoadError);
+          },
+          'expired-callback': function () {
+            // Token expired before submit — reset() clears getResponse()
+            // back to empty so the existing "please complete verification"
+            // check below catches it naturally, same as never solving it.
+            if (window.turnstile && turnstileWidgetId != null) window.turnstile.reset(turnstileWidgetId);
+          }
+        });
+      } catch (e) {
+        console.error('[Portlio] Turnstile render() failed:', e);
+      }
+    }
+
+    if (turnstileEl) {
+      if (turnstileCfgForRender && typeof turnstileCfgForRender.whenReady === 'function') {
+        turnstileCfgForRender.whenReady(renderTurnstileWidget);
+      } else if (window.turnstile) {
+        // Defensive fallback if whenReady() itself is unavailable for any
+        // reason — keeps the old best-effort behavior rather than crashing.
+        renderTurnstileWidget();
+      }
+    }
+
+    var fields = {
+      name: { input: document.getElementById('cf-name'), error: document.getElementById('cf-name-error') },
+      email: { input: document.getElementById('cf-email'), error: document.getElementById('cf-email-error') },
+      message: { input: document.getElementById('cf-message'), error: document.getElementById('cf-message-error') }
+    };
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldError(key, message) {
+      var f = fields[key];
+      if (!f || !f.input) return;
+      var wrap = f.input.closest('.contact-form-field');
+      if (wrap) wrap.classList.toggle('has-error', !!message);
+      if (f.error) f.error.textContent = message || '';
+    }
+
+    function validate() {
+      var ok = true;
+      var name = fields.name.input.value.trim();
+      var email = fields.email.input.value.trim();
+      var message = fields.message.input.value.trim();
+
+      if (!name) { setFieldError('name', 'Please enter your name.'); ok = false; }
+      else setFieldError('name', '');
+
+      if (!email) { setFieldError('email', 'Please enter your email address.'); ok = false; }
+      else if (!EMAIL_RE.test(email)) { setFieldError('email', 'Please enter a valid email address.'); ok = false; }
+      else setFieldError('email', '');
+
+      if (!message) { setFieldError('message', 'Please write a message.'); ok = false; }
+      else if (message.length < 10) { setFieldError('message', 'Please add a few more details (at least 10 characters).'); ok = false; }
+      else setFieldError('message', '');
+
+      return ok;
+    }
+
+    function setStatus(type, text) {
+      statusEl.className = 'contact-form-status' + (type ? ' is-' + type : '');
+      statusEl.textContent = text || '';
+    }
+
+    function setLoading(loading) {
+      isSubmitting = loading;
+      submitBtn.disabled = loading;
+      submitBtn.classList.toggle('is-loading', loading);
+      submitBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
+    }
+
+    // Clear a field's error as soon as the visitor starts fixing it,
+    // rather than making them re-submit to see it clear.
+    Object.keys(fields).forEach(function (key) {
+      var input = fields[key].input;
+      if (!input) return;
+      input.addEventListener('input', function () {
+        var wrap = input.closest('.contact-form-field');
+        if (wrap && wrap.classList.contains('has-error')) setFieldError(key, '');
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (isSubmitting) return; // guards against duplicate/double-click submissions
+      if (!validate()) return;
+
+      var portfolioIdForThrottle = getPortfolioIdFromUrl() || 'unknown';
+
+      // Layer 1 — honeypot. Real visitors never fill this in (it's
+      // hidden off-screen and never labeled); most bots fill every
+      // field they can find. Fail exactly like a real success so an
+      // adaptive bot can't tell it was caught — see the comment above
+      // initContactForm().
+      if (honeypotInput && honeypotInput.value.trim()) {
+        console.warn('[Portlio] Contact form: honeypot field was filled — treating as spam, not sending.');
+        setStatus('success', 'Your message has been successfully sent to the portfolio owner\u2019s email. They will get back to you as soon as possible.');
+        form.reset();
+        return;
+      }
+
+      // Layer 2 — submit timing. A 10+ character message (required by
+      // validate() above) takes a real human at least a couple of
+      // seconds to type; anything faster than MIN_FILL_MS is far more
+      // consistent with a script filling every field programmatically
+      // and submitting immediately. Same silent-success handling as the
+      // honeypot, for the same reason.
+      var renderedAt = Number(form.getAttribute('data-rendered-at')) || 0;
+      if (renderedAt && Date.now() - renderedAt < MIN_FILL_MS) {
+        console.warn('[Portlio] Contact form: submitted implausibly fast — treating as spam, not sending.');
+        setStatus('success', 'Your message has been successfully sent to the portfolio owner\u2019s email. They will get back to you as soon as possible.');
+        form.reset();
+        return;
+      }
+
+      // Layer 3 — throttling. A genuine repeat visitor could plausibly
+      // trigger this, so it gets a real, honest message rather than a
+      // fake success.
+      var throttleReason = checkThrottle(portfolioIdForThrottle);
+      if (throttleReason) {
+        setStatus('error', throttleReason);
+        return;
+      }
+
+      // Layer 4 — Turnstile (only when configured; see
+      // assets/js/turnstile-config.js). Also a real, honest message,
+      // since it's shown right next to the widget the visitor can act on.
+      var turnstileCfg = window.PORTLIO_TURNSTILE_CONFIG;
+      var turnstileToken = null;
+      if (turnstileCfg && turnstileCfg.isConfigured) {
+        turnstileToken = window.turnstile && turnstileWidgetId != null
+          ? window.turnstile.getResponse(turnstileWidgetId)
+          : null;
+        if (!turnstileToken) {
+          if (turnstileCfg.didLoadFail && turnstileCfg.didLoadFail()) {
+            setStatus('error', 'Verification failed to load (it may be blocked by an ad blocker or your network). Please disable any blockers and refresh the page.');
+          } else if (turnstileLoadError) {
+            setStatus('error', 'Verification is temporarily unavailable (error ' + turnstileLoadError + '). Please refresh the page or try again shortly.');
+          } else {
+            setStatus('error', 'Please complete the verification above, then try again.');
+          }
+          return;
+        }
+      }
+
+      var ownerEmail = form.getAttribute('data-owner-email') || '';
+      if (!ownerEmail) {
+        // Should be unreachable in practice — buildContact() only renders
+        // this form when a delivery address was resolved — but logged
+        // here so a misconfigured/edge-case portfolio is obvious in the
+        // console rather than silently emailing no one.
+        console.warn('[Portlio] Contact form has no resolved owner email (data-owner-email is empty) — check this portfolio\u2019s Firestore document (ownerEmail / personal.email).');
+      } else if (window.PortlioSiteUrl && !window.PortlioSiteUrl.isPubliclyReachable()) {
+        // Dev-only debug log (local file:// or localhost, per the same
+        // check firebase-config.js's PortlioSiteUrl already uses) — never
+        // runs in production, so the owner's email is never written to a
+        // real visitor's console.
+        console.log('[Portlio] Contact form will deliver to (to_email):', ownerEmail);
+      }
+      var templateParams = {
+        name: fields.name.input.value.trim(),
+        email: fields.email.input.value.trim(),
+        message: fields.message.input.value.trim(),
+        subject: (subjectInput && subjectInput.value.trim()) || '(No subject)',
+        time: new Date().toLocaleString(),
+        to_email: ownerEmail
+      };
+
+      var cfg = window.PORTLIO_EMAILJS_CONFIG;
+      if (!cfg || !cfg.isConfigured || typeof window.emailjs === 'undefined') {
+        setStatus('error', 'Sorry, message sending isn\u2019t set up yet' +
+          (ownerEmail ? ' \u2014 please email me directly at ' + ownerEmail + '.' : '.'));
+        return;
+      }
+
+      setLoading(true);
+      setStatus('', '');
+
+      // If a server-side Turnstile verify endpoint is configured, confirm
+      // the token there first — the client-only check above stops a real
+      // browser that never solved the challenge, but a script calling
+      // EmailJS directly could still fabricate a fake token, so this is
+      // what actually closes that gap. Skipped entirely (straight to
+      // EmailJS) when no endpoint is configured, so Turnstile can still
+      // be used as a lighter, client-only speed bump if that's all a
+      // given deployment needs.
+      var verifyEndpoint = turnstileCfg && turnstileCfg.verifyEndpoint;
+      var sendPromise = (turnstileToken && verifyEndpoint)
+        ? fetch(verifyEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: turnstileToken })
+          }).then(function (res) { return res.json().catch(function () { return {}; }); })
+            .then(function (body) {
+              if (!body || body.ok !== true) {
+                throw new Error('verification-failed');
+              }
+              return window.emailjs.send(cfg.serviceId, cfg.templateId, templateParams);
+            })
+        : window.emailjs.send(cfg.serviceId, cfg.templateId, templateParams);
+
+      sendPromise
+        .then(function () {
+          setLoading(false);
+          setStatus('success', 'Your message has been successfully sent to the portfolio owner\u2019s email. They will get back to you as soon as possible.');
+          form.reset();
+          if (window.turnstile && turnstileWidgetId != null) window.turnstile.reset(turnstileWidgetId);
+          recordSubmitTimestamp(portfolioIdForThrottle, readSubmitTimestamps(portfolioIdForThrottle));
+          // Analytics: a real message was just delivered — count it.
+          // Fire-and-forget: never delays or affects the success message
+          // above, and a failure here is logged only, not surfaced to
+          // the visitor (their email already sent successfully).
+          if (window.PortlioDB && window.PortlioDB.ready) {
+            var portfolioId = getPortfolioIdFromUrl();
+            if (portfolioId) {
+              window.PortlioDB.incrementStat(portfolioId, 'messages').catch(function (err) {
+                console.error('[Portlio] Failed to record contact message count:', err);
+              });
+            }
+          }
+        })
+        .catch(function (err) {
+          console.error('[Portlio] Contact form send failed:', err);
+          setLoading(false);
+          if (window.turnstile && turnstileWidgetId != null) window.turnstile.reset(turnstileWidgetId);
+          var message = (err && err.message === 'verification-failed')
+            ? 'We couldn\u2019t verify that submission. Please try again.'
+            : 'We couldn\u2019t send your message. Please try again later.';
+          setStatus('error', message);
+        });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Scroll reveal
+     ------------------------------------------------------------------ */
+  function initReveal() {
+    var items = document.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* ------------------------------------------------------------------
+     Floating widget actions
+     ------------------------------------------------------------------ */
+  function showToast(message, durationMs) {
+    var toast = document.getElementById('fab-toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-shown');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toast.classList.remove('is-shown'); }, durationMs || 2400);
+  }
+
+  function bindFab() {
+    var homeBtn = document.getElementById('fab-home');
+    var backBtn = document.getElementById('fab-back');
+    var printBtn = document.getElementById('fab-print');
+    var editBtn = document.getElementById('fab-edit');
+    var copyBtn = document.getElementById('fab-copy');
+
+    if (homeBtn) homeBtn.addEventListener('click', function () {
+      // index.html only shows its branded loader when this tab hasn't
+      // "visited" it yet this session (see index.html's own script).
+      // Set that flag first so this counts as internal navigation and
+      // Home appears immediately with no loader.
+      try { sessionStorage.setItem('portlioSiteVisited', '1'); } catch (e) {}
+      window.location.href = 'index.html';
+    });
+
+    if (backBtn) backBtn.addEventListener('click', function () {
+      // Demo Mode: always go straight to the Landing/Home page, never
+      // browser history (which could land on the Builder) and never
+      // the Builder fallback below. Real user-generated portfolios are
+      // unaffected — isDemoMode() is only true when this page was opened
+      // via a "View Live Demo" / "Live Demo" link (see isDemoMode()).
+      if (isDemoMode()) {
+        // index.html only shows its branded loader when this tab hasn't
+        // "visited" it yet this session (see index.html's own script).
+        // The demo normally opens in a fresh tab that has never set that
+        // flag, so set it now — same-tab navigation right after this counts
+        // as internal navigation and the Home page appears with no loader.
+        try { sessionStorage.setItem('portlioSiteVisited', '1'); } catch (e) {}
+        window.location.href = 'index.html';
+        return;
+      }
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'builder.html';
+      }
+    });
+    if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+    if (editBtn) editBtn.addEventListener('click', function () {
+      // builder.html has no knowledge of Firestore/portfolio IDs — it only
+      // ever reads its draft from localStorage (STORAGE_KEY/THEME_KEY in
+      // builder.html's own script). This page loads its data from
+      // Firestore instead (see fetchPublishedPortfolio() above), so without
+      // this handoff, navigating straight to builder.html opens an empty
+      // form whenever this portfolio's data isn't already sitting in this
+      // browser's localStorage (e.g. a fresh session, a different device,
+      // or after editing another portfolio in between).
+      try {
+        if (loadedPortfolioState) {
+          localStorage.setItem('portifyBuilderData', JSON.stringify(loadedPortfolioState));
+        }
+        if (loadedPortfolioTheme) {
+          localStorage.setItem('selectedTheme', loadedPortfolioTheme);
+        }
+      } catch (e) {
+        // localStorage unavailable (private mode, quota, etc.) — fall
+        // through and navigate anyway; builder.html will just start blank,
+        // same as today, rather than blocking the click entirely.
+      }
+      window.location.href = 'builder.html';
+    });
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var id = getPortfolioIdFromUrl();
+      var url = window.PortlioSiteUrl && id ? window.PortlioSiteUrl.build(id) : null;
+
+      if (!url) {
+        // Never fall back to window.location.href here: on a local file
+        // (file://...) or localhost, that IS the broken local path this
+        // fix exists to prevent copying. Explain exactly what to do instead.
+        var issue = window.PortlioSiteUrl ? window.PortlioSiteUrl.issue() : null;
+        showToast(issue || 'No public link is available yet. Deploy the site and set PORTLIO_SITE_URL in firebase-config.js.', 6000);
+        console.error('[Portlio] Copy Link: no public URL available.', issue);
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          showToast('Link copied to clipboard');
+          trackShare(id);
+        }, function () {
+          fallbackCopy(url, id);
+        });
+      } else {
+        fallbackCopy(url, id);
+      }
+    });
+  }
+
+  // Analytics: counts one "share" per successful Copy Link click (no
+  // dedupe window here, unlike trackUniqueView — every deliberate copy
+  // is a real share event, not a page refresh to filter out). Never
+  // runs in Demo Mode, same reasoning as trackUniqueView above.
+  function trackShare(id) {
+    if (!id || isDemoMode() || !window.PortlioDB || !window.PortlioDB.ready) return;
+    window.PortlioDB.incrementStat(id, 'shares').catch(function (err) {
+      console.error('[Portlio] Failed to record portfolio share:', err);
+    });
+  }
+
+  function fallbackCopy(text, id) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('Link copied to clipboard');
+      trackShare(id);
+    } catch (e) {
+      showToast('Could not copy link');
+    }
+    document.body.removeChild(ta);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    render();
+    bindFab();
+  });
+})();
+</script>
+</body>
+</html>

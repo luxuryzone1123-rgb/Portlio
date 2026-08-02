@@ -1,0 +1,3371 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Builder Console — Portlio</title>
+<meta name="description" content="Fill in your details and watch your portfolio build itself in real time." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://portlio.app/builder.html" />
+<link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta name="theme-color" content="#0D9488" />
+
+<!-- Fonts: loaded async (preload + swap to stylesheet on load) so the
+     Google Fonts request never blocks first paint. Falls back to a plain
+     stylesheet if JS is disabled. Replaces a render-blocking @import that
+     used to live inside the <style> block below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+
+<!-- ================= OPEN GRAPH ================= -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://portlio.app/builder.html" />
+<meta property="og:site_name" content="Portlio" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Builder Console — Portlio" />
+<meta property="og:description" content="Fill in your details and watch your portfolio build itself in real time." />
+<meta property="og:image" content="https://portlio.app/assets/images/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Portlio — Build Your Professional Portfolio in Minutes" />
+
+<!-- ================= TWITTER CARD ================= -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Builder Console — Portlio" />
+<meta name="twitter:description" content="Fill in your details and watch your portfolio build itself in real time." />
+<meta name="twitter:image" content="https://portlio.app/assets/images/og-image.png" />
+<meta name="twitter:image:alt" content="Portlio — Build Your Professional Portfolio in Minutes" />
+
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+<script src="firebase-config.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js" defer></script>
+<script src="firebase-db.js" defer></script>
+
+<!-- ================= AUTHENTICATION ================= -->
+<!-- This page is protected: PORTLIO_AUTH_REQUIRED makes firebase-auth.js
+     redirect to login.html automatically if no one is signed in. -->
+<script>
+  window.PORTLIO_AUTH_REQUIRED = true;
+  window.PORTLIO_LOGIN_PAGE = 'login.html';
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js" defer></script>
+<script src="assets/js/firebase-auth.js" defer></script>
+<script src="assets/js/auth-ui.js" defer></script>
+<script src="assets/js/user-menu.js" defer></script>
+<link rel="stylesheet" href="assets/css/user-menu.css" />
+<style>
+
+/* ==========================================================================
+   Portlio — Global Design System
+   Phase 1: Design Tokens & Reusable UI Foundation
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FONTS
+   Loaded via <link rel="preload">...swap-to-stylesheet in <head> (async,
+   non-render-blocking) instead of @import (which is render-blocking).
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --color-bg: #F8FAFC;
+  --color-primary: #0D9488;
+  --color-primary-dark: #0B7A70;
+  --color-primary-light: #14B8A6;
+  --color-primary-50: rgba(13, 148, 136, 0.06);
+  --color-primary-100: rgba(13, 148, 136, 0.12);
+  --color-primary-200: rgba(13, 148, 136, 0.24);
+  --color-secondary: #0F172A;
+  --color-surface: #FFFFFF;
+  --color-muted: #64748B;
+  --color-border: rgba(100, 116, 139, 0.22);
+  --color-border-strong: rgba(100, 116, 139, 0.4);
+
+  --color-success: #0D9488;
+  --color-success-bg: #ECFDF5;
+  --color-success-text: #0F6B5C;
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-text: #92400E;
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
+  --color-error-text: #B91C1C;
+  --color-info: #0369A1;
+  --color-info-bg: #EFF6FF;
+  --color-info-text: #1D4ED8;
+
+  /* Typography */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 1.875rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 2.75rem;
+  --fs-5xl: 3.5rem;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.6;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.06);
+  --shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.16), 0 8px 16px rgba(15, 23, 42, 0.08);
+  --shadow-primary: 0 8px 20px rgba(13, 148, 136, 0.28);
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms;
+  --t-base: 220ms;
+  --t-slow: 400ms;
+
+  /* Z-index scale */
+  --z-navbar: 100;
+  --z-dropdown: 200;
+  --z-modal-overlay: 300;
+  --z-modal: 310;
+  --z-toast: 400;
+  --z-loader: 500;
+
+  /* Layout */
+  --container-width: 1200px;
+  --container-padding: var(--space-6);
+  --navbar-height: 76px;
+
+  /* Breakpoints (referenced in comments — CSS vars aren't usable in media queries) */
+}
+
+/* --------------------------------------------------------------------------
+   3. RESET
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--color-secondary);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, picture, svg { display: block; max-width: 100%; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-secondary);
+  line-height: var(--lh-tight);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--fs-5xl); }
+h2 { font-size: var(--fs-4xl); }
+h3 { font-size: var(--fs-3xl); }
+h4 { font-size: var(--fs-2xl); }
+h5 { font-size: var(--fs-xl); }
+h6 { font-size: var(--fs-md); }
+
+p { color: var(--color-muted); line-height: var(--lh-normal); }
+
+a { color: var(--color-primary); text-decoration: none; }
+
+button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+
+button { cursor: pointer; border: none; background: none; }
+
+ul, ol { list-style: none; }
+
+/* Visible keyboard focus, everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-primary-200);
+  color: var(--color-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT PRIMITIVES
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section { padding-block: var(--space-24); }
+.section-sm { padding-block: var(--space-12); }
+
+/* --------------------------------------------------------------------------
+   5. UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none !important; }
+.block { display: block; }
+
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.overflow-hidden { overflow: hidden; }
+
+.mt-1{margin-top:var(--space-1)} .mt-2{margin-top:var(--space-2)} .mt-3{margin-top:var(--space-3)}
+.mt-4{margin-top:var(--space-4)} .mt-6{margin-top:var(--space-6)} .mt-8{margin-top:var(--space-8)}
+.mb-1{margin-bottom:var(--space-1)} .mb-2{margin-bottom:var(--space-2)} .mb-3{margin-bottom:var(--space-3)}
+.mb-4{margin-bottom:var(--space-4)} .mb-6{margin-bottom:var(--space-6)} .mb-8{margin-bottom:var(--space-8)}
+.p-2{padding:var(--space-2)} .p-4{padding:var(--space-4)} .p-6{padding:var(--space-6)} .p-8{padding:var(--space-8)}
+
+.text-muted { color: var(--color-muted); }
+.text-primary { color: var(--color-primary); }
+.text-dark { color: var(--color-secondary); }
+.font-mono { font-family: var(--font-mono); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Responsive utilities */
+@media (max-width: 1024px) {
+  .lg\:hidden { display: none !important; }
+}
+@media (max-width: 768px) {
+  .md\:hidden { display: none !important; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .sm\:hidden { display: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   6. BUTTONS
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  line-height: 1;
+  padding: 14px 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-out), box-shadow 220ms var(--ease-out),
+              background-color 220ms var(--ease-out), color 220ms var(--ease-out),
+              border-color 220ms var(--ease-out);
+}
+.btn:active { transform: translateY(1px) scale(0.98); transition-duration: 90ms; }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-primary);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255,255,255,0.32), transparent);
+  transform: skewX(-18deg);
+  transition: left 650ms var(--ease-out);
+  pointer-events: none;
+}
+.btn-primary:hover::before { left: 130%; }
+.btn-primary:hover { background: var(--color-primary-dark); box-shadow: 0 12px 28px rgba(13,148,136,0.36); transform: translateY(-2px); }
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: #fff;
+}
+.btn-secondary:hover { background: #1E293B; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-secondary);
+  border-color: var(--color-border-strong);
+}
+.btn-outline:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-50); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-secondary);
+}
+.btn-ghost:hover { background: rgba(15, 23, 42, 0.06); }
+
+.btn-icon {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-secondary);
+}
+.btn-icon:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.btn-icon svg { width: 18px; height: 18px; }
+
+.btn-sm { padding: 9px 18px; font-size: var(--fs-xs); }
+.btn-lg { padding: 17px 32px; font-size: var(--fs-md); }
+.btn-pill { border-radius: var(--radius-pill); }
+
+.btn:disabled, .btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-loading { color: transparent !important; pointer-events: none; }
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+.btn-outline.btn-loading::after,
+.btn-ghost.btn-loading::after {
+  border: 2px solid rgba(15,23,42,0.2);
+  border-top-color: var(--color-secondary);
+}
+
+/* Ripple */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.55);
+  transform: scale(0);
+  animation: ripple-anim 600ms var(--ease-out);
+  pointer-events: none;
+}
+.btn-outline .ripple, .btn-ghost .ripple, .btn-icon .ripple {
+  background: rgba(13, 148, 136, 0.25);
+}
+@keyframes ripple-anim {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   7. CARDS
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease);
+}
+.card.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary-200);
+}
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-100);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+}
+.card-title { font-size: var(--fs-lg); margin-bottom: var(--space-2); }
+.card-text { font-size: var(--fs-sm); color: var(--color-muted); }
+
+/* --------------------------------------------------------------------------
+   8. FORMS
+   -------------------------------------------------------------------------- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-6); }
+
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+.label .optional { color: var(--color-muted); font-weight: 400; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.field-hint { font-size: var(--fs-xs); color: var(--color-muted); margin-top: var(--space-1); }
+.photo-upload-row { display: flex; align-items: center; gap: var(--space-4); }
+.photo-upload-preview {
+  width: 64px; height: 64px; border-radius: var(--radius-circle);
+  background: var(--color-primary-100); color: var(--color-primary);
+  background-size: cover; background-position: center;
+  flex: 0 0 auto; border: 1.5px solid var(--color-border);
+}
+.photo-upload-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.photo-upload-controls .field-hint { width: 100%; margin-top: 0; }
+
+.input, .textarea, .select {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-size: var(--fs-sm);
+  color: var(--color-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.input::placeholder, .textarea::placeholder { color: #94A3B8; transition: color 200ms var(--ease-out); }
+.input:focus::placeholder, .textarea:focus::placeholder { color: #B0BCC9; }
+
+.input:hover, .textarea:hover, .select:hover { border-color: var(--color-border-strong); }
+
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-100), 0 4px 14px rgba(13, 148, 136, 0.10);
+  transform: translateY(-1px);
+}
+
+.textarea { resize: vertical; min-height: 120px; }
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.help-text { font-size: var(--fs-xs); color: var(--color-muted); }
+
+/* Validation states */
+.field.is-success .input,
+.field.is-success .textarea { border-color: var(--color-success); box-shadow: 0 0 0 4px var(--color-success-bg); }
+.field.is-error .input,
+.field.is-error .textarea { border-color: var(--color-error); box-shadow: 0 0 0 4px var(--color-error-bg); }
+.field.is-success .help-text { color: var(--color-success-text); }
+.field.is-error .help-text { color: var(--color-error-text); }
+
+/* Checkbox */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  user-select: none;
+}
+.checkbox input { position: absolute; opacity: 0; width: 20px; height: 20px; cursor: pointer; }
+.checkbox .box {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-surface);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t-fast) var(--ease);
+  flex-shrink: 0;
+}
+.checkbox .box svg { width: 12px; height: 12px; opacity: 0; transform: scale(0.5); transition: all var(--t-fast) var(--ease); stroke: #fff; }
+.checkbox input:checked ~ .box { background: var(--color-primary); border-color: var(--color-primary); }
+.checkbox input:checked ~ .box svg { opacity: 1; transform: scale(1); }
+.checkbox input:focus-visible ~ .box { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Radio */
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  user-select: none;
+}
+.radio input { position: absolute; opacity: 0; width: 20px; height: 20px; cursor: pointer; }
+.radio .dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border-strong);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t-fast) var(--ease);
+  flex-shrink: 0;
+}
+.radio .dot::after {
+  content: '';
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform: scale(0);
+  transition: transform var(--t-fast) var(--ease);
+}
+.radio input:checked ~ .dot { border-color: var(--color-primary); }
+.radio input:checked ~ .dot::after { transform: scale(1); }
+.radio input:focus-visible ~ .dot { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Toggle switch */
+.toggle { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; user-select: none; }
+.toggle input { position: absolute; opacity: 0; width: 44px; height: 24px; cursor: pointer; }
+.toggle .track {
+  width: 44px; height: 24px;
+  background: #CBD5E1;
+  border-radius: var(--radius-pill);
+  position: relative;
+  transition: background var(--t-base) var(--ease);
+  flex-shrink: 0;
+}
+.toggle .track::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-base) var(--ease-out);
+}
+.toggle input:checked ~ .track { background: var(--color-primary); }
+.toggle input:checked ~ .track::after { transform: translateX(20px); }
+.toggle input:focus-visible ~ .track { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.toggle .toggle-label { font-size: var(--fs-sm); }
+
+/* File upload */
+.file-upload {
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--t-base) var(--ease);
+  background: var(--color-surface);
+}
+.file-upload:hover, .file-upload.is-dragover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-50);
+}
+.file-upload input { display: none; }
+.file-upload .icon { color: var(--color-primary); margin-bottom: var(--space-3); }
+.file-upload .title { font-weight: 600; font-size: var(--fs-sm); margin-bottom: var(--space-1); }
+.file-upload .hint { font-size: var(--fs-xs); color: var(--color-muted); }
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 11px 20px;
+  transition: border-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+.search-bar:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 4px var(--color-primary-100); }
+.search-bar svg { color: var(--color-muted); flex-shrink: 0; width: 18px; height: 18px; }
+.search-bar input { border: none; outline: none; background: transparent; width: 100%; font-size: var(--fs-sm); }
+
+/* --------------------------------------------------------------------------
+   9. NAVBAR
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--t-base) var(--ease), background-color var(--t-base) var(--ease);
+}
+.navbar.is-scrolled { box-shadow: var(--shadow-sm); background: rgba(248, 250, 252, 0.95); }
+
+.navbar-inner {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  color: var(--color-secondary);
+}
+.navbar-logo .logo-img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.navbar-links { display: flex; align-items: center; gap: var(--space-8); }
+.navbar-link {
+  position: relative;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 8px 0;
+}
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--color-primary);
+  transition: width var(--t-base) var(--ease);
+}
+.navbar-link:hover { color: var(--color-secondary); }
+.navbar-link.is-active { color: var(--color-secondary); }
+.navbar-link.is-active::after, .navbar-link:hover::after { width: 100%; }
+
+.navbar-actions { display: flex; align-items: center; gap: var(--space-4); }
+
+.navbar-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
+  padding: 4px;
+}
+.navbar-burger span { display: block; height: 2px; width: 100%; background: var(--color-secondary); border-radius: 2px; transition: all var(--t-base) var(--ease); }
+.navbar-burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar-burger.is-open span:nth-child(2) { opacity: 0; }
+.navbar-burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.navbar-mobile {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0; right: 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transform: translateY(-12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all var(--t-base) var(--ease-out);
+  z-index: var(--z-navbar);
+  box-shadow: var(--shadow-lg);
+}
+.navbar-mobile.is-open { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
+
+@media (max-width: 900px) {
+  .navbar-links, .navbar-actions .btn-outline { display: none; }
+  .navbar-burger { display: flex; }
+}
+
+/* --------------------------------------------------------------------------
+   10. FOOTER
+   -------------------------------------------------------------------------- */
+.footer {
+  background: var(--color-secondary);
+  color: #CBD5E1;
+  padding-block: var(--space-16) var(--space-8);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-12);
+}
+.footer-brand { color: #fff; font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-lg); margin-bottom: var(--space-3); }
+.footer-desc { font-size: var(--fs-sm); color: #94A3B8; max-width: 280px; }
+.footer-heading { color: #fff; font-size: var(--fs-sm); font-weight: 600; margin-bottom: var(--space-4); }
+.footer-links { display: flex; flex-direction: column; gap: var(--space-3); }
+.footer-links a { font-size: var(--fs-sm); color: #94A3B8; transition: color var(--t-fast) var(--ease); }
+.footer-links a:hover { color: var(--color-primary-light); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-8);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: var(--fs-xs);
+  color: #94A3B8;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.footer-social { display: flex; gap: var(--space-3); }
+.footer-social a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  color: #CBD5E1;
+  transition: all var(--t-fast) var(--ease);
+}
+.footer-social a:hover { background: var(--color-primary); color: #fff; transform: translateY(-2px); }
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* --------------------------------------------------------------------------
+   11. BADGES
+   -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  line-height: 1.4;
+}
+.badge-primary { background: var(--color-primary-100); color: var(--color-primary-dark); }
+.badge-outline { background: transparent; border: 1px solid var(--color-border-strong); color: var(--color-secondary); }
+.badge-success { background: var(--color-success-bg); color: var(--color-success-text); }
+.badge-dark { background: var(--color-secondary); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   12. ALERTS
+   -------------------------------------------------------------------------- */
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: var(--fs-sm);
+}
+.alert svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; }
+.alert-title { font-weight: 600; margin-bottom: 2px; display: block; }
+.alert-success { background: var(--color-success-bg); color: var(--color-success-text); border-color: rgba(13,148,136,0.2); }
+.alert-warning { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: rgba(180,83,9,0.2); }
+.alert-error { background: var(--color-error-bg); color: var(--color-error-text); border-color: rgba(220,38,38,0.2); }
+.alert-info { background: var(--color-info-bg); color: var(--color-info-text); border-color: rgba(3,105,161,0.2); }
+
+/* --------------------------------------------------------------------------
+   13. MODAL
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  z-index: var(--z-modal-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-base) var(--ease);
+}
+.modal-overlay.is-open { opacity: 1; visibility: visible; }
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-8);
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition: all var(--t-base) var(--ease-out);
+}
+.modal-overlay.is-open .modal { transform: translateY(0) scale(1); opacity: 1; }
+
+.modal-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-4); }
+.modal-title { font-size: var(--fs-xl); }
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-muted);
+  transition: all var(--t-fast) var(--ease);
+  flex-shrink: 0;
+}
+.modal-close:hover { background: rgba(15,23,42,0.06); color: var(--color-secondary); }
+.modal-body { color: var(--color-muted); font-size: var(--fs-sm); margin-bottom: var(--space-6); }
+.modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); }
+
+/* --------------------------------------------------------------------------
+   14. TOAST NOTIFICATIONS
+   -------------------------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 360px;
+  width: 100%;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4) var(--space-4);
+  border-left: 4px solid var(--color-info);
+  animation: toast-in var(--t-slow) var(--ease-out);
+}
+.toast.is-leaving { animation: toast-out var(--t-base) var(--ease) forwards; }
+.toast-success { border-color: var(--color-success); }
+.toast-error { border-color: var(--color-error); }
+.toast-warning { border-color: var(--color-warning); }
+.toast-info { border-color: var(--color-info); }
+.toast svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; }
+.toast-success svg { color: var(--color-success); }
+.toast-error svg { color: var(--color-error); }
+.toast-warning svg { color: var(--color-warning); }
+.toast-info svg { color: var(--color-info); }
+.toast-content { flex: 1; }
+.toast-title { font-size: var(--fs-sm); font-weight: 600; }
+.toast-message { font-size: var(--fs-xs); color: var(--color-muted); margin-top: 2px; }
+.toast-close { color: var(--color-muted); flex-shrink: 0; width: 16px; height: 16px; }
+
+@keyframes toast-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toast-out {
+  to { transform: translateX(24px); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   15. LOADING COMPONENTS
+   -------------------------------------------------------------------------- */
+.spinner {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--color-primary-100);
+  border-top-color: var(--color-primary);
+  animation: spin 0.7s linear infinite;
+}
+.spinner-sm { width: 18px; height: 18px; border-width: 2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.skeleton {
+  background: linear-gradient(100deg, #EDF1F5 30%, #F6F8FA 50%, #EDF1F5 70%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes skeleton-shine { to { background-position: -200% 0; } }
+
+.skeleton-card { border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); }
+.skeleton-line { height: 12px; margin-bottom: var(--space-3); }
+.skeleton-line.w-60 { width: 60%; }
+.skeleton-line.w-80 { width: 80%; }
+.skeleton-thumb { height: 140px; margin-bottom: var(--space-4); }
+
+.progress-bar {
+  width: 100%;
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-100);
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  border-radius: var(--radius-pill);
+  transition: width 650ms var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: progress-shimmer 2.2s ease-in-out infinite;
+}
+@keyframes progress-shimmer {
+  0% { background-position: 160% 0; }
+  100% { background-position: -60% 0; }
+}
+.progress-bar.is-complete { box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08), 0 0 0 3px var(--color-primary-100); }
+.progress-bar.is-complete .progress-bar-fill { animation: progress-complete-pulse 700ms var(--ease-out); }
+@keyframes progress-complete-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(13, 148, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar-fill::after { animation: none; }
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg);
+  z-index: var(--z-loader);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--t-slow) var(--ease), visibility var(--t-slow) var(--ease);
+}
+.page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   16. BACK TO TOP
+   -------------------------------------------------------------------------- */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all var(--t-base) var(--ease-out);
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--color-primary); transform: translateY(-3px); }
+
+/* --------------------------------------------------------------------------
+   17. ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeLeft { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeRight { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.anim-fade-up { animation: fadeUp 0.7s var(--ease-out) both; }
+.anim-fade-down { animation: fadeDown 0.7s var(--ease-out) both; }
+.anim-fade-left { animation: fadeLeft 0.7s var(--ease-out) both; }
+.anim-fade-right { animation: fadeRight 0.7s var(--ease-out) both; }
+.anim-scale { animation: scaleIn 0.6s var(--ease-out) both; }
+.anim-float { animation: floating 4s ease-in-out infinite; }
+.anim-pulse { animation: pulse 2.2s ease-in-out infinite; }
+
+/* Scroll reveal (JS toggles .is-visible) */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal="left"] { transform: translateX(-28px); }
+[data-reveal="left"].is-visible { transform: translateX(0); }
+[data-reveal="right"] { transform: translateX(28px); }
+[data-reveal="right"].is-visible { transform: translateX(0); }
+[data-reveal="scale"] { transform: scale(0.94); }
+[data-reveal="scale"].is-visible { transform: scale(1); }
+
+.hover-lift { transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.img-hover { overflow: hidden; border-radius: var(--radius-md); }
+.img-hover img { transition: transform var(--t-slow) var(--ease-out); }
+.img-hover:hover img { transform: scale(1.06); }
+
+/* --------------------------------------------------------------------------
+   18. SHADOW / STYLE-GUIDE HELPERS (Phase-1 showcase only)
+   -------------------------------------------------------------------------- */
+.swatch { border-radius: var(--radius-md); height: 84px; box-shadow: var(--shadow-sm); border: 1px solid var(--color-border); }
+.showcase-block { margin-bottom: var(--space-16); }
+.showcase-label { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--color-muted); margin-top: var(--space-2); }
+
+/* --------------------------------------------------------------------------
+   19. RESPONSIVE BREAKPOINTS (reference)
+   Mobile:      <= 480px
+   Tablet:      <= 768px
+   Laptop:      <= 1024px
+   Desktop:     <= 1440px
+   Ultra Wide:  > 1440px
+   -------------------------------------------------------------------------- */
+@media (max-width: 1440px) {
+  :root { --container-width: 1140px; }
+}
+@media (max-width: 1024px) {
+  :root { --container-padding: var(--space-6); }
+  h1 { font-size: var(--fs-4xl); }
+  h2 { font-size: var(--fs-3xl); }
+  .section { padding-block: var(--space-16); }
+}
+@media (max-width: 768px) {
+  h1 { font-size: var(--fs-3xl); }
+  h2 { font-size: var(--fs-2xl); }
+  .section { padding-block: var(--space-12); }
+  .navbar-inner { padding-inline: var(--space-4); }
+}
+@media (max-width: 480px) {
+  :root { --container-padding: var(--space-4); }
+  h1 { font-size: var(--fs-2xl); }
+  .btn-lg { padding: 14px 24px; font-size: var(--fs-base); }
+}
+
+
+/* ==========================================================================
+   Portlio — Builder Console (Phase 4)
+   Page-specific styles only. Reuses tokens, buttons, cards, forms, badges,
+   modal, and toast components from style.css as-is.
+   ========================================================================== */
+
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+
+/* ---------------- Header helpers ---------------- */
+.back-home { display: inline-flex; align-items: center; gap: 6px; }
+.back-home svg { width: 16px; height: 16px; transition: transform var(--t-fast) var(--ease); }
+.back-home:hover svg { transform: translateX(-3px); }
+.lg-hide { display: inline; }
+@media (max-width: 640px) { .lg-hide { display: none; } }
+@media (max-width: 640px) { .navbar-logo .logo-img { height: 28px; } }
+
+/* ---------------- Builder header ---------------- */
+.builder-header .navbar-inner { gap: var(--space-6); }
+.builder-meta { display: flex; align-items: center; gap: var(--space-3); flex: 1; min-width: 0; }
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-secondary);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.theme-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); flex-shrink: 0; }
+
+.autosave-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition: color var(--t-base) var(--ease);
+}
+.autosave-indicator svg { width: 14px; height: 14px; color: var(--color-primary); flex-shrink: 0; transition: transform var(--t-base) var(--ease-out); }
+.autosave-indicator.is-saving svg { animation: spin 0.8s linear infinite; color: var(--color-muted); }
+.autosave-indicator.is-pulse svg { animation: pulse-check 0.5s var(--ease-out); }
+@keyframes pulse-check { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* ---------------- Layout: split panels ---------------- */
+.builder-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+
+.builder-panel { overflow-y: auto; min-width: 0; }
+.builder-form { border-right: 1px solid var(--color-border); background: var(--color-bg); }
+.builder-preview { background: #EEF2F6; }
+
+.panel-inner { padding: var(--space-8); max-width: 720px; margin-inline: auto; padding-bottom: var(--space-24); }
+
+/* ---------------- Builder heading ---------------- */
+.builder-heading {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-4);
+  background: linear-gradient(100deg, var(--color-secondary) 25%, var(--color-primary-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeUp 0.5s var(--ease-out) both;
+}
+
+/* ---------------- Progress ---------------- */
+.progress-block { margin-bottom: var(--space-6); }
+.progress-block-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-3); }
+.progress-block-head h2 { font-size: var(--fs-md); }
+.progress-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: var(--fs-sm);
+  display: inline-block;
+  min-width: 2.6em;
+  text-align: right;
+  transition: transform 220ms var(--ease-out);
+}
+.progress-value.is-bump { animation: progress-value-bump 320ms var(--ease-out); }
+@keyframes progress-value-bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ---------------- Tabs ---------------- */
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-1) var(--space-1) var(--space-3);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  scrollbar-width: thin;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--color-bg);
+}
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border-bottom: 2px solid transparent;
+  position: relative;
+  transition: color 220ms var(--ease-out), background-color 220ms var(--ease-out),
+              border-color 220ms var(--ease-out), transform 180ms var(--ease-out);
+  white-space: nowrap;
+}
+.tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; transition: transform 220ms var(--ease-out); }
+.tab-btn:hover { color: var(--color-secondary); background: var(--color-primary-50); transform: translateY(-1px); }
+.tab-btn:hover svg { transform: scale(1.08); }
+.tab-btn:active { transform: translateY(0) scale(0.98); }
+.tab-btn[aria-selected="true"] {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-50);
+}
+.tab-btn[aria-selected="true"]:hover { transform: none; }
+
+.tab-panel { animation: tabPanelIn 320ms var(--ease-out) both; }
+.tab-panel[hidden] { display: none; }
+@keyframes tabPanelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.panel-heading { margin-bottom: var(--space-2); }
+.panel-sub { font-size: var(--fs-sm); margin-bottom: var(--space-6); }
+
+/* ---------------- Repeatable entries (experience / education / projects) ---------------- */
+.entry-list { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-5); }
+.entry-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--t-base) var(--ease), border-color var(--t-base) var(--ease);
+}
+.entry-card:hover { box-shadow: var(--shadow-md); border-color: var(--color-border-strong); }
+.entry-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); }
+.entry-card-head span { font-size: var(--fs-xs); font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.entry-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-error);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background var(--t-fast) var(--ease);
+}
+.entry-remove:hover { background: var(--color-error-bg); }
+.entry-remove svg { width: 14px; height: 14px; }
+
+.entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.entry-grid .field-span-2 { grid-column: 1 / -1; }
+
+.field-image .label { margin-bottom: 2px; }
+.image-upload { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.image-upload-dropzone {
+  display: flex; align-items: center; gap: var(--space-3);
+  width: 100%; padding: var(--space-3) var(--space-4);
+  border: 1.5px dashed var(--color-border-strong); border-radius: var(--radius-md);
+  background: var(--color-primary-50);
+  cursor: pointer; text-align: left;
+  transition: border-color var(--t-base) var(--ease), background var(--t-base) var(--ease);
+}
+.image-upload-dropzone:hover { border-color: var(--color-primary); background: var(--color-primary-100); }
+.image-upload-dropzone-icon {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-surface); color: var(--color-primary); box-shadow: var(--shadow-sm);
+}
+.image-upload-dropzone-icon svg { width: 16px; height: 16px; }
+.image-upload-dropzone-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.image-upload-dropzone-title { font-size: var(--fs-sm); font-weight: 600; color: var(--color-secondary); }
+.image-upload-dropzone-hint { font-size: var(--fs-xs); color: var(--color-muted); }
+
+.image-upload-preview {
+  width: 100%; height: 140px; border-radius: var(--radius-md);
+  overflow: hidden; border: 1px solid var(--color-border);
+  background: var(--color-secondary);
+  display: flex; align-items: center; justify-content: center;
+}
+.image-upload-preview img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.image-upload-controls { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.image-upload-btn { cursor: pointer; }
+.image-upload-remove {
+  font-size: var(--fs-xs); font-weight: 700; color: var(--color-error-text, #DC2626);
+  padding: 6px 10px; border-radius: var(--radius-sm);
+  transition: background var(--t-base) var(--ease);
+}
+.image-upload-remove:hover { background: var(--color-error-bg, rgba(220,38,38,0.08)); }
+@media (max-width: 480px) {
+  .image-upload-dropzone { padding: var(--space-3); }
+  .image-upload-preview { height: 120px; }
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-5);
+}
+
+/* ---------------- Skills ---------------- */
+.skill-input-row { display: flex; gap: var(--space-3); margin-bottom: var(--space-5); }
+.skill-input-row .input { flex: 1; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-primary-100);
+  color: var(--color-primary-dark);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 7px 10px 7px 14px;
+  border-radius: var(--radius-pill);
+}
+.skill-chip button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  color: var(--color-primary-dark);
+  transition: background var(--t-fast) var(--ease);
+}
+.skill-chip button:hover { background: rgba(13,148,136,0.2); }
+.skill-chip button svg { width: 11px; height: 11px; }
+
+/* ---------------- Live preview ---------------- */
+.preview-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  background: rgba(238, 242, 246, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+.preview-toolbar-left { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; min-width: 0; }
+.preview-toolbar-title { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-sm); color: var(--color-secondary); }
+.preview-toolbar-right { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+.preview-toolbar-right .theme-select { width: auto; min-width: 168px; padding: 9px 34px 9px 14px; font-size: var(--fs-xs); font-weight: 600; }
+.preview-toolbar .live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.preview-toolbar .live-dot span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.live-preview-wrap { padding: var(--space-8); display: flex; justify-content: center; }
+
+/* --- Browser chrome frame: makes the preview read as a real website, not a card --- */
+.browser-frame {
+  width: 100%;
+  max-width: 640px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  background: #E2E8F0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+.browser-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 12px var(--space-4);
+  background: linear-gradient(180deg, #F1F5F9, #E2E8F0);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+.browser-dots { display: flex; gap: 7px; flex-shrink: 0; }
+.browser-dots span { width: 11px; height: 11px; border-radius: 50%; display: block; }
+.browser-dots span:nth-child(1) { background: #FF5F57; }
+.browser-dots span:nth-child(2) { background: #FEBC2E; }
+.browser-dots span:nth-child(3) { background: #28C840; }
+.browser-address {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(15,23,42,0.08);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.browser-address svg { width: 12px; height: 12px; flex-shrink: 0; color: var(--color-primary); }
+.browser-address span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.browser-frame-spacer { width: 44px; flex-shrink: 0; }
+@media (max-width: 480px) { .browser-frame-spacer { display: none; } }
+
+.live-preview {
+  width: 100%;
+  max-height: 70vh;
+  overflow-y: auto;
+  transition: background var(--t-slow) var(--ease);
+}
+
+/* --- Live preview: shared building blocks --- */
+.lp-header { padding: var(--space-8); display: flex; gap: var(--space-5); align-items: center; }
+.lp-avatar {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-xl);
+  background: var(--color-primary);
+  color: #fff;
+  overflow: hidden;
+}
+.lp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lp-name { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-2xl); line-height: 1.2; }
+.lp-title { font-size: var(--fs-sm); opacity: 0.75; margin-top: 2px; }
+.lp-contact { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--fs-xs); opacity: 0.7; margin-top: var(--space-2); }
+
+.lp-section { padding: var(--space-6) var(--space-8); border-top: 1px solid rgba(100,116,139,0.15); }
+.lp-section h3 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-3); opacity: 0.6; }
+.lp-section p { font-size: var(--fs-sm); opacity: 0.85; }
+
+.lp-entry { margin-bottom: var(--space-4); }
+.lp-entry:last-child { margin-bottom: 0; }
+.lp-entry-head { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-sm); font-weight: 600; }
+.lp-entry-sub { font-size: var(--fs-xs); opacity: 0.6; margin-bottom: 4px; }
+.lp-entry-desc { font-size: var(--fs-xs); opacity: 0.75; }
+
+.lp-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-skill { font-size: var(--fs-xs); font-weight: 600; padding: 5px 12px; border-radius: var(--radius-pill); }
+
+.lp-projects { display: flex; flex-direction: column; gap: var(--space-4); }
+.lp-project { padding: var(--space-4); border-radius: var(--radius-sm); }
+.lp-project-name { font-weight: 700; font-size: var(--fs-sm); }
+.lp-project-tech { font-size: var(--fs-xs); opacity: 0.6; margin: 4px 0; }
+.lp-project-links { display: flex; gap: var(--space-3); font-size: var(--fs-xs); font-weight: 600; }
+
+.lp-social { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.lp-social a { font-size: var(--fs-xs); font-weight: 600; padding: 6px 12px; border-radius: var(--radius-pill); }
+
+.lp-empty { padding: var(--space-16) var(--space-8); text-align: center; opacity: 0.6; font-size: var(--fs-sm); }
+
+/* --- Theme: Dev Look --- */
+.lp-theme-dev { background: #0F172A; color: #E2E8F0; font-family: var(--font-body); }
+.lp-theme-dev .lp-name, .lp-theme-dev .lp-project-name { font-family: var(--font-mono); }
+.lp-theme-dev .lp-avatar { background: var(--color-primary); }
+.lp-theme-dev .lp-skill { background: rgba(13,148,136,0.18); color: #5EEAD4; }
+.lp-theme-dev .lp-project { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.lp-theme-dev .lp-project-links a { color: #5EEAD4; }
+.lp-theme-dev .lp-social a { background: rgba(255,255,255,0.06); color: #E2E8F0; }
+
+/* --- Theme: Minimalist --- */
+.lp-theme-minimalist { background: #FFFFFF; color: var(--color-secondary); }
+.lp-theme-minimalist .lp-name { font-size: var(--fs-3xl); }
+.lp-theme-minimalist .lp-avatar { background: var(--color-secondary); border-radius: var(--radius-sm); }
+.lp-theme-minimalist .lp-skill { background: var(--color-bg); color: var(--color-secondary); border: 1px solid var(--color-border); }
+.lp-theme-minimalist .lp-project { background: var(--color-bg); }
+.lp-theme-minimalist .lp-project-links a { color: var(--color-secondary); text-decoration: underline; }
+.lp-theme-minimalist .lp-social a { border: 1px solid var(--color-border); color: var(--color-secondary); }
+
+/* --- Theme: Pastel Aesthetic --- */
+.lp-theme-pastel { background: linear-gradient(170deg, #FDF2F8 0%, #F0FDFA 100%); color: var(--color-secondary); }
+.lp-theme-pastel .lp-avatar { background: linear-gradient(135deg, #F9A8D4, #99F6E4); color: var(--color-secondary); }
+.lp-theme-pastel .lp-section { border-top-color: rgba(15,23,42,0.08); }
+.lp-theme-pastel .lp-skill { background: #FBCFE8; color: #831843; }
+.lp-theme-pastel .lp-project { background: rgba(255,255,255,0.6); border-radius: var(--radius-md); }
+.lp-theme-pastel .lp-project-links a { color: #0F766E; }
+.lp-theme-pastel .lp-social a { background: rgba(255,255,255,0.7); color: var(--color-secondary); }
+
+.lp-theme-ocean { background: #F0F7FF; color: #0B2545; }
+.lp-theme-ocean .lp-avatar { background: linear-gradient(135deg,#0369A1,#06B6D4); color: #fff; }
+.lp-theme-ocean .lp-skill { background: rgba(3,105,161,0.1); color: #0369A1; }
+.lp-theme-ocean .lp-project { background: #FFFFFF; border: 1px solid rgba(3,105,161,0.14); }
+.lp-theme-ocean .lp-project-links a { color: #0369A1; }
+.lp-theme-ocean .lp-social a { border: 1px solid rgba(3,105,161,0.18); color: #0369A1; }
+
+.lp-theme-sunset { background: #FFF7ED; color: #431407; }
+.lp-theme-sunset .lp-avatar { background: linear-gradient(135deg,#EA580C,#F59E0B); color: #fff; }
+.lp-theme-sunset .lp-skill { background: rgba(234,88,12,0.1); color: #C2410C; }
+.lp-theme-sunset .lp-project { background: #FFFFFF; border: 1px solid rgba(234,88,12,0.14); }
+.lp-theme-sunset .lp-project-links a { color: #C2410C; }
+.lp-theme-sunset .lp-social a { border: 1px solid rgba(234,88,12,0.18); color: #C2410C; }
+
+.lp-theme-forest { background: #0E1912; color: #E7F2EA; }
+.lp-theme-forest .lp-avatar { background: linear-gradient(135deg,#34D399,#A3E635); color: #06281B; }
+.lp-theme-forest .lp-skill { background: rgba(52,211,153,0.14); color: #6EE7B7; }
+.lp-theme-forest .lp-project { background: rgba(255,255,255,0.035); border: 1px solid rgba(52,211,153,0.18); }
+.lp-theme-forest .lp-project-links a { color: #6EE7B7; }
+.lp-theme-forest .lp-social a { border: 1px solid rgba(52,211,153,0.22); color: #6EE7B7; }
+
+.lp-theme-rose { background: #FFF5F7; color: #3F1D26; }
+.lp-theme-rose .lp-avatar { background: linear-gradient(135deg,#E11D74,#D4A24C); color: #fff; }
+.lp-theme-rose .lp-skill { background: rgba(225,29,116,0.1); color: #BE1567; }
+.lp-theme-rose .lp-project { background: #FFFFFF; border: 1px solid rgba(225,29,116,0.14); }
+.lp-theme-rose .lp-project-links a { color: #BE1567; }
+.lp-theme-rose .lp-social a { border: 1px solid rgba(225,29,116,0.18); color: #BE1567; }
+
+.lp-theme-noir { background: #0B0B0C; color: #F5F1E8; }
+.lp-theme-noir .lp-avatar { background: linear-gradient(135deg,#C9A227,#8B6E14); color: #0B0B0C; }
+.lp-theme-noir .lp-skill { background: rgba(201,162,39,0.14); color: #E8C766; }
+.lp-theme-noir .lp-project { background: rgba(255,255,255,0.035); border: 1px solid rgba(201,162,39,0.22); }
+.lp-theme-noir .lp-project-links a { color: #E8C766; }
+.lp-theme-noir .lp-social a { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,162,39,0.22); color: #F5F1E8; }
+
+.lp-theme-violet { background: #F5F3FF; color: #2E1065; }
+.lp-theme-violet .lp-avatar { background: linear-gradient(135deg,#7C3AED,#A78BFA); color: #fff; }
+.lp-theme-violet .lp-skill { background: rgba(124,58,237,0.1); color: #6D28D9; }
+.lp-theme-violet .lp-project { background: #FFFFFF; border: 1px solid rgba(124,58,237,0.14); }
+.lp-theme-violet .lp-project-links a { color: #6D28D9; }
+.lp-theme-violet .lp-social a { border: 1px solid rgba(124,58,237,0.18); color: #6D28D9; }
+
+.lp-theme-slate { background: #F1F5F9; color: #1E293B; }
+.lp-theme-slate .lp-avatar { background: linear-gradient(135deg,#2563EB,#1D4ED8); color: #fff; }
+.lp-theme-slate .lp-skill { background: rgba(37,99,235,0.1); color: #1D4ED8; }
+.lp-theme-slate .lp-project { background: #FFFFFF; border: 1px solid rgba(37,99,235,0.14); }
+.lp-theme-slate .lp-project-links a { color: #1D4ED8; }
+.lp-theme-slate .lp-social a { border: 1px solid rgba(37,99,235,0.18); color: #1D4ED8; }
+
+/* ---------------- Floating action bar ---------------- */
+:root { --actionbar-h: 88px; }
+
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.action-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-6);
+}
+.action-bar-secondary { display: flex; align-items: center; gap: var(--space-2); }
+.action-bar-secondary .btn svg { width: 15px; height: 15px; }
+.action-bar-cta { flex-shrink: 0; padding-left: 24px; padding-right: 24px; letter-spacing: 0.01em; }
+.action-bar-cta svg { width: 16px; height: 16px; transition: transform 220ms var(--ease-out); }
+.action-bar-cta:hover svg { transform: translateX(2px) scale(1.05); }
+
+/* ---------------- Validation banner ---------------- */
+.validation-banner { margin-bottom: var(--space-6); }
+
+/* ---------------- Responsive ---------------- */
+/* NOTE: .panel-inner and .live-preview-wrap always reserve bottom space equal
+   to the action bar's real height (--actionbar-h) plus a comfortable margin,
+   so the sticky bottom toolbar can NEVER cover a form field or preview
+   content at any breakpoint. --actionbar-h is updated per breakpoint below
+   to match the bar's actual stacked height at that size. */
+@media (max-width: 1024px) {
+  :root { --actionbar-h: 76px; }
+  body { height: auto; min-height: 100%; }
+  .builder-layout { grid-template-columns: 1fr; flex: 1 0 auto; min-height: 0; }
+  .builder-form { border-right: none; border-bottom: 1px solid var(--color-border); }
+  .builder-panel { max-height: none; overflow-y: visible; }
+  .panel-inner { padding: var(--space-6); padding-bottom: calc(var(--actionbar-h) + var(--space-12)); }
+  .tabs { top: var(--navbar-height); }
+  .live-preview-wrap { padding: var(--space-6); padding-bottom: calc(var(--actionbar-h) + var(--space-8)); }
+  .entry-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --actionbar-h: 138px; }
+  .builder-meta { gap: var(--space-2); }
+  .theme-pill span:not(.dot) { display: none; }
+  .autosave-indicator span { display: none; }
+  .preview-toolbar { padding: var(--space-3) var(--space-4); }
+  .preview-toolbar-right .theme-select { min-width: 0; flex: 1; }
+  .builder-heading { font-size: var(--fs-lg); margin-bottom: var(--space-3); }
+  .tab-btn { padding: 9px 14px; }
+
+  /* Action bar becomes a two-row stacked toolbar: secondary actions on top,
+     the primary CTA full-width beneath it for a confident, thumb-friendly tap target. */
+  .action-bar { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .action-bar-inner { flex-direction: column; align-items: stretch; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+  .action-bar-secondary { width: 100%; }
+  .action-bar-secondary .btn { flex: 1; }
+  .action-bar-cta { width: 100%; }
+}
+@media (max-width: 480px) {
+  :root { --actionbar-h: 150px; }
+  .lp-header { flex-direction: column; text-align: center; }
+  .lp-contact { justify-content: center; }
+  .entry-card-head { flex-wrap: wrap; gap: var(--space-2); }
+  .action-bar-secondary .btn span { display: inline; }
+  .action-bar-secondary .btn { font-size: var(--fs-xs); padding: 9px 10px; }
+  .panel-inner { padding: var(--space-4); padding-bottom: calc(var(--actionbar-h) + var(--space-8)); }
+  .progress-block { margin-bottom: var(--space-4); }
+}
+
+</style>
+  <!-- Google Analytics 4 — set the Measurement ID in assets/js/analytics-config.js -->
+  <script src="assets/js/analytics-config.js" defer></script>
+  <script src="assets/js/analytics.js" defer></script>
+</head>
+<body>
+
+<a href="#builder-form-panel" class="skip-link">Skip to builder form</a>
+
+<div class="page-loader" aria-hidden="true">
+  <div class="spinner"></div>
+</div>
+<script>
+(function () {
+  // Bookkeeping only — records that this tab has "visited" the site this
+  // session (other pages read this to decide whether to show their own
+  // loader). This page is auth-protected, so — unlike the public pages
+  // that copy this same snippet — it must NEVER use this flag to hide
+  // the loader itself. The loader here is only ever hidden once
+  // PortlioAuth confirms a signed-in user (see initPageLoader()), so the
+  // Builder UI underneath can't flash into view before that's known.
+  var visitedKey = 'portlioSiteVisited';
+  try { sessionStorage.setItem(visitedKey, '1'); } catch (e) {}
+})();
+</script>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar builder-header">
+  <div class="navbar-inner">
+    <a href="templates.html" class="navbar-logo">
+      <picture>
+        <source media="(max-width: 640px)" srcset="assets/images/portify-icon-nav.webp" type="image/webp" />
+        <source media="(max-width: 640px)" srcset="assets/images/portify-icon-nav.png" />
+        <source srcset="assets/images/portlio-logo-nav.webp" type="image/webp" />
+        <img src="assets/images/portlio-logo-nav.png" alt="Portlio" class="logo-img" width="300" height="244" />
+      </picture>
+    </a>
+
+    <div class="builder-meta">
+      <span class="theme-pill" id="theme-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="theme-pill-label">Loading theme…</span>
+      </span>
+      <span class="autosave-indicator" id="autosave-indicator" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <span id="autosave-label">All changes saved</span>
+      </span>
+    </div>
+
+    <div id="portlio-auth-slot" style="margin-right: 12px;"></div>
+
+    <a href="templates.html" class="btn btn-ghost btn-sm back-home" id="builder-back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back
+    </a>
+  </div>
+</header>
+
+<!-- ================= BUILDER LAYOUT ================= -->
+<div class="builder-layout">
+
+  <!-- ---------- LEFT: FORM PANEL ---------- -->
+  <section class="builder-panel builder-form" id="builder-form-panel" aria-label="Builder form">
+    <div class="panel-inner">
+
+      <h1 class="builder-heading">Let's Build Your Portfolio</h1>
+
+      <div class="progress-block">
+        <div class="progress-block-head">
+          <h2 id="progress-heading">Profile completion</h2>
+          <span class="progress-value" id="progress-value">0%</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-labelledby="progress-heading" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="validation-banner" id="validation-banner" hidden></div>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist" aria-label="Builder sections">
+        <button class="tab-btn" role="tab" id="tab-personal" aria-controls="panel-personal" aria-selected="true" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          Personal Info
+        </button>
+        <button class="tab-btn" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          About
+        </button>
+        <button class="tab-btn" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          Experience
+        </button>
+        <button class="tab-btn" role="tab" id="tab-education" aria-controls="panel-education" aria-selected="false" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+          Education
+        </button>
+        <button class="tab-btn" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4l-6.3 4.4L8 13.6l-6-4.4h7.6z"/></svg>
+          Skills
+        </button>
+        <button class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Projects
+        </button>
+        <button class="tab-btn" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false" tabindex="-1" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>
+          Social Links
+        </button>
+      </div>
+
+      <!-- ===== Panel: Personal Info ===== -->
+      <section class="tab-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal" tabindex="0">
+        <h3 class="panel-heading">Personal Info</h3>
+        <p class="panel-sub">This appears at the top of your portfolio.</p>
+
+        <div class="field">
+          <label class="label" for="f-fullName">Full Name <span aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="f-fullName" data-field="personal.fullName" placeholder="Zain Ali" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-title">Professional Title <span aria-hidden="true">*</span></label>
+          <input class="input" type="text" id="f-title" data-field="personal.title" placeholder="Full Stack Developer" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-email">Email</label>
+          <input class="input" type="email" id="f-email" data-field="personal.email" placeholder="zainali@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-phone">Phone</label>
+          <input class="input" type="tel" id="f-phone" data-field="personal.phone" placeholder="+92 300 1234567" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-location">Location</label>
+          <input class="input" type="text" id="f-location" data-field="personal.location" placeholder="Lahore, Pakistan" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-photo">Profile Image URL</label>
+          <input class="input" type="url" id="f-photo" data-field="personal.photoUrl" placeholder="https://…" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-photo-upload">Or Upload a Profile Image</label>
+          <div class="photo-upload-row">
+            <div class="photo-upload-preview" id="photo-upload-preview" aria-hidden="true"></div>
+            <div class="photo-upload-controls">
+              <input class="visually-hidden" type="file" id="f-photo-upload" accept="image/png,image/jpeg,image/webp,image/gif" />
+              <label class="btn btn-outline btn-sm" for="f-photo-upload">Choose Image</label>
+              <button class="btn btn-ghost btn-sm" type="button" id="photo-upload-clear">Remove</button>
+              <p class="field-hint">JPG, PNG, WEBP or GIF, up to 2MB.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Panel: About ===== -->
+      <section class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" hidden>
+        <h3 class="panel-heading">About</h3>
+        <p class="panel-sub">Tell visitors who you are and what you do.</p>
+
+        <div class="field">
+          <label class="label" for="f-aboutMe">About Me <span aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="f-aboutMe" data-field="about.aboutMe" placeholder="A short paragraph introducing yourself…"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="f-shortBio">Short Bio</label>
+          <textarea class="textarea" id="f-shortBio" data-field="about.shortBio" placeholder="One or two sentences for cards and previews…"></textarea>
+        </div>
+        <div class="field">
+          <label class="label" for="f-objective">Career Objective</label>
+          <textarea class="textarea" id="f-objective" data-field="about.objective" placeholder="What you're looking for next…"></textarea>
+        </div>
+      </section>
+
+      <!-- ===== Panel: Experience ===== -->
+      <section class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="0" hidden>
+        <h3 class="panel-heading">Experience</h3>
+        <p class="panel-sub">Add as many roles as you'd like.</p>
+        <div class="entry-list" id="experience-list"></div>
+        <button class="btn btn-outline btn-sm" type="button" data-add="experience">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add Experience
+        </button>
+      </section>
+
+      <!-- ===== Panel: Education ===== -->
+      <section class="tab-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0" hidden>
+        <h3 class="panel-heading">Education</h3>
+        <p class="panel-sub">Add your degrees, courses, or certifications.</p>
+        <div class="entry-list" id="education-list"></div>
+        <button class="btn btn-outline btn-sm" type="button" data-add="education">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add Education
+        </button>
+      </section>
+
+      <!-- ===== Panel: Skills ===== -->
+      <section class="tab-panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+        <h3 class="panel-heading">Skills</h3>
+        <p class="panel-sub">Add at least one skill <span aria-hidden="true">*</span> — press Enter or use the button to add.</p>
+        <div class="skill-input-row">
+          <label class="label sr-only" for="f-skill-input">Add a skill</label>
+          <input class="input" type="text" id="f-skill-input" placeholder="e.g. Figma, React, Copywriting" />
+          <button class="btn btn-primary" type="button" id="add-skill-btn">Add</button>
+        </div>
+        <div class="skill-chips" id="skill-chips" aria-live="polite"></div>
+      </section>
+
+      <!-- ===== Panel: Projects ===== -->
+      <section class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" hidden>
+        <h3 class="panel-heading">Projects</h3>
+        <p class="panel-sub">Add at least one project <span aria-hidden="true">*</span>.</p>
+        <div class="entry-list" id="projects-list"></div>
+        <button class="btn btn-outline btn-sm" type="button" data-add="projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add Project
+        </button>
+      </section>
+
+      <!-- ===== Panel: Social Links ===== -->
+      <section class="tab-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" tabindex="0" hidden>
+        <h3 class="panel-heading">Social Links</h3>
+        <p class="panel-sub">Optional — shown as buttons at the bottom of your portfolio.</p>
+
+        <div class="field">
+          <label class="label" for="f-linkedin">LinkedIn</label>
+          <input class="input" type="url" id="f-linkedin" data-field="social.linkedin" placeholder="https://linkedin.com/in/…" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-github">GitHub</label>
+          <input class="input" type="url" id="f-github" data-field="social.github" placeholder="https://github.com/…" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-portfolio">Portfolio</label>
+          <input class="input" type="url" id="f-portfolio" data-field="social.portfolio" placeholder="https://…" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-twitter">Twitter</label>
+          <input class="input" type="url" id="f-twitter" data-field="social.twitter" placeholder="https://twitter.com/…" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-instagram">Instagram</label>
+          <input class="input" type="url" id="f-instagram" data-field="social.instagram" placeholder="https://instagram.com/…" />
+        </div>
+        <div class="field">
+          <label class="label" for="f-facebook">Facebook</label>
+          <input class="input" type="url" id="f-facebook" data-field="social.facebook" placeholder="https://facebook.com/…" />
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ---------- RIGHT: LIVE PREVIEW PANEL ---------- -->
+  <section class="builder-panel builder-preview" aria-label="Live preview">
+    <div class="preview-toolbar">
+      <div class="preview-toolbar-left">
+        <span class="preview-toolbar-title">Live Preview</span>
+        <span class="live-dot"><span aria-hidden="true"></span>Updating in real time</span>
+      </div>
+      <div class="preview-toolbar-right">
+        <label class="label sr-only" for="theme-select">Change theme</label>
+        <select class="select theme-select" id="theme-select">
+          <option value="dev">The Dev Look</option>
+          <option value="minimalist">The Minimalist</option>
+          <option value="pastel">The Pastel Aesthetic</option>
+          <option value="ocean">Ocean Blue</option>
+          <option value="sunset">Sunset Warm</option>
+          <option value="forest">Forest Green</option>
+          <option value="rose">Rose Gold</option>
+          <option value="noir">Noir Gold</option>
+          <option value="violet">Violet Dream</option>
+          <option value="slate">Slate Professional</option>
+        </select>
+      </div>
+    </div>
+    <div class="live-preview-wrap">
+      <div class="browser-frame">
+        <div class="browser-frame-bar">
+          <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="browser-address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span id="browser-address-label">yourname.portlio.com</span>
+          </div>
+          <div class="browser-frame-spacer" aria-hidden="true"></div>
+        </div>
+        <div class="live-preview lp-theme-minimalist" id="live-preview" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= FLOATING ACTION BAR ================= -->
+<div class="action-bar">
+  <div class="action-bar-inner">
+    <div class="action-bar-secondary">
+      <button class="btn btn-outline btn-sm" type="button" id="clear-data-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
+        <span>Clear Data</span>
+      </button>
+      <button class="btn btn-outline btn-sm" type="button" id="reset-builder-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+        <span>Reset Builder</span>
+      </button>
+    </div>
+    <button class="btn btn-primary action-bar-cta" type="button" id="generate-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>
+      <span>Generate Live Portfolio</span>
+    </button>
+  </div>
+</div>
+
+<!-- ================= CONFIRM MODAL (reused for Clear / Reset) ================= -->
+<div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="confirm-modal-title">Are you sure?</h3>
+      <button class="modal-close" data-modal-close aria-label="Close dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="confirm-modal-body">This action cannot be undone.</div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-modal-close type="button">Cancel</button>
+      <button class="btn btn-primary" data-modal-close data-confirm-run type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/shared-utils.js"></script>
+<script>
+/* ==========================================================================
+   Portlio — Global JS Foundation
+   Phase 1: reusable interaction layer. No business logic.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Utility functions
+     ------------------------------------------------------------------ */
+  const Util = {
+    qs: (sel, ctx) => (ctx || document).querySelector(sel),
+    qsa: (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel)),
+
+    on(el, event, handler, opts) {
+      if (!el) return;
+      el.addEventListener(event, handler, opts);
+    },
+
+    debounce(fn, wait = 150) {
+      let t;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn(...args), wait);
+      };
+    },
+
+    throttle(fn, limit = 150) {
+      let inThrottle = false;
+      return (...args) => {
+        if (inThrottle) return;
+        fn(...args);
+        inThrottle = true;
+        setTimeout(() => (inThrottle = false), limit);
+      };
+    },
+
+    createEl(tag, className, html) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (html != null) el.innerHTML = html;
+      return el;
+    },
+
+    trapFocus(container) {
+      const focusable = Util.qsa(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+        container
+      );
+      if (!focusable.length) return () => {};
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      function handleKey(e) {
+        if (e.key !== 'Tab') return;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      container.addEventListener('keydown', handleKey);
+      first.focus();
+      return () => container.removeEventListener('keydown', handleKey);
+    }
+  };
+
+  /* ------------------------------------------------------------------
+     Ripple effect — applies to any element with .btn or [data-ripple]
+     ------------------------------------------------------------------ */
+  function initRipple() {
+    Util.on(document, 'click', (e) => {
+      const target = e.target.closest('.btn, [data-ripple]');
+      if (!target || target.disabled) return;
+
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = Util.createEl('span', 'ripple');
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+      const prevPosition = getComputedStyle(target).position;
+      if (prevPosition === 'static') target.style.position = 'relative';
+      target.appendChild(ripple);
+
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Navbar: sticky shadow + mobile menu toggle
+     ------------------------------------------------------------------ */
+  function initNavbar() {
+    const navbar = Util.qs('.navbar');
+    const burger = Util.qs('[data-navbar-toggle]');
+    const mobileMenu = Util.qs('[data-navbar-mobile]');
+
+    if (navbar) {
+      const onScroll = Util.throttle(() => {
+        navbar.classList.toggle('is-scrolled', window.scrollY > 8);
+      }, 100);
+      Util.on(window, 'scroll', onScroll);
+      onScroll();
+    }
+
+    if (burger && mobileMenu) {
+      Util.on(burger, 'click', () => {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        burger.classList.toggle('is-open', isOpen);
+        burger.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      Util.qsa('a', mobileMenu).forEach((link) => {
+        Util.on(link, 'click', () => {
+          mobileMenu.classList.remove('is-open');
+          burger.classList.remove('is-open');
+          burger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Toast notification system
+     window.PortlioToast.show({ type, title, message, duration })
+     ------------------------------------------------------------------ */
+  const ToastIcons = {
+    success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',
+    warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+  };
+
+  function initToastSystem() {
+    let container = Util.qs('.toast-container');
+    if (!container) {
+      container = Util.createEl('div', 'toast-container');
+      container.setAttribute('aria-live', 'polite');
+      container.setAttribute('role', 'status');
+      document.body.appendChild(container);
+    }
+
+    function show({ type = 'info', title = '', message = '', duration = 4000 } = {}) {
+      const toast = Util.createEl('div', `toast toast-${type}`);
+      toast.innerHTML = `
+        ${ToastIcons[type] || ToastIcons.info}
+        <div class="toast-content">
+          ${title ? `<div class="toast-title">${title}</div>` : ''}
+          ${message ? `<div class="toast-message">${message}</div>` : ''}
+        </div>
+        <button class="toast-close" aria-label="Dismiss notification" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>`;
+
+      container.appendChild(toast);
+
+      function dismiss() {
+        toast.classList.add('is-leaving');
+        toast.addEventListener('animationend', () => toast.remove(), { once: true });
+      }
+
+      Util.on(Util.qs('.toast-close', toast), 'click', dismiss);
+      if (duration > 0) setTimeout(dismiss, duration);
+
+      return { dismiss };
+    }
+
+    window.PortlioToast = { show };
+  }
+
+  /* ------------------------------------------------------------------
+     Modal system
+     Trigger: [data-modal-open="modal-id"]
+     Close:   [data-modal-close] inside the modal, overlay click, Escape
+     ------------------------------------------------------------------ */
+  function initModalSystem() {
+    let releaseFocusTrap = null;
+    let lastFocused = null;
+
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      lastFocused = document.activeElement;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const modal = Util.qs('.modal', overlay) || overlay;
+      releaseFocusTrap = Util.trapFocus(modal);
+    }
+
+    function closeModal(overlay) {
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (releaseFocusTrap) releaseFocusTrap();
+      if (lastFocused) lastFocused.focus();
+    }
+
+    Util.on(document, 'click', (e) => {
+      const opener = e.target.closest('[data-modal-open]');
+      if (opener) {
+        e.preventDefault();
+        openModal(opener.getAttribute('data-modal-open'));
+        return;
+      }
+      const closer = e.target.closest('[data-modal-close]');
+      if (closer) {
+        closeModal(closer.closest('.modal-overlay'));
+        return;
+      }
+      if (e.target.classList.contains('modal-overlay')) {
+        closeModal(e.target);
+      }
+    });
+
+    Util.on(document, 'keydown', (e) => {
+      if (e.key === 'Escape') {
+        const open = Util.qs('.modal-overlay.is-open');
+        if (open) closeModal(open);
+      }
+    });
+
+    window.PortlioModal = { open: openModal, close: closeModal };
+  }
+
+  /* ------------------------------------------------------------------
+     Scroll reveal — elements with [data-reveal]
+     ------------------------------------------------------------------ */
+  function initScrollReveal() {
+    const targets = Util.qsa('[data-reveal]');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  /* ------------------------------------------------------------------
+     Back to top button
+     ------------------------------------------------------------------ */
+  function initBackToTop() {
+    const btn = Util.qs('[data-back-to-top]');
+    if (!btn) return;
+
+    const onScroll = Util.throttle(() => {
+      btn.classList.toggle('is-visible', window.scrollY > 480);
+    }, 150);
+    Util.on(window, 'scroll', onScroll);
+
+    Util.on(btn, 'click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Page loader — hides once window has loaded
+     ------------------------------------------------------------------ */
+  function initPageLoader() {
+    const loader = Util.qs('.page-loader');
+    if (!loader) return;
+    function reveal() { loader.classList.add('is-hidden'); }
+    function watchAuth() {
+      window.PortlioAuth.onChange((user) => {
+        if (user) reveal();
+        // If there's no user, firebase-auth.js's own requireAuth() (set up
+        // via PORTLIO_AUTH_REQUIRED in <head>) is already redirecting to
+        // login.html — leave the loader up rather than revealing anything.
+      });
+    }
+    if (window.PortlioAuth) {
+      watchAuth();
+    } else {
+      // Auth script hasn't finished setting window.PortlioAuth yet (or
+      // failed to load). Wait for its ready signal; if PortlioAuth still
+      // isn't there after that, fail open so the page doesn't hang on a
+      // loader forever.
+      window.addEventListener('portlio-auth-ready', () => {
+        if (window.PortlioAuth) watchAuth(); else reveal();
+      }, { once: true });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Builder nav: send the user back to wherever they entered the
+     builder from (Dashboard's "Create/Edit Portfolio" vs. Templates'
+     "Use this template"). Falls back to Templates, which preserves
+     the previous behavior for anyone landing here without a source.
+     ------------------------------------------------------------------ */
+  function initBuilderNav() {
+    const backLink = Util.qs('#builder-back-link');
+    if (!backLink) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get('from');
+
+    if (source === 'dashboard') {
+      sessionStorage.setItem('portlio:builderEntry', 'dashboard');
+    } else if (source === 'templates') {
+      sessionStorage.setItem('portlio:builderEntry', 'templates');
+    }
+
+    const entry = sessionStorage.getItem('portlio:builderEntry');
+    if (entry === 'dashboard') {
+      backLink.setAttribute('href', 'dashboard.html');
+    } else {
+      backLink.setAttribute('href', 'templates.html');
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Init
+     ------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.classList.remove('no-js');
+    initRipple();
+    initNavbar();
+    initBuilderNav();
+    initToastSystem();
+    initModalSystem();
+    initScrollReveal();
+    initBackToTop();
+    initPageLoader();
+    if (window.PortlioUserMenu) window.PortlioUserMenu.mount('#portlio-auth-slot', { onLogoutRedirect: 'index.html' });
+  });
+
+  window.PortlioUtil = Util;
+})();
+
+
+/* ==========================================================================
+   Portlio — Builder Console (Phase 4) — page-specific JS
+   Reuses the global init from script.js (ripple, navbar, toasts, modal,
+   scroll reveal, back-to-top, page loader, no-js removal) untouched.
+   This file owns the builder's data model, form rendering, live preview,
+   validation, and autosave — nothing here duplicates the global script.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'portifyBuilderData';
+  var THEME_KEY = 'selectedTheme';
+  // NOTE: published portfolios no longer live in localStorage — they're
+  // uploaded to Firestore (see firebase-db.js) so the generated link works
+  // on any device/browser. STORAGE_KEY/THEME_KEY above remain purely for
+  // the builder's own autosave + theme selection, which are unaffected.
+  var THEME_LABELS = { dev: 'The Dev Look', minimalist: 'The Minimalist', pastel: 'The Pastel Aesthetic', ocean: 'Ocean Blue', sunset: 'Sunset Warm', forest: 'Forest Green', rose: 'Rose Gold', noir: 'Noir Gold', violet: 'Violet Dream', slate: 'Slate Professional' };
+
+  /* ------------------------------------------------------------------
+     Data model
+     ------------------------------------------------------------------ */
+  var defaultState = {
+    personal: { fullName: '', title: '', email: '', phone: '', location: '', photoUrl: '' },
+    about: { aboutMe: '', shortBio: '', objective: '' },
+    experience: [],
+    education: [],
+    skills: [],
+    projects: [],
+    social: { linkedin: '', github: '', portfolio: '', twitter: '', instagram: '', facebook: '' }
+  };
+
+  // Config for the three repeatable sections — one render/add/remove
+  // implementation serves all of them, instead of three near-duplicates.
+  var ENTRY_CONFIGS = {
+    experience: {
+      label: 'Experience',
+      template: { company: '', role: '', duration: '', description: '' },
+      fields: [
+        { key: 'role', label: 'Role', type: 'text', placeholder: 'e.g. Software Engineer' },
+        { key: 'company', label: 'Company', type: 'text', placeholder: 'e.g. Systems Limited' },
+        { key: 'duration', label: 'Duration', type: 'text', span2: true, placeholder: 'e.g. 2022 — Present' },
+        { key: 'description', label: 'Description', type: 'textarea', span2: true, placeholder: 'Briefly describe your role and key achievements…' }
+      ]
+    },
+    education: {
+      label: 'Education',
+      template: { institute: '', degree: '', year: '', description: '' },
+      fields: [
+        { key: 'degree', label: 'Degree', type: 'text', placeholder: 'e.g. BS Computer Science' },
+        { key: 'institute', label: 'Institute', type: 'text', placeholder: 'e.g. COMSATS University Islamabad' },
+        { key: 'year', label: 'Year', type: 'text', span2: true, placeholder: 'e.g. 2020 — 2024' },
+        { key: 'description', label: 'Description', type: 'textarea', span2: true, placeholder: 'Relevant coursework, honors, or activities…' }
+      ]
+    },
+    projects: {
+      label: 'Project',
+      template: { name: '', description: '', tech: '', github: '', demo: '', image: '' },
+      fields: [
+        { key: 'image', label: 'Project Image', type: 'image', span2: true },
+        { key: 'name', label: 'Project Name', type: 'text', span2: true, placeholder: 'e.g. Portfolio Website' },
+        { key: 'description', label: 'Description', type: 'textarea', span2: true, placeholder: 'What does this project do, and what did you build?' },
+        { key: 'tech', label: 'Technologies', type: 'text', span2: true, placeholder: 'Comma-separated' },
+        { key: 'github', label: 'GitHub Link', type: 'url', placeholder: 'https://github.com/…' },
+        { key: 'demo', label: 'Live Demo Link', type: 'url', placeholder: 'https://…' }
+      ]
+    }
+  };
+
+  var state = null;
+  var scheduleSave = null; // set once PortlioUtil is available
+
+  /* ------------------------------------------------------------------
+     Safe localStorage access — some browsers (private-mode Safari,
+     locked-down enterprise policies) throw on ANY access, not just when
+     full. Every read/write in this file goes through these wrappers.
+     ------------------------------------------------------------------ */
+  function safeGetItem(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSetItem(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function safeRemoveItem(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* nothing to do */ }
+  }
+
+  /* ------------------------------------------------------------------
+     Small generic helpers
+     ------------------------------------------------------------------ */
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
+  }
+
+  function setPath(obj, path, value) {
+    var keys = path.split('.');
+    var cur = obj;
+    for (var i = 0; i < keys.length - 1; i++) {
+      var k = keys[i];
+      if (cur[k] == null) cur[k] = /^\d+$/.test(keys[i + 1]) ? [] : {};
+      cur = cur[k];
+    }
+    cur[keys[keys.length - 1]] = value;
+  }
+
+  // escapeHtml/safeUrl/isImageSrc now live in assets/js/shared-utils.js
+  // (loaded just above, before this block) so this logic isn't duplicated
+  // per page — see that file for behavior/comments. Local names are kept
+  // identical so every call site below is unchanged.
+  var escapeHtml = window.PortlioSharedUtils.escapeHtml;
+  var safeUrl = window.PortlioSharedUtils.safeUrl;
+  var isImageSrc = window.PortlioSharedUtils.isImageSrc;
+
+  /* ------------------------------------------------------------------
+     Image optimization (Phase 3, Step 1)
+     -------------------------------------------------------------------
+     Every image the builder stores ends up base64-encoded directly in
+     the portfolio's saved state (localStorage + Firestore) and is later
+     re-embedded straight into output.html, so its byte size is exactly
+     what the visitor's browser has to download. Uploaded photos come
+     straight off a phone camera or screenshot tool and are routinely
+     several megabytes at 3000px+ across — far larger than they will
+     ever be displayed. Before those bytes are turned into a data URL,
+     this downsizes the image to a sane on-screen size and re-encodes it
+     as WebP (falling back to JPEG on browsers without WebP canvas
+     export), which cuts typical uploads from multiple MB down to the
+     tens-of-KB range with no visible quality loss at the sizes these
+     images are actually shown at. Nothing about the upload UI, the
+     preview, or the saved-field shape changes — callers still just get
+     back a data URL string. */
+  var _portlioWebPSupport = null;
+  function supportsWebPExport() {
+    if (_portlioWebPSupport !== null) return _portlioWebPSupport;
+    try {
+      var c = document.createElement('canvas');
+      c.width = c.height = 1;
+      _portlioWebPSupport = c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+    } catch (e) {
+      _portlioWebPSupport = false;
+    }
+    return _portlioWebPSupport;
+  }
+
+  // Resizes `file` so its longest edge is at most `maxDim` px (never
+  // upscales) and re-encodes it as WebP/JPEG at `quality`. Resolves with
+  // a data URL string. On any failure (unsupported browser, corrupt
+  // file, etc.) it rejects, and every caller below falls back to the
+  // original, uncompressed FileReader path so uploading never breaks.
+  function compressImageFile(file, maxDim, quality) {
+    return new Promise(function (resolve, reject) {
+      if (!window.HTMLCanvasElement || !window.URL || !URL.createObjectURL) {
+        reject(new Error('Canvas not supported'));
+        return;
+      }
+      var objectUrl = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(objectUrl);
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (!w || !h) { reject(new Error('Could not read image dimensions')); return; }
+        var scale = Math.min(1, maxDim / Math.max(w, h));
+        var outW = Math.max(1, Math.round(w * scale));
+        var outH = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('2D context unavailable')); return; }
+        ctx.drawImage(img, 0, 0, outW, outH);
+        var mime = supportsWebPExport() ? 'image/webp' : 'image/jpeg';
+        var dataUrl;
+        try {
+          dataUrl = canvas.toDataURL(mime, quality);
+        } catch (e) {
+          reject(e);
+          return;
+        }
+        if (!dataUrl || dataUrl.length < 32) { reject(new Error('Encode failed')); return; }
+        resolve(dataUrl);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Could not load image'));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  // Falls back to a plain, uncompressed data URL (the old behavior) so
+  // a compression failure never blocks the upload.
+  function readFileAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function (evt) { resolve(evt.target.result); };
+      reader.onerror = function () { reject(new Error('Could not read file')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // maxDim/quality tuned per use: the profile avatar never renders
+  // larger than ~260px (see output.html .hero-avatar-wrap), so 640px
+  // covers even a 2x-retina display with room to spare. Project banners
+  // run the width of a grid card at a 16:9 crop, so they get a larger
+  // budget.
+  function optimizeUploadedImage(file, kind) {
+    var maxDim = kind === 'project' ? 1280 : 640;
+    var quality = kind === 'project' ? 0.8 : 0.85;
+    return compressImageFile(file, maxDim, quality).catch(function () {
+      return readFileAsDataUrl(file);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     State persistence
+     ------------------------------------------------------------------ */
+  // Mirrors output.html's normalizeProjectEntry() exactly: recovers
+  // github/demo/image from older field names when the current one is
+  // empty, so re-opening a project saved under the old schema in the
+  // builder shows (and, on the next autosave, permanently migrates) the
+  // data instead of leaving those fields blank.
+  function normalizeProjectEntry(e) {
+    e = e || {};
+    var merged = Object.assign({}, ENTRY_CONFIGS.projects.template, e);
+    if (!merged.demo) merged.demo = e.liveUrl || e.demoUrl || e.projectUrl || e.liveDemo || e.viewProjectUrl || e.link || e.url || '';
+    if (!merged.github) merged.github = e.githubUrl || e.repoUrl || e.repo || e.codeUrl || e.sourceUrl || '';
+    if (!merged.image) merged.image = e.imageUrl || e.photoUrl || e.screenshot || e.thumbnail || e.imageURL || '';
+    return merged;
+  }
+
+  function mergeWithDefaults(parsed) {
+    parsed = parsed && typeof parsed === 'object' ? parsed : {};
+    return {
+      personal: Object.assign({}, defaultState.personal, parsed.personal || {}),
+      about: Object.assign({}, defaultState.about, parsed.about || {}),
+      experience: Array.isArray(parsed.experience)
+        ? parsed.experience.map(function (e) { return Object.assign({}, ENTRY_CONFIGS.experience.template, e); })
+        : [],
+      education: Array.isArray(parsed.education)
+        ? parsed.education.map(function (e) { return Object.assign({}, ENTRY_CONFIGS.education.template, e); })
+        : [],
+      skills: Array.isArray(parsed.skills) ? parsed.skills.filter(function (s) { return typeof s === 'string' && s.trim(); }) : [],
+      projects: Array.isArray(parsed.projects)
+        ? parsed.projects.map(function (e) { return normalizeProjectEntry(e); })
+        : [],
+      social: Object.assign({}, defaultState.social, parsed.social || {})
+    };
+  }
+
+  /* ------------------------------------------------------------------
+     "Create New Portfolio" (dashboard) links here with &new=1 so a new
+     portfolio always starts blank instead of silently resuming whatever
+     draft was last being edited. Without this, every new portfolio would
+     inherit the previous one's content, which is what made "Create New"
+     feel like it was overwriting the last portfolio even though each
+     publish already writes its own separate Firestore document. Publish
+     (below) always creates a new doc via PortlioDB.publish's .add(), so
+     no existing portfolio is ever touched by this.
+     The flag is consumed once, then stripped from the URL so a later
+     page refresh doesn't wipe an in-progress draft.
+     ------------------------------------------------------------------ */
+  function consumeNewPortfolioFlag() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('new') !== '1') return;
+
+    safeRemoveItem(STORAGE_KEY);
+
+    params.delete('new');
+    var cleanQuery = params.toString();
+    var cleanUrl = window.location.pathname + (cleanQuery ? '?' + cleanQuery : '') + window.location.hash;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', cleanUrl);
+    }
+  }
+
+  function loadState() {
+    try {
+      var raw = safeGetItem(STORAGE_KEY);
+      state = raw ? mergeWithDefaults(JSON.parse(raw)) : clone(defaultState);
+    } catch (e) {
+      state = clone(defaultState);
+    }
+  }
+
+  function actualSave() {
+    var ok = safeSetItem(STORAGE_KEY, JSON.stringify(state));
+    if (ok) {
+      showAutosaved();
+    } else if (window.PortlioToast) {
+      window.PortlioToast.show({
+        type: 'error',
+        title: 'Auto-save failed',
+        message: 'Your browser storage may be full or unavailable.'
+      });
+    }
+  }
+
+  function showAutosaved() {
+    var indicator = document.getElementById('autosave-indicator');
+    var label = document.getElementById('autosave-label');
+    if (!indicator || !label) return;
+    label.textContent = 'All changes saved';
+    indicator.classList.remove('is-pulse');
+    void indicator.offsetWidth; // restart the CSS animation
+    indicator.classList.add('is-pulse');
+  }
+
+  // Runs after every mutation: refresh preview + progress, then persist.
+  // renderPreview() rebuilds the entire live-preview panel's innerHTML from
+  // scratch, which is unnecessary work to repeat on every keystroke. Debounce
+  // it to a short delay (still feels instant) so fast typing coalesces into
+  // one rebuild instead of one per character. updateProgress() only touches
+  // a few small nodes, so it stays synchronous for immediate feedback.
+  var scheduleRenderPreview = window.PortlioUtil ? window.PortlioUtil.debounce(renderPreview, 120) : renderPreview;
+
+  function onStateChange() {
+    scheduleRenderPreview();
+    updateProgress();
+    if (scheduleSave) scheduleSave();
+  }
+
+  /* ------------------------------------------------------------------
+     Theme (read/write the same localStorage key templates.html uses)
+     ------------------------------------------------------------------ */
+  function getSelectedTheme() {
+    var t = safeGetItem(THEME_KEY);
+    return THEME_LABELS[t] ? t : 'dev';
+  }
+
+  function setSelectedTheme(theme, silent) {
+    var ok = safeSetItem(THEME_KEY, theme);
+    syncThemeUI();
+    renderPreview();
+    if (!window.PortlioToast) return;
+    if (ok && !silent) {
+      window.PortlioToast.show({ type: 'info', title: 'Theme Changed', message: THEME_LABELS[theme] + ' is now active.' });
+    } else if (!ok) {
+      window.PortlioToast.show({ type: 'error', title: 'Could not save theme', message: 'Your browser storage may be full or unavailable.' });
+    }
+  }
+
+  function syncThemeUI() {
+    var theme = getSelectedTheme();
+    var label = document.getElementById('theme-pill-label');
+    var select = document.getElementById('theme-select');
+    if (label) label.textContent = THEME_LABELS[theme];
+    if (select) select.value = theme;
+  }
+
+  /* ------------------------------------------------------------------
+     Static field sync (Personal Info / About / Social Links)
+     Any element with [data-field] gets its value pulled from state.
+     ------------------------------------------------------------------ */
+  function renderStaticFields() {
+    document.querySelectorAll('[data-field]').forEach(function (el) {
+      var value = getPath(state, el.getAttribute('data-field'));
+      if (value != null) el.value = value;
+    });
+    renderPhotoPreview();
+  }
+
+  /* ------------------------------------------------------------------
+     Profile image upload — reads the chosen file as a base64 data URL
+     and stores it in the same personal.photoUrl field the URL input
+     uses, so builder, preview and output.html all stay in sync through
+     a single source of truth.
+     ------------------------------------------------------------------ */
+  function renderPhotoPreview() {
+    var preview = document.getElementById('photo-upload-preview');
+    if (!preview) return;
+    var url = state.personal.photoUrl;
+    if (url) {
+      preview.style.backgroundImage = 'url("' + url.replace(/"/g, '') + '")';
+    } else {
+      preview.style.backgroundImage = 'none';
+    }
+  }
+
+  function bindPhotoUpload() {
+    var fileInput = document.getElementById('f-photo-upload');
+    var clearBtn = document.getElementById('photo-upload-clear');
+    var urlInput = document.getElementById('f-photo');
+
+    if (fileInput) fileInput.addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!/^image\//.test(file.type)) {
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'error', title: 'Unsupported file', message: 'Please choose an image file.' });
+        fileInput.value = '';
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'error', title: 'Image too large', message: 'Please choose an image under 2MB.' });
+        fileInput.value = '';
+        return;
+      }
+
+      optimizeUploadedImage(file, 'profile').then(function (dataUrl) {
+        setPath(state, 'personal.photoUrl', dataUrl);
+        if (urlInput) urlInput.value = dataUrl;
+        renderPhotoPreview();
+        onStateChange();
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'success', title: 'Photo added', message: 'Your profile image has been updated.', duration: 2000 });
+      }).catch(function () {
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'error', title: 'Could not read file', message: 'Please try a different image.' });
+      });
+    });
+
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      setPath(state, 'personal.photoUrl', '');
+      if (urlInput) urlInput.value = '';
+      if (fileInput) fileInput.value = '';
+      renderPhotoPreview();
+      onStateChange();
+    });
+
+    // Typing a URL directly should also refresh the round preview thumbnail.
+    if (urlInput) urlInput.addEventListener('input', renderPhotoPreview);
+  }
+
+  /* ------------------------------------------------------------------
+     Repeatable entries: Experience / Education / Projects
+     One implementation, driven by ENTRY_CONFIGS, used for all three.
+     ------------------------------------------------------------------ */
+  function fieldMarkup(sectionKey, idx, field, value) {
+    var id = sectionKey + '-' + idx + '-' + field.key;
+    var path = sectionKey + '.' + idx + '.' + field.key;
+    var val = escapeHtml(value);
+    var spanClass = field.span2 ? ' field-span-2' : '';
+    var placeholder = escapeHtml(field.placeholder || '');
+
+    if (field.type === 'textarea') {
+      return '<div class="field' + spanClass + '"><label class="label" for="' + id + '">' + field.label + '</label>' +
+        '<textarea class="textarea" id="' + id + '" data-field="' + path + '" placeholder="' + placeholder + '">' + val + '</textarea></div>';
+    }
+    if (field.type === 'image') {
+      var fileInput = '<input type="file" id="' + id + '-file" class="sr-only" accept="image/jpeg,image/png,image/webp" data-image-input="' + path + '" />';
+      var body;
+      if (value) {
+        body =
+          '<div class="image-upload-preview" id="' + id + '-preview"><img src="' + val + '" alt="Project image preview" loading="lazy" decoding="async" /></div>' +
+          '<div class="image-upload-controls">' +
+          '<label class="btn btn-outline btn-sm image-upload-btn" for="' + id + '-file">Change Image</label>' +
+          fileInput +
+          '<button type="button" class="image-upload-remove" data-image-remove="' + path + '">Remove Image</button>' +
+          '</div>';
+      } else {
+        body =
+          '<label class="image-upload-dropzone" for="' + id + '-file">' +
+          '<span class="image-upload-dropzone-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span>' +
+          '<span class="image-upload-dropzone-copy">' +
+          '<span class="image-upload-dropzone-title">\uD83D\uDCF7 Project Image</span>' +
+          '<span class="image-upload-dropzone-hint">Upload JPG, PNG or WEBP</span>' +
+          '</span></label>' +
+          fileInput;
+      }
+      return '<div class="field' + spanClass + ' field-image">' +
+        '<label class="label">Project Image <span class="optional">(optional)</span></label>' +
+        '<div class="image-upload">' + body + '</div></div>';
+    }
+    var inputType = field.type === 'url' ? 'url' : 'text';
+    return '<div class="field' + spanClass + '"><label class="label" for="' + id + '">' + field.label + '</label>' +
+      '<input class="input" type="' + inputType + '" id="' + id + '" data-field="' + path + '" placeholder="' + placeholder + '" value="' + val + '" /></div>';
+  }
+
+  function renderEntryList(sectionKey) {
+    var config = ENTRY_CONFIGS[sectionKey];
+    var container = document.getElementById(sectionKey + '-list');
+    if (!container) return;
+    var items = state[sectionKey];
+
+    if (!items.length) {
+      container.innerHTML = '<div class="empty-state">No ' + config.label.toLowerCase() + ' added yet.</div>';
+      return;
+    }
+
+    container.innerHTML = items.map(function (item, idx) {
+      var fieldsHtml = config.fields.map(function (f) { return fieldMarkup(sectionKey, idx, f, item[f.key]); }).join('');
+      return '<div class="entry-card">' +
+        '<div class="entry-card-head"><span>' + config.label + ' ' + (idx + 1) + '</span>' +
+        '<button type="button" class="entry-remove" data-remove="' + sectionKey + '" data-remove-index="' + idx + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Remove</button></div>' +
+        '<div class="entry-grid">' + fieldsHtml + '</div></div>';
+    }).join('');
+  }
+
+  function renderAllEntryLists() {
+    Object.keys(ENTRY_CONFIGS).forEach(renderEntryList);
+  }
+
+  /* ------------------------------------------------------------------
+     Skills
+     ------------------------------------------------------------------ */
+  function renderSkills() {
+    var container = document.getElementById('skill-chips');
+    if (!container) return;
+    if (!state.skills.length) {
+      container.innerHTML = '<p class="help-text">No skills yet — add your first one above.</p>';
+      return;
+    }
+    container.innerHTML = state.skills.map(function (skill, idx) {
+      return '<span class="skill-chip">' + escapeHtml(skill) +
+        '<button type="button" data-remove-skill="' + idx + '" aria-label="Remove ' + escapeHtml(skill) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></span>';
+    }).join('');
+  }
+
+  function addSkill() {
+    var input = document.getElementById('f-skill-input');
+    if (!input) return;
+    var val = input.value.trim();
+    if (!val || state.skills.indexOf(val) !== -1) { input.value = ''; return; }
+    state.skills.push(val);
+    input.value = '';
+    renderSkills();
+    onStateChange();
+    input.focus();
+  }
+
+  function renderAllForms() {
+    renderAllEntryLists();
+    renderSkills();
+    renderStaticFields();
+  }
+
+  /* ------------------------------------------------------------------
+     Progress
+     ------------------------------------------------------------------ */
+  function updateProgress() {
+    var checks = [
+      !!state.personal.fullName,
+      !!state.personal.title,
+      !!state.personal.email,
+      !!state.personal.location,
+      !!state.about.aboutMe,
+      state.experience.length > 0,
+      state.education.length > 0,
+      state.skills.length > 0,
+      state.projects.length > 0,
+      Object.keys(state.social).some(function (k) { return !!state.social[k]; })
+    ];
+    var done = checks.filter(Boolean).length;
+    var pct = Math.round((done / checks.length) * 100);
+
+    var fill = document.getElementById('progress-fill');
+    var valueEl = document.getElementById('progress-value');
+    var bar = document.getElementById('progress-bar');
+    if (fill) fill.style.width = pct + '%';
+    if (valueEl) {
+      var prevPct = valueEl.textContent;
+      valueEl.textContent = pct + '%';
+      if (prevPct !== pct + '%') {
+        valueEl.classList.remove('is-bump');
+        void valueEl.offsetWidth;
+        valueEl.classList.add('is-bump');
+      }
+    }
+    if (bar) {
+      bar.setAttribute('aria-valuenow', String(pct));
+      bar.classList.toggle('is-complete', pct === 100);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Live preview rendering
+     ------------------------------------------------------------------ */
+  function buildPreviewMarkup() {
+    var p = state.personal, a = state.about;
+    var hasContent = p.fullName || p.title || a.aboutMe || state.experience.length ||
+      state.education.length || state.skills.length || state.projects.length;
+
+    if (!hasContent) {
+      return '<div class="lp-empty">Start filling in the form — your portfolio preview appears here instantly.</div>';
+    }
+
+    var initials = (p.fullName || '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+      .map(function (w) { return w[0]; }).join('').toUpperCase();
+
+    var html = '';
+
+    var avatarInner = isImageSrc(p.photoUrl)
+      ? '<img src="' + escapeHtml(p.photoUrl) + '" alt="" decoding="async" />'
+      : (initials || '?');
+    html += '<div class="lp-header"><div class="lp-avatar">' + avatarInner + '</div><div>';
+    html += '<div class="lp-name">' + escapeHtml(p.fullName || 'Your Name') + '</div>';
+    html += '<div class="lp-title">' + escapeHtml(p.title || 'Your professional title') + '</div>';
+    var contact = [p.email, p.phone, p.location].filter(Boolean);
+    if (contact.length) {
+      html += '<div class="lp-contact">' + contact.map(function (c) { return '<span>' + escapeHtml(c) + '</span>'; }).join('') + '</div>';
+    }
+    html += '</div></div>';
+
+    if (a.aboutMe) {
+      html += '<div class="lp-section"><h3>About</h3><p>' + escapeHtml(a.aboutMe) + '</p></div>';
+    }
+
+    if (state.experience.length) {
+      html += '<div class="lp-section"><h3>Experience</h3>' + state.experience.map(function (x) {
+        var head = escapeHtml(x.role || 'Role') + ' · ' + escapeHtml(x.company || 'Company');
+        var desc = x.description ? '<div class="lp-entry-desc">' + escapeHtml(x.description) + '</div>' : '';
+        return '<div class="lp-entry"><div class="lp-entry-head"><span>' + head + '</span><span class="lp-entry-sub">' +
+          escapeHtml(x.duration || '') + '</span></div>' + desc + '</div>';
+      }).join('') + '</div>';
+    }
+
+    if (state.education.length) {
+      html += '<div class="lp-section"><h3>Education</h3>' + state.education.map(function (x) {
+        var head = escapeHtml(x.degree || 'Degree') + ' · ' + escapeHtml(x.institute || 'Institute');
+        var desc = x.description ? '<div class="lp-entry-desc">' + escapeHtml(x.description) + '</div>' : '';
+        return '<div class="lp-entry"><div class="lp-entry-head"><span>' + head + '</span><span class="lp-entry-sub">' +
+          escapeHtml(x.year || '') + '</span></div>' + desc + '</div>';
+      }).join('') + '</div>';
+    }
+
+    if (state.skills.length) {
+      html += '<div class="lp-section"><h3>Skills</h3><div class="lp-skills">' +
+        state.skills.map(function (s) { return '<span class="lp-skill">' + escapeHtml(s) + '</span>'; }).join('') + '</div></div>';
+    }
+
+    if (state.projects.length) {
+      html += '<div class="lp-section"><h3>Projects</h3><div class="lp-projects">' + state.projects.map(function (x) {
+        var tech = x.tech ? '<div class="lp-project-tech">' + escapeHtml(x.tech) + '</div>' : '';
+        var desc = x.description ? '<div class="lp-entry-desc">' + escapeHtml(x.description) + '</div>' : '';
+        var links = '';
+        if (x.github) links += '<a href="' + safeUrl(x.github) + '" target="_blank" rel="noopener noreferrer">GitHub</a>';
+        if (x.demo) links += '<a href="' + safeUrl(x.demo) + '" target="_blank" rel="noopener noreferrer">View Project</a>';
+        return '<div class="lp-project"><div class="lp-project-name">' + escapeHtml(x.name || 'Project') + '</div>' +
+          tech + desc + (links ? '<div class="lp-project-links">' + links + '</div>' : '') + '</div>';
+      }).join('') + '</div></div>';
+    }
+
+    var socialKeys = Object.keys(state.social).filter(function (k) { return state.social[k]; });
+    if (socialKeys.length) {
+      html += '<div class="lp-section"><h3>Connect</h3><div class="lp-social">' + socialKeys.map(function (k) {
+        var label = k.charAt(0).toUpperCase() + k.slice(1);
+        return '<a href="' + safeUrl(state.social[k]) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>';
+      }).join('') + '</div></div>';
+    }
+
+    return html;
+  }
+
+  function renderPreview() {
+    var el = document.getElementById('live-preview');
+    if (!el) return;
+    el.className = 'live-preview lp-theme-' + getSelectedTheme();
+    el.innerHTML = buildPreviewMarkup();
+
+    var addressLabel = document.getElementById('browser-address-label');
+    if (addressLabel) {
+      var name = (state.personal && state.personal.fullName || '').trim();
+      var slug = name ? name.toLowerCase().replace(/[^a-z0-9]+/g, '') : 'yourname';
+      addressLabel.textContent = slug + '.portlio.com';
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Tabs (accessible tab pattern: roving tabindex + arrow key nav)
+     ------------------------------------------------------------------ */
+  function initTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+    if (!tabs.length) return;
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+    function activate(tab, moveFocus) {
+      tabs.forEach(function (t, i) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !selected;
+      });
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { activate(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var idx = tabs.indexOf(tab);
+        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Validation (blocks "Generate Live Portfolio" until required fields
+     are complete: Name, Title, About, 1+ Skill, 1+ Project)
+     ------------------------------------------------------------------ */
+  function validateForGeneration() {
+    var errors = [];
+    if (!state.personal.fullName.trim()) errors.push({ tab: 'tab-personal', field: 'f-fullName', message: 'Full name is required.' });
+    if (!state.personal.title.trim()) errors.push({ tab: 'tab-personal', field: 'f-title', message: 'Professional title is required.' });
+    if (!state.about.aboutMe.trim()) errors.push({ tab: 'tab-about', field: 'f-aboutMe', message: 'About Me is required.' });
+    if (state.skills.length === 0) errors.push({ tab: 'tab-skills', field: 'f-skill-input', message: 'Add at least one skill.' });
+    if (state.projects.length === 0) errors.push({ tab: 'tab-projects', field: null, message: 'Add at least one project.' });
+    return { valid: errors.length === 0, errors: errors };
+  }
+
+  function showValidationErrors(result) {
+    var banner = document.getElementById('validation-banner');
+    if (banner) {
+      banner.hidden = false;
+      banner.innerHTML = '<div class="alert alert-error">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>' +
+        '<div><span class="alert-title">Almost there</span>' + result.errors.map(function (er) { return escapeHtml(er.message); }).join(' ') + '</div></div>';
+    }
+
+    var first = result.errors[0];
+    var tabBtn = document.getElementById(first.tab);
+    if (tabBtn) tabBtn.click();
+
+    if (first.field) {
+      var fieldEl = document.getElementById(first.field);
+      if (fieldEl) {
+        var wrapper = fieldEl.closest('.field');
+        if (wrapper) wrapper.classList.add('is-error');
+        setTimeout(function () { fieldEl.focus(); }, 60);
+      }
+    } else if (tabBtn) {
+      var panel = document.getElementById(tabBtn.getAttribute('aria-controls'));
+      if (panel) setTimeout(function () { panel.focus(); }, 60);
+    }
+  }
+
+  function clearValidationErrors() {
+    var banner = document.getElementById('validation-banner');
+    if (banner) { banner.hidden = true; banner.innerHTML = ''; }
+    document.querySelectorAll('.field.is-error').forEach(function (f) { f.classList.remove('is-error'); });
+  }
+
+  /* ------------------------------------------------------------------
+     Confirm modal (reused for both Clear Data and Reset Builder)
+     ------------------------------------------------------------------ */
+  var pendingConfirmAction = null;
+
+  function openConfirm(title, message, onConfirm) {
+    var titleEl = document.getElementById('confirm-modal-title');
+    var bodyEl = document.getElementById('confirm-modal-body');
+    if (titleEl) titleEl.textContent = title;
+    if (bodyEl) bodyEl.textContent = message;
+    pendingConfirmAction = onConfirm;
+    if (window.PortlioModal) window.PortlioModal.open('confirm-modal');
+  }
+
+  /* ------------------------------------------------------------------
+     Publish — uploads the current state to Firestore (see firebase-db.js)
+     and redirects to output.html?id=<doc id>. This is a permanent,
+     shareable link that works on any device, browser, or user, because
+     the portfolio data lives in Firestore rather than this browser's
+     localStorage.
+     ------------------------------------------------------------------ */
+  function setGenerateBtnBusy(busy) {
+    var generateBtn = document.getElementById('generate-btn');
+    if (!generateBtn) return;
+    var label = generateBtn.querySelector('span');
+    generateBtn.disabled = busy;
+    if (label) label.textContent = busy ? 'Publishing…' : 'Generate Live Portfolio';
+  }
+
+  function publishPortfolio() {
+    if (!window.PortlioDB) {
+      console.error('[Portlio] window.PortlioDB is undefined — firebase-db.js did not run. ' +
+        'Check the Network tab for a failed request to firebase-config.js, ' +
+        'firebase-app-compat.js, firebase-firestore-compat.js, or firebase-db.js.');
+      if (window.PortlioToast) {
+        window.PortlioToast.show({
+          type: 'error',
+          title: 'Publishing unavailable',
+          message: 'The publishing service failed to load. Check your connection, open the browser console for details, and refresh the page.'
+        });
+      }
+      return;
+    }
+
+    if (!window.PortlioDB.ready) {
+      console.error('[Portlio] Firebase did not initialize:', window.PortlioDB.initError);
+      if (window.PortlioToast) {
+        window.PortlioToast.show({
+          type: 'error',
+          title: 'Firebase not configured',
+          message: window.PortlioDB.initError || 'Firebase is not set up yet. See firebase-config.js.',
+          duration: 8000
+        });
+      }
+      return;
+    }
+
+    var currentUser = window.PortlioAuth && window.PortlioAuth.currentUser ? window.PortlioAuth.currentUser() : null;
+    if (!currentUser) {
+      console.error('[Portlio] No signed-in user was found — cannot publish without an owner.');
+      if (window.PortlioToast) {
+        window.PortlioToast.show({
+          type: 'error',
+          title: 'You must be signed in',
+          message: 'Please log in again, then try publishing your portfolio.'
+        });
+      }
+      return;
+    }
+
+    setGenerateBtnBusy(true);
+
+    window.PortlioDB.publish({ state: state, theme: getSelectedTheme(), ownerId: currentUser.uid, ownerEmail: currentUser.email || '' }).then(function (result) {
+      setGenerateBtnBusy(false);
+
+      if (!result.ok) {
+        console.error('[Portlio] Publish failed:', result.error);
+        if (window.PortlioToast) {
+          window.PortlioToast.show({
+            type: 'error',
+            title: 'Could not publish portfolio',
+            message: result.error || 'Something went wrong. Please try again.'
+          });
+        }
+        return;
+      }
+
+      var siteIssue = window.PortlioSiteUrl ? window.PortlioSiteUrl.issue() : null;
+      if (siteIssue) {
+        console.warn('[Portlio] Published, but no public site URL is configured yet:', siteIssue);
+      }
+
+      if (window.PortlioToast) {
+        window.PortlioToast.show({ type: 'success', title: '\u2705 Portfolio Generated Successfully!', duration: 1300 });
+      }
+      setTimeout(function () {
+        window.location.href = 'output.html?id=' + encodeURIComponent(result.id);
+      }, 1200);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Event binding
+     ------------------------------------------------------------------ */
+  function bindFieldEvents() {
+    var formPanel = document.getElementById('builder-form-panel');
+    if (!formPanel) return;
+    formPanel.addEventListener('input', function (e) {
+      var el = e.target.closest('[data-field]');
+      if (!el) return;
+      setPath(state, el.getAttribute('data-field'), el.value);
+      var wrapper = el.closest('.field');
+      if (wrapper) wrapper.classList.remove('is-error');
+      onStateChange();
+    });
+  }
+
+  function bindEntryEvents() {
+    var formPanel = document.getElementById('builder-form-panel');
+    if (!formPanel) return;
+    formPanel.addEventListener('click', function (e) {
+      var addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        var key = addBtn.getAttribute('data-add');
+        state[key].push(clone(ENTRY_CONFIGS[key].template));
+        renderEntryList(key);
+        onStateChange();
+        return;
+      }
+      var removeBtn = e.target.closest('[data-remove]');
+      if (removeBtn) {
+        var rKey = removeBtn.getAttribute('data-remove');
+        var idx = parseInt(removeBtn.getAttribute('data-remove-index'), 10);
+        state[rKey].splice(idx, 1);
+        renderEntryList(rKey);
+        onStateChange();
+      }
+    });
+  }
+
+  function bindProjectImageEvents() {
+    var formPanel = document.getElementById('builder-form-panel');
+    if (!formPanel) return;
+
+    formPanel.addEventListener('change', function (e) {
+      var input = e.target.closest('[data-image-input]');
+      if (!input) return;
+      var path = input.getAttribute('data-image-input');
+      var sectionKey = path.split('.')[0];
+      var file = input.files && input.files[0];
+      if (!file) return;
+
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'error', title: 'Unsupported file', message: 'Please choose a JPG, PNG, or WEBP image.' });
+        input.value = '';
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'error', title: 'Image too large', message: 'Please choose an image under 3MB.' });
+        input.value = '';
+        return;
+      }
+
+      optimizeUploadedImage(file, 'project').then(function (dataUrl) {
+        setPath(state, path, dataUrl);
+        renderEntryList(sectionKey);
+        onStateChange();
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'success', title: 'Image added', message: 'Project image has been updated.', duration: 2000 });
+      }).catch(function () {
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'error', title: 'Could not read file', message: 'Please try a different image.' });
+      });
+    });
+
+    formPanel.addEventListener('click', function (e) {
+      var removeBtn = e.target.closest('[data-image-remove]');
+      if (!removeBtn) return;
+      var path = removeBtn.getAttribute('data-image-remove');
+      setPath(state, path, '');
+      renderEntryList(path.split('.')[0]);
+      onStateChange();
+    });
+  }
+
+  function bindSkillEvents() {
+    var addBtn = document.getElementById('add-skill-btn');
+    var input = document.getElementById('f-skill-input');
+    var chips = document.getElementById('skill-chips');
+    if (addBtn) addBtn.addEventListener('click', addSkill);
+    if (input) input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addSkill(); }
+    });
+    if (chips) chips.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-remove-skill]');
+      if (!btn) return;
+      state.skills.splice(parseInt(btn.getAttribute('data-remove-skill'), 10), 1);
+      renderSkills();
+      onStateChange();
+    });
+  }
+
+  function bindActionBar() {
+    var themeSelect = document.getElementById('theme-select');
+    if (themeSelect) themeSelect.addEventListener('change', function (e) { setSelectedTheme(e.target.value); });
+
+    var clearBtn = document.getElementById('clear-data-btn');
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      openConfirm('Clear all data?', 'This clears every field in the builder. Your selected theme stays the same.', function () {
+        state = clone(defaultState);
+        renderAllForms();
+        clearValidationErrors();
+        onStateChange();
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'warning', title: 'Data Reset', message: 'All builder fields have been cleared.' });
+      });
+    });
+
+    var resetBtn = document.getElementById('reset-builder-btn');
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      openConfirm('Reset the entire builder?', 'This clears all data and your selected theme, then returns you to template selection.', function () {
+        // Clear in-memory state FIRST. Otherwise a still-pending debounced
+        // autosave from a keystroke just before this click could fire during
+        // the redirect and silently rewrite the old data back to storage.
+        state = clone(defaultState);
+        renderAllForms();
+        renderPreview();
+        updateProgress();
+        clearValidationErrors();
+
+        safeRemoveItem(STORAGE_KEY);
+        safeRemoveItem(THEME_KEY);
+
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'warning', title: 'Data Reset', message: 'Redirecting to theme selection…', duration: 1200 });
+        setTimeout(function () { window.location.href = 'templates.html'; }, 650);
+      });
+    });
+
+    var generateBtn = document.getElementById('generate-btn');
+    if (generateBtn) generateBtn.addEventListener('click', function () {
+      var result = validateForGeneration();
+      if (!result.valid) {
+        showValidationErrors(result);
+        if (window.PortlioToast) window.PortlioToast.show({ type: 'error', title: 'Missing required fields', message: 'Please complete the highlighted fields.' });
+        return;
+      }
+      clearValidationErrors();
+      actualSave();
+      publishPortfolio();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-confirm-run]') && pendingConfirmAction) {
+        var fn = pendingConfirmAction;
+        pendingConfirmAction = null;
+        fn();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Init
+     ------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', function () {
+    scheduleSave = window.PortlioUtil ? window.PortlioUtil.debounce(actualSave, 600) : actualSave;
+
+    consumeNewPortfolioFlag();
+    loadState();
+    syncThemeUI();
+    renderAllForms();
+    renderPreview();
+    updateProgress();
+
+    initTabs();
+    bindFieldEvents();
+    bindEntryEvents();
+    bindSkillEvents();
+    bindProjectImageEvents();
+    bindActionBar();
+    bindPhotoUpload();
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "portlio",
+  "private": true,
+  "description": "Portlio — SaaS portfolio builder. Vercel serverless functions live in /api.",
+  "dependencies": {
+    "@vercel/og": "^0.11.1",
+    "firebase-admin": "^14.2.0"
+  }
+}

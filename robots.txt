@@ -1,0 +1,38 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /templates.html
+Allow: /assets/
+
+# The builder is a private workspace, not a page anyone should land on
+# from search results.
+Disallow: /builder.html
+
+# Signed-in-only / account-management pages — nothing here is meant to
+# appear in search results, and dashboard.html and account.html require
+# a login besides. (Portlio has no separate /admin area — the dashboard
+# is the only account-side page a portfolio owner uses.)
+Disallow: /dashboard.html
+Disallow: /account.html
+
+# Authentication pages — login/signup/password flows have no content
+# worth indexing and shouldn't be a search-result landing page.
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /forgot-password.html
+Disallow: /reset-password.html
+
+# Published portfolios are served from output.html?id=... — the bare,
+# id-less template has nothing to index, so keep search engines away
+# from that specific URL while still allowing individual ?id= pages
+# (those set their own "index, follow" once real data loads — see
+# output.html's updateSEO()).
+Disallow: /output.html$
+
+# Config/data files have no useful content for a crawler.
+Disallow: /firebase-config.js
+Disallow: /firebase-db.js
+Disallow: /firebase.json
+Disallow: /vercel.json
+
+Sitemap: https://portlio.app/sitemap.xml
